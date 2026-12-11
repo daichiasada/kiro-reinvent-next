@@ -5,15 +5,14 @@ also referenced in commits.
 
 ## Wave 0 — Repository and safety
 
-- [ ] **T-001 Create the GitHub repository and push the spec package.**
-  - Create `daichiasada/kiro-reinvent-next` if the owner's GitHub account permits it.
-  - Push `.kiro/`, `docs/`, and `README.md`.
-  - Depends on: owner approval of the repository name.
-- [ ] **T-002 Record architecture decisions.**
+- [x] **T-001 Create the GitHub repository and push the spec package.**
+  - Repository created by the owner and the spec package pushed.
+  - Depends on: owner approval of the repository name (done).
+- [x] **T-002 Record architecture decisions.**
   - Create `docs/adr/0001-separate-repository.md` and
     `docs/adr/0002-data-contract.md` from the spec.
   - Depends on: T-001.
-- [ ] **T-003 Create runbooks.**
+- [x] **T-003 Create runbooks.**
   - Add `docs/runbooks/deploy.md`, `rollback.md`, and `restore.md`.
   - Include how to leave the old app untouched.
   - Depends on: T-001.
