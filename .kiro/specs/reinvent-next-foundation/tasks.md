@@ -115,8 +115,32 @@ also referenced in commits.
     are deferred. Details in `services/mcp/README.md` and
     `qa/reports/T-030-mcp-readonly.md`.
   - Depends on: T-020, T-022.
-- [ ] **T-031 Implement Markdown and `llms.txt` publishing.**
+- [x] **T-031 Implement Markdown and `llms.txt` publishing.**
   - Generate from the same snapshot builder as the viewer.
+  - Done (T-031): `services/shared/share-doc.ts` defines the new
+    `SnapshotDoc`/`ShareLink` model and `buildSnapshotDoc` (T-021
+    `ShareSnapshot` accepted as a compatibility input; old reader not
+    extended). Defaults are sessions/photos/memos/summaries/places; history
+    and caption full text are off and require both an explicit category
+    request and `confirmExtra: true`, otherwise it throws. Only safe text
+    projections are kept: photo bytes, `photoOriginal`, blob refs,
+    coordinates and unknown fields are never copied. All user text is
+    flattened, stripped of invisible/bidi controls, redacted, and
+    Markdown/HTML/link/image escaped, with Japanese and English data-not-
+    instructions notices. `renderMarkdown` emits `text/markdown` with
+    `retranslate-share-markdown` v1 front matter, H1, notices, linked TOC,
+    per-day sections, caption-only photos, and a 64 KiB cap with an
+    explicit truncation note. `renderLlmsIndex` emits the llms.txt shape
+    (H1, blockquote summary, `## 記録` links, `## Optional` JSON index) with
+    validated HTTPS/relative links and no passcode. 17 tests cover default
+    and opt-in categories, prompt-injection escaping, photo/coordinate/
+    credential exclusion, runtime-generated fake account-id redaction,
+    title/id/URL validation, truncation, llms.txt, day filtering, and
+    v1/v2/empty fixture conversion. `npm run check` (79 tests) and
+    `npm run typecheck` pass. No AWS calls, real user data, deployment,
+    live endpoint, or live AI client. Design and not-yet-deployed state in
+    `AI_ACCESS.md`, `services/shared/README.md`, and
+    `qa/reports/T-031-markdown.md`. T-032 remains open.
   - Depends on: T-021.
 - [ ] **T-032 Implement the owner share and token UI.**
   - Preview exact content, category toggles, passcode, expiry, revoke, and copy.

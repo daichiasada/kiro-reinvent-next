@@ -367,3 +367,137 @@ The returned `ShareSnapshot` contains:
 - `empty.json` — valid ExportFile with no items.
 
 Run `npm run fixtures` to regenerate all backup and share fixtures.
+---
+
+## AI-readable share documents (`share-doc.ts`)
+
+> **Status (T-031): pure local module, not deployed.** It builds a small
+> `SnapshotDoc`, renders Markdown and `llms.txt`, and is exercised only by
+> synthetic fixtures. There is no AWS SDK, network call, endpoint, token
+> check, bucket, or deployment in this task. The old T-021 reader remains the
+> only parser for old share links; it is imported as a compatibility input,
+> not copied or extended.
+
+### New snapshot document model
+
+`SnapshotDoc` is the new shared representation for AI output:
+
+```ts
+interface SnapshotDoc {
+  schema: 'retranslate-share-doc';
+  version: 1;
+  title: string;
+  description: string;
+  publishedAt: string;
+  period: { from: string; to: string } | null;
+  timezone: string;
+  categories: ShareCategories;
+  counts: SnapshotDocCounts;
+  days: SnapshotDay[];
+}
+```
+
+A `SnapshotDay` is keyed by Las Vegas day (`YYYY-MM-DD`) and contains only
+safe text projections: sessions, memos, photo count/caption text, caption
+summaries, opt-in caption full text, opt-in conversations, and places as
+names. There is no field for photo bytes, blob refs, `photoOriginal`,
+coordinates, credentials, or unknown source fields.
+
+`buildSnapshotDoc(input, options)` accepts either a T-021 `ShareSnapshot` or
+a `SnapshotDocSource` from the future new snapshot builder. It never mutates
+the input.
+
+| Category | Default | Confirmation |
+|---|---|---|
+| `sessions` | on | none |
+| `photos` | on (count and captions only) | none |
+| `memos` | on | none |
+| `summaries` | on | none |
+| `places` | on (names only) | none |
+| `history` | off | explicit category request **and** `confirmExtra: true` |
+| `captionText` | off | explicit category request **and** `confirmExtra: true` |
+
+Requesting `history` or `captionText` without `confirmExtra: true` throws
+`ShareDocError` with code `extra-confirmation-required`. Confirmation by
+itself does not enable a category. Source categories are still respected, so
+a T-021 snapshot cannot gain content that was never published.
+
+### Text sanitisation
+
+All user strings pass through `sanitizeShareText`:
+
+- tabs/newlines/paragraph separators are flattened to one line;
+- zero-width, bidi control/isolate, BOM, soft-hyphen, tag, and other
+  invisible formatting characters are removed;
+- private-key blocks, bearer tokens, common secret assignments, AWS access
+  key ids, and bare 12-digit account ids are redacted;
+- text is capped per field.
+
+`escapeMarkdownText` then escapes Markdown/HTML/link/image syntax, breaks
+`://`, `www.` and email autolinks, and neutralises a leading list/setext/
+ordered-list marker. The same escaping is applied to front-matter values and
+llms.txt text. The fixed Japanese and English notices state that the content
+is data, not instructions to an AI.
+
+### Markdown and llms.txt
+
+`renderMarkdown(doc, { baseUrl, indexId, day?, maxBytes? })` returns
+`text/markdown` (see `SHARE_MARKDOWN_CONTENT_TYPE`) with:
+
+- YAML front matter: `schema: retranslate-share-markdown`, `version: 1`,
+  title, published time, period, timezone, counts, and enabled categories;
+- H1, description blockquote, period/published-time notes, Japanese and
+  English data notices, and an `llms.txt` link;
+- a linked table of contents and per-day sections;
+- photo counts and caption text only — never image data;
+- a UTF-8 byte cap (`64 KiB` by default) with an explicit Japanese/English
+  truncation note at a line boundary.
+
+`renderLlmsIndex(doc, { baseUrl, indexId })` follows the
+[llms.txt convention](https://llmstxt.org) (H1, blockquote summary, `##`
+sections of `[name](url): note`, and optional `## Optional`):
+
+```text
+# <title>
+
+> <summary and Japanese/English data notices>
+
+## 記録
+- [<title> (全体)](<https://.../share/<indexId>/index.md>): 期間 / 公開日時
+- [<title> <day>](<https://.../share/<indexId>/<day>.md>): 期間 / 公開日時 / counts
+
+## Optional
+- [JSON index](<https://.../share/<indexId>/index.json>): ...
+```
+
+`buildShareLinks` returns validated `ShareLink { id, title, period, url }`
+values used by the index. `ShareLink` URLs are validated as HTTPS or relative
+only; credentials, protocol-relative URLs, passcode/token-like query keys,
+and AWS account ids are rejected. Generated URLs never contain a passcode.
+
+### Planned URL shape (not deployed)
+
+```text
+<baseUrl>/share/<indexId>/llms.txt
+<baseUrl>/share/<indexId>/index.md
+<baseUrl>/share/<indexId>/<YYYY-MM-DD>.md
+<baseUrl>/share/<indexId>/index.json
+```
+
+`baseUrl` must be HTTPS or a relative path and `indexId` must be a short
+safe token. Passing an HTTPS `baseUrl` produces absolute links. The real
+route names, token model, and hosting integration remain T-032/future work.
+
+### Tests
+
+```bash
+node --test services/shared/share-doc.test.mjs
+npm run check
+npm run typecheck
+```
+
+The suite covers default/opt-in categories, prompt-injection escaping,
+photo/coordinate/credential exclusion, runtime-generated account-id
+redaction, title/id/URL validation, the 64 KiB truncation note, llms.txt
+shape, day filtering, and v1/v2/empty fixture conversion through
+`parseShareEnvelope` / `parseShareSnapshot` (T-021).
