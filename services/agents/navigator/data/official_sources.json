@@ -1,0 +1,71 @@
+{
+  "schema": "reinvent-next.navigator.official-sources",
+  "version": 1,
+  "note": "Synthetic offline excerpts for T-041. The URLs are official AWS sources; the short snippets were written from those pages during research on 2026-12-11. They are bundled fixtures, not live retrieval. No network access at runtime.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "AgentCore Runtime HTTP protocol sample",
+      "url": "https://github.com/awslabs/agentcore-samples/blob/main/01-features/02-host-your-agent/01-runtime/01-hosting-agents/01-http-protocol/README.md",
+      "publisher": "AWS Samples (awslabs)",
+      "snippet": "AgentCore Runtime expects POST /invocations (JSON in, JSON or SSE out) and GET /ping (200 health check). BedrockAgentCoreApp creates both: @app.entrypoint handles invocations and app.run() starts on 0.0.0.0:8080. The CodeZip deployment pattern is zip + requirements.txt to S3, create_agent_runtime, create endpoint, then invoke_agent_runtime.",
+      "keywords": ["agentcore", "runtime", "http", "invocations", "ping", "8080", "bedrockagentcoreapp", "entrypoint", "codezip", "deploy"]
+    },
+    {
+      "id": "S2",
+      "title": "Get started with AgentCore Runtime using the AgentCore CLI",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-cli.html",
+      "publisher": "AWS Documentation",
+      "snippet": "agentcore create --name MyProject --template agent-python-strands scaffolds a Python CodeZip runtime. agentcore dev runs the Runtime locally (headless by default; --mode browser opens Agent Inspector). agentcore build and agentcore deploy publish it; agentcore invoke --runtime agent --payload '{\"prompt\":\"...\"}' calls the deployed runtime.",
+      "keywords": ["agentcore", "cli", "create", "dev", "deploy", "invoke", "local", "codezip", "template", "agent-python-strands", "ローカル"]
+    },
+    {
+      "id": "S3",
+      "title": "Get started with Amazon Bedrock AgentCore (AgentCore CLI)",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html",
+      "publisher": "AWS Documentation",
+      "snippet": "The AgentCore CLI is the Node.js @aws/agentcore package (Node.js 20.12+). It uses @aws/agentcore-cdk under the hood. Commands include create, dev, build, deploy, invoke, and status. Prerequisites include AWS credentials, Python 3.10+ and uv for Python agent code, IAM permissions, and model access. CodeZip templates do not require a container engine.",
+      "keywords": ["agentcore", "cli", "npm", "cdk", "node", "uv", "credentials", "iam", "model access", "codezip", "デプロイ"]
+    },
+    {
+      "id": "S4",
+      "title": "Strands Agents Python quickstart",
+      "url": "https://strandsagents.com/docs/user-guide/sdk/quickstart/python/",
+      "publisher": "Strands Agents documentation",
+      "snippet": "Install with pip install strands-agents (Python 3.10+). Use from strands import Agent, tool. The @tool decorator turns a function into a tool using its docstring and type hints. Agent(tools=[...]) runs the model-driven tool loop and Amazon Bedrock is the default model provider.",
+      "keywords": ["strands", "python", "agent", "tool", "pip", "sdk", "bedrock", "quickstart", "インストール"]
+    },
+    {
+      "id": "S5",
+      "title": "Connect your agent to MCP tools",
+      "url": "https://strandsagents.com/docs/user-guide/sdk/tools/mcp-tools/",
+      "publisher": "Strands Agents documentation",
+      "snippet": "Use strands.tools.mcp.MCPClient with stdio_client(StdioServerParameters(command=..., args=[...])) and pass it directly as Agent(tools=[mcp_client]); the lifecycle is managed automatically. Supported transports are stdio, Streamable HTTP, and SSE. Multiple MCP clients can be passed in one tools list.",
+      "keywords": ["strands", "mcp", "mcpclient", "tools", "stdio", "streamable", "http", "sse", "ツール"]
+    },
+    {
+      "id": "S6",
+      "title": "Amazon Bedrock AgentCore pricing",
+      "url": "https://aws.amazon.com/bedrock/agentcore/pricing/",
+      "publisher": "AWS Pricing",
+      "snippet": "AgentCore Runtime microVMs use consumption pricing per second with a 1-second minimum and 128 MB minimum memory. The pricing page's Runtime v2 example uses $0.1276 per vCPU-hour and $0.0169 per GB-hour. Direct code deployment bills code artifact storage at S3 Standard rates; container deployment uses ECR storage billed separately.",
+      "keywords": ["agentcore", "pricing", "runtime", "cost", "vcpu", "memory", "料金", "コスト"]
+    },
+    {
+      "id": "S7",
+      "title": "Amazon Nova 2 Lite model card",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html",
+      "publisher": "AWS Documentation",
+      "snippet": "Nova 2 Lite is an active multimodal model with a 1M-token context window and 64K maximum output. It accepts text, image, and video input and produces text output, and supports Converse and Invoke through the bedrock-runtime endpoint.",
+      "keywords": ["nova", "nova 2 lite", "model", "bedrock", "context", "tokens", "モデル"]
+    },
+    {
+      "id": "S8",
+      "title": "Strands Agents TypeScript quickstart",
+      "url": "https://strandsagents.com/docs/user-guide/sdk/quickstart/typescript/",
+      "publisher": "Strands Agents documentation",
+      "snippet": "TypeScript requires Node.js 22+. Install with npm install @strands-agents/sdk zod. Use import { Agent, tool } from '@strands-agents/sdk'; custom tools use a Zod inputSchema and new Agent({ tools: [tool] }); agent.invoke(prompt) runs the loop.",
+      "keywords": ["strands", "typescript", "node", "npm", "sdk", "zod", "agent", "tool"]
+    }
+  ]
+}

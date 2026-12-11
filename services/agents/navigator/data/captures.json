@@ -1,0 +1,19 @@
+{
+  "schema": "reinvent-next.navigator.synthetic-captures",
+  "version": 1,
+  "note": "All captures are synthetic fixtures created for T-041. They are not owner data, contain no secrets, and are never sent over the network by the tools.",
+  "captures": [
+    {
+      "id": "cap-001",
+      "title": "合成ハンズオン画面メモ: ローカル Runtime",
+      "text": "ワークショップ: AgentCore Runtime 入門（合成）\n実行コマンド: agentcore dev --mode headless\n確認先: http://127.0.0.1:8080/invocations\nメモ: ローカルは loopback だけで試す。デプロイ前に同じエージェントを確認する。",
+      "synthetic": true
+    },
+    {
+      "id": "cap-002",
+      "title": "合成メモ: 別トピック",
+      "text": "re:Invent のセッションメモ（合成）。AgentCore Runtime の質問とは関係ない昼食と会場移動の記録。",
+      "synthetic": true
+    }
+  ]
+}

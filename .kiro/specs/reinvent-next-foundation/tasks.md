@@ -184,9 +184,26 @@ also referenced in commits.
     recorded; no deployment or AWS resources were created. `npm run check` and
     `npm run typecheck` pass.
   - Depends on: T-011, T-022.
-- [ ] **T-041 Strands + AgentCore Navigator spike.**
+- [x] **T-041 Strands + AgentCore Navigator spike.**
   - Build a disposable agent that answers one hands-on question with official sources.
   - Measure cold start, latency, and cost per answer.
+  - Done (T-041): researched Strands Python/TypeScript SDKs and AgentCore
+    Runtime/CLI/local invocation/MCP/region/pricing; added
+    `services/agents/README.md`, `docs/adr/0006-agentcore-navigator.md`, and a
+    local Python Strands prototype in `services/agents/navigator/` with two
+    offline tools (`search_official_sources`, `get_capture_text`), bundled
+    synthetic official-source snippets/captures, a Japanese citation/refusal
+    prompt plus a guard based on actual tool results, a fake-model offline
+    test, and an AgentCore `BedrockAgentCoreApp` entrypoint. `run_tests.sh`:
+    11 offline tests pass and 1 real test is skipped by default; the opt-in
+    real `us.amazon.nova-2-lite-v1:0` / us-west-2 Strands invocation passed
+    (tool call, cited Japanese answer, 3,330 input + 414 output tokens,
+    4,358 ms, estimated $0.0022374). Local `BedrockAgentCoreApp` `/ping` and
+    `/invocations` were verified with the fake model; no deploy. Cold start,
+    AgentCore Runtime deployment/IAM/InvokeAgentRuntime, MCP integration,
+    TypeScript, and production cost are **未検証**. T-055 remaining work is
+    listed in `services/agents/navigator/README.md` and
+    `qa/reports/T-041-agentcore-spike.md`.
   - Depends on: T-012.
 - [x] **T-042 Bedrock Gateway evaluation.**
   - Check preview access, model support, per-user budget controls, and prices.
