@@ -5,7 +5,8 @@
   "type": "module",
   "description": "re:Invent Companion Next. Shared TypeScript modules and their lightweight checks.",
   "scripts": {
-    "check": "node --test services/shared/model-policy.test.mjs",
+    "check": "node --test services/shared/model-policy.test.mjs services/shared/backup-reader.test.mjs",
+    "fixtures": "node services/shared/fixtures/make-fixtures.mjs",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

@@ -1,0 +1,319 @@
+{
+  "schema": "retranslate-backup",
+  "version": 1,
+  "createdAt": 1796284800000,
+  "main": {
+    "reports": [
+      {
+        "id": "r-current-1",
+        "title": "re:Invent 2026 メモ",
+        "createdAt": 1796144400000,
+        "updatedAt": 1796283000000,
+        "output": "# 3 日間のまとめ\n\n- セッションとハンズオンの記録"
+      }
+    ],
+    "entries": [
+      {
+        "id": "e-text-1",
+        "reportId": "r-current-1",
+        "at": 1796144700000,
+        "kind": "text",
+        "text": "Nova 2 Lite の発表を確認する。",
+        "futureRowField": "unknown fields must be ignored"
+      },
+      {
+        "id": "e-photo-1",
+        "reportId": "r-current-1",
+        "at": 1796145000000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-1/photo",
+          "type": "image/jpeg"
+        },
+        "photoOriginal": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-1/photoOriginal",
+          "type": "image/jpeg"
+        },
+        "caption": "キーノートのステージ",
+        "rev": 2,
+        "rotation": 90,
+        "takenAt": 1796144970000,
+        "takenPos": {
+          "lat": 36.1215,
+          "lng": -115.1697
+        },
+        "hash": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "dhash": "0123456789abcdef",
+          "v": 1
+        }
+      }
+    ],
+    "events": [],
+    "plans": [],
+    "prefs": [],
+    "convSessions": [
+      {
+        "id": "conv-1",
+        "startedAt": 1796148000000,
+        "endedAt": 1796148300000,
+        "title": "セッション後の質問",
+        "titleSource": "ai",
+        "partner": "Example Partner",
+        "langs": [
+          "en",
+          "ja"
+        ],
+        "items": [
+          {
+            "at": 1796148010000,
+            "lang": "en",
+            "original": "How does the backup work?",
+            "translated": "バックアップはどう動きますか？"
+          },
+          {
+            "at": 1796148060000,
+            "lang": "ja",
+            "original": "読み取り専用です。",
+            "translated": "It is read-only."
+          }
+        ]
+      }
+    ],
+    "camShots": [
+      {
+        "id": "cam-1",
+        "at": 1796151600000,
+        "image": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/camShots/cam-1/image",
+          "type": "image/jpeg"
+        },
+        "thumb": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/camShots/cam-1/thumb",
+          "type": "image/jpeg"
+        },
+        "width": 1280,
+        "height": 960,
+        "boxes": [
+          {
+            "id": 0,
+            "text": "RESERVE",
+            "translated": "予約",
+            "left": 0.1,
+            "top": 0.2,
+            "width": 0.3,
+            "height": 0.05
+          }
+        ],
+        "explain": {
+          "question": "これは何？",
+          "text": "予約の案内です。"
+        },
+        "venue": "Example Venue"
+      }
+    ],
+    "askThreads": [],
+    "recoAi": [],
+    "trash": [
+      {
+        "id": "e-trash-1",
+        "reportId": "r-current-1",
+        "at": 1796145600000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/trash/e-trash-1/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "重複として削除した写真",
+        "takenAt": 1796145540000,
+        "takenPos": {
+          "lat": 36.1215,
+          "lng": -115.1697
+        },
+        "deletedAt": 1796205600000,
+        "purgeAt": 1796810400000,
+        "deletedV": 123456
+      }
+    ],
+    "futureStore": [
+      {
+        "id": "future-row",
+        "value": 1
+      }
+    ]
+  },
+  "timeline": {
+    "fixes": [
+      {
+        "ts": 1796149800000,
+        "lat": 36.122,
+        "lng": -115.17,
+        "placeId": "example-venue"
+      }
+    ],
+    "overrides": [
+      {
+        "id": "entry:e-photo-1",
+        "hidden": true,
+        "shareHidden": true,
+        "cover": true,
+        "start": 1796145000000,
+        "end": 1796145000000,
+        "attachTo": null
+      },
+      {
+        "id": "manual:00000000-0000-0000-0000-00000000001a",
+        "manual": {
+          "title": "Example Expo Hall",
+          "placeId": "example-expo",
+          "text": "手動で追加した滞在",
+          "start": 1796126400000,
+          "end": 1796130000000
+        }
+      }
+    ]
+  },
+  "oplog": {
+    "ops": [
+      {
+        "id": "op-captions-1",
+        "kind": "captions",
+        "at": 1796146200000,
+        "end": 1796146800000,
+        "updatedAt": 1796146800000,
+        "done": true,
+        "v": 1,
+        "data": {
+          "lines": 2,
+          "ar": false,
+          "textSaved": true,
+          "stability": "high",
+          "photoIds": [
+            "e-photo-1"
+          ]
+        }
+      },
+      {
+        "id": "op-report-1",
+        "kind": "report",
+        "at": 1796281200000,
+        "updatedAt": 1796281260000,
+        "done": true,
+        "v": 1,
+        "data": {
+          "op": "memo",
+          "reportId": "r-current-1",
+          "title": "re:Invent 2026 メモ",
+          "photoCount": 1,
+          "formats": [
+            "markdown"
+          ]
+        }
+      }
+    ],
+    "texts": [
+      {
+        "id": "op-captions-1",
+        "at": 1796146200000,
+        "lines": [
+          {
+            "at": 1796146260000,
+            "en": "Welcome to re:Invent.",
+            "ja": "re:Invent へようこそ。"
+          }
+        ],
+        "bytes": 512,
+        "summary": {
+          "overview": "基調講演の冒頭",
+          "points": [
+            "新機能の概要"
+          ],
+          "notes": [
+            "Example Service"
+          ],
+          "createdAt": 1796147100000,
+          "model": "us.amazon.nova-2-lite-v1:0",
+          "sampled": false
+        }
+      }
+    ]
+  },
+  "local": {
+    "currentReportId": "r-current-1",
+    "timelineRec": "on",
+    "oplogOn": "on",
+    "oplogCaptionText": "on",
+    "tlShowOps": "off",
+    "convSettings": "{\"langs\":[\"en\",\"ja\"]}",
+    "futureLocalKey": "ignored"
+  },
+  "handson": {
+    "version": 1,
+    "labs": [
+      {
+        "id": "lab-1",
+        "title": "Example Hands-on Lab",
+        "startedAt": 1796227200000,
+        "endedAt": 1796230800000,
+        "sessionItemId": "event-example-1",
+        "note": "ラボのメモ",
+        "updatedAt": 1796230800000
+      }
+    ],
+    "shots": [
+      {
+        "id": "shot-1",
+        "labId": "lab-1",
+        "at": 1796227800000,
+        "image": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/handson/shot-1/image",
+          "type": "image/jpeg"
+        },
+        "thumb": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/handson/shot-1/thumb",
+          "type": "image/jpeg"
+        },
+        "ocrText": "Create a bucket",
+        "note": "手順 1",
+        "source": "pc",
+        "stepNo": 1,
+        "navigator": {
+          "kind": "next",
+          "question": "次は何をしますか？",
+          "answer": "公式ドキュメントの手順を確認します。",
+          "sources": [
+            {
+              "n": 1,
+              "url": "https://docs.aws.amazon.com/example/",
+              "title": "Example documentation"
+            }
+          ],
+          "grounded": true,
+          "at": 1796227860000
+        }
+      }
+    ]
+  },
+  "blobs": {
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-1/photo": 234567,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-1/photoOriginal": 345678,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/camShots/cam-1/image": 45678,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/camShots/cam-1/thumb": 4567,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/handson/shot-1/image": 56789,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/handson/shot-1/thumb": 5678,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/trash/e-trash-1/photo": 67890
+  },
+  "blobStamps": {
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-1/photo": "234567:2",
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-1/photoOriginal": "345678:0",
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/camShots/cam-1/image": "45678:0",
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/camShots/cam-1/thumb": "4567:0",
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/handson/shot-1/image": "56789:0",
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/handson/shot-1/thumb": "5678:0",
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/trash/e-trash-1/photo": "67890:0"
+  },
+  "futureFeature": {
+    "version": 99,
+    "payload": "not part of the reader"
+  }
+}

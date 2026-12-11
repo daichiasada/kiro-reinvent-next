@@ -63,8 +63,118 @@ caps, per-call output-token caps, and timeouts in the registry.
 ### Tests
 
 ```bash
-npm run check        # node --test services/shared/model-policy.test.mjs
+npm run check        # node --test services/shared/model-policy.test.mjs services/shared/backup-reader.test.mjs
 npm run typecheck    # tsc --noEmit
+npm run fixtures     # regenerate the synthetic backup fixtures
 ```
 
 The tests use only `node:test` and `node:assert`; no test framework is installed.
+---
+
+## Backup reader (`backup-reader.ts`, `types.ts`)
+
+> **Status (T-020): read-only compatibility module.** It parses a copy of the
+> existing re:Translate `data.json` object. It does not write, restore, call
+> AWS, contact S3, or touch the production app. It has **not** been run against
+> the owner's real backup; fixtures are synthetic only.
+
+`types.ts` contains independent copies of the old JSON-facing shapes, with a
+comment pointing at the reference files in `reinvent-translator/web/src/lib/`.
+The reader never imports the old app.
+
+### What it reads
+
+From `backup/<identityId>/data.json` (the object produced by `JSON.parse`):
+
+| Area | data.json location | Normalised output |
+|---|---|---|
+| Reports | `main.reports` | `reports` |
+| Memo/photo entries | `main.entries` | `entries` |
+| Conversation sessions | `main.convSessions` | `convSessions` |
+| Camera shots | `main.camShots` | `camShots` |
+| Hands-on labs/shots | `handson` (also accepts `handsOn`) | `handson` (alias `handsOn`) |
+| Timeline fixes/overrides | `timeline.fixes`, `timeline.overrides` | `timeline` |
+| Operation log / caption text | `oplog.ops`, `oplog.texts` | `oplog` |
+| Trash | `main.trash` (also accepts a top-level `trash`) | `trash` |
+| Blob metadata | `blobs`, `blobStamps` | `blobs`, `blobStamps` |
+| Small settings | `local` (only the six keys the old app writes) | `local` |
+
+Entries may carry `photo` / `photoOriginal` `{ $blob, type }` refs, `rev`,
+`rotation`, `takenAt`, `takenPos`, and `hash`. Camera shots carry `image` /
+`thumb`; hands-on shots carry `image` / `thumb`; trash rows keep the entry
+fields plus `deletedAt`, `purgeAt`, and optional `deletedV`.
+
+The old app's other main stores (`events`, `plans`, `prefs`, `askThreads`,
+`recoAi`) are intentionally not exposed yet. Unknown top-level keys, unknown
+main stores, unknown row fields, and unknown `local` keys are ignored, so a
+future additive key (the fixture uses `futureFeature`) does not break parsing.
+
+### Defensive behaviour
+
+- The input is never mutated. The result and its nested records are new
+  objects, so callers can safely edit them.
+- Malformed rows are skipped. `skipped` is the total, `skippedByArea` counts
+  per area, `skippedRows` identifies each row, and `warnings` explains why.
+  Invalid optional metadata (for example a bad `takenPos`) is dropped with a
+  warning while the rest of the row is kept.
+- Text is capped only as a safety limit (`MAX_TEXT_CHARS` is 1,000,000 per
+  text field; the old app's own caption-run limit is 300 KB). Normal content
+  is not truncated.
+- A top-level value that is not an object, has a different schema, or has a
+  newer backup version throws rather than being guessed at.
+
+### Blob references and `BlobStore`
+
+Blob refs must have the shape
+`backup/<identity>/blobs/<store>/<rowId>/<field>`. The reader rejects keys
+that contain `..`, are absolute/URL-like, contain backslashes or control
+characters, have empty/dot segments, point outside the expected prefix, or
+name the wrong store directory.
+
+For an exact check, pass `identityId` (the old app writes
+`backup/<identityId>/`) or a full `blobPrefix`. Both the backup prefix
+(`backup/<identityId>/`) and the blob root (`backup/<identityId>/blobs/`) are
+accepted:
+
+```ts
+parseBackup(data, { identityId });
+parseBackup(data, { blobPrefix: `backup/${identityId}/` });
+```
+
+Without either option, any non-empty identity segment is accepted; this is
+useful when only the shape of a copied backup is known.
+
+Byte resolution is separate from parsing:
+
+```ts
+interface BlobStore { get(key: string): Promise<Uint8Array | undefined> }
+```
+
+`MemoryBlobStore` is the test/local implementation; `resolveBlob(store, ref)`
+resolves a validated ref. There is no S3 implementation in this task.
+
+### What it does not do
+
+- No writes, no restore into IndexedDB, and no S3/AWS calls. It cannot
+  overwrite, delete, or repair any production record.
+- No restore semantics: the old app only **adds missing rows** on restore,
+  and this module does not attempt to reproduce that write path.
+- No share-link parsing (T-021) and no identity mapping (T-022); those tasks
+  remain open.
+- No real-backup validation yet. The exact identity ID is caller-provided;
+  the old code's `backup/<identityId>/` prefix is known, but a real backup
+  has not been inspected in this task.
+
+### Fixtures
+
+`fixtures/make-fixtures.mjs` writes deterministic, synthetic-only files:
+
+- `fixtures/v1-minimal.json` — old/v1-like shape: no `handson`, `trash`,
+  `blobStamps`, `timeline`, or `oplog`.
+- `fixtures/current.json` — current shape with hands-on, trash,
+  `photoOriginal`, EXIF `takenAt`/`takenPos`, hidden/shareHidden overrides,
+  operation log/caption text, blob stamps, and additive future keys.
+
+The fixtures use a synthetic zero-ish identity and contain no personal data,
+email addresses, or AWS account IDs. Regenerate them with `npm run fixtures`.
+Tests live in `backup-reader.test.mjs` and run through `npm run check`.

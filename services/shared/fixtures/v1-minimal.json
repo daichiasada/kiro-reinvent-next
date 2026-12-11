@@ -1,0 +1,48 @@
+{
+  "schema": "retranslate-backup",
+  "version": 1,
+  "createdAt": 1796155200000,
+  "main": {
+    "reports": [
+      {
+        "id": "r-old-1",
+        "title": "古いバックアップのメモ",
+        "createdAt": 1796148000000,
+        "updatedAt": 1796151600000
+      }
+    ],
+    "entries": [
+      {
+        "id": "e-old-text",
+        "reportId": "r-old-1",
+        "at": 1796148600000,
+        "kind": "text",
+        "text": "キーノートのメモです。"
+      },
+      {
+        "id": "e-old-photo",
+        "reportId": "r-old-1",
+        "at": 1796149200000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-old-photo/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "会場の入口"
+      }
+    ],
+    "events": [],
+    "plans": [],
+    "prefs": [],
+    "convSessions": [],
+    "camShots": [],
+    "askThreads": [],
+    "recoAi": []
+  },
+  "local": {
+    "currentReportId": "r-old-1"
+  },
+  "blobs": {
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-old-photo/photo": 12345
+  }
+}
