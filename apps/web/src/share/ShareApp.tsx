@@ -23,7 +23,17 @@ import type {
   ShareSnapshot,
   ShareSummary,
 } from '../../../../services/shared/types';
-import { loadShareSnapshot, shareIdFromHash, type ShareFetch } from './share-loader';
+import type { SnapshotDay } from '../../../../services/shared/share-doc';
+import type { PublishedShare } from './local-share-contract';
+import { localShareAvailability, localShareNotAvailableMessage } from './local-share-reader';
+import {
+  loadShareForViewer,
+  loadShareSnapshot,
+  shareIdFromHash,
+  shareIdFromPath,
+  type ShareFetch,
+} from './share-loader';
+import { publishedShareDay, publishedShareToSnapshot } from './local-share-view';
 
 const OP_KINDS = new Set(['captions', 'translate', 'voice', 'reco', 'report', 'announce']);
 
@@ -112,7 +122,8 @@ function summaryMatchesText(summary: ShareSummary, needle: string): boolean {
 type LoadState =
   | { kind: 'loading' }
   | { kind: 'error'; message: string }
-  | { kind: 'ready'; snapshot: ShareSnapshot };
+  | { kind: 'ready'; snapshot: ShareSnapshot }
+  | { kind: 'local'; share: PublishedShare };
 
 const PHOTO_IMAGE_STYLE: CSSProperties = {
   display: 'block',
@@ -240,16 +251,18 @@ function DaySection({
   items,
   summaries,
   photos,
+  extra,
   onOpenPhoto,
 }: {
   day: string;
   items: ShareItem[];
   summaries: ShareSummary[];
   photos: Record<string, string>;
+  extra?: SnapshotDay;
   onOpenPhoto: (id: string) => void;
 }) {
   return (
-    <VStack gap={3} data-testid="share-day-section">
+    <VStack gap={3} data-testid="share-day-section" data-day={day}>
       <Heading level={2}>{dayLabel(day)}</Heading>
       {items.length > 0 ? (
         <List density="balanced" hasDividers>
@@ -270,6 +283,35 @@ function DaySection({
           <Heading level={3}>字幕の要約</Heading>
           {summaries.map((summary) => (
             <SummaryCard key={summary.id} summary={summary} />
+          ))}
+        </VStack>
+      )}
+      {extra && extra.captionText.length > 0 && (
+        <VStack gap={2} data-testid="share-caption-text">
+          <Heading level={3}>字幕の全文</Heading>
+          {extra.captionText.map((run) => (
+            <VStack key={run.id} gap={0.5} data-testid="share-caption-run">
+              {run.lines.map((line, index) => (
+                <Text key={index} size="sm" textWrap="pretty">
+                  {line.en} / {line.ja}
+                </Text>
+              ))}
+            </VStack>
+          ))}
+        </VStack>
+      )}
+      {extra && extra.conversations.length > 0 && (
+        <VStack gap={2} data-testid="share-history">
+          <Heading level={3}>会話の履歴</Heading>
+          {extra.conversations.map((conversation) => (
+            <VStack key={conversation.id} gap={0.5} data-testid="share-history-conversation">
+              <Text weight="semibold">{conversation.title || '会話の履歴'}</Text>
+              {conversation.lines.map((line, index) => (
+                <Text key={index} size="sm" textWrap="pretty">
+                  {line.original} → {line.translated}
+                </Text>
+              ))}
+            </VStack>
           ))}
         </VStack>
       )}
@@ -315,32 +357,43 @@ export function ShareApp({
   useEffect(() => {
     let cancelled = false;
     const load = () => {
-      const id = shareIdFromHash(window.location.hash, fixtureMode);
+      const id = fixtureMode
+        ? shareIdFromHash(window.location.hash, true)
+        : shareIdFromPath(window.location.pathname) ?? shareIdFromHash(window.location.hash, false);
       if (!id) {
         setState({
           kind: 'error',
-          message: '共有リンクが正しくありません。URL の末尾に # で始まる文字列が必要です。',
+          message: '共有リンクが正しくありません。URL を確認してください。',
         });
         return;
       }
       setState({ kind: 'loading' });
       const fetchImpl = fetcher ?? globalThis.fetch.bind(globalThis);
-      loadShareSnapshot(id, fetchImpl).then(
-        (snapshot) => {
+      const onError = (error: unknown) => {
+        if (!cancelled) {
+          setState({
+            kind: 'error',
+            message:
+              error instanceof Error && error.message
+                ? error.message
+                : '共有を開けませんでした。',
+          });
+        }
+      };
+      if (fixtureMode) {
+        loadShareSnapshot(id, fetchImpl).then((snapshot) => {
           if (!cancelled) setState({ kind: 'ready', snapshot });
-        },
-        (error: unknown) => {
-          if (!cancelled) {
-            setState({
-              kind: 'error',
-              message:
-                error instanceof Error && error.message
-                  ? error.message
-                  : '共有を開けませんでした。',
-            });
-          }
-        },
-      );
+        }, onError);
+        return;
+      }
+      loadShareForViewer(id, fetchImpl).then((result) => {
+        if (cancelled) return;
+        setState(
+          result.kind === 'local'
+            ? { kind: 'local', share: result.share }
+            : { kind: 'ready', snapshot: result.snapshot },
+        );
+      }, onError);
     };
     load();
     window.addEventListener('hashchange', load);
@@ -350,7 +403,12 @@ export function ShareApp({
     };
   }, [fetcher, fixtureMode]);
 
-  const snapshot = state.kind === 'ready' ? state.snapshot : null;
+  const localShare = state.kind === 'local' ? state.share : null;
+  const localSnapshot = useMemo(
+    () => (localShare ? publishedShareToSnapshot(localShare) : null),
+    [localShare],
+  );
+  const snapshot = state.kind === 'ready' ? state.snapshot : localSnapshot;
   const items = snapshot?.items ?? [];
   const photos = snapshot?.photos ?? {};
   const summaries = snapshot?.metadata.summaries ?? [];
@@ -360,8 +418,15 @@ export function ShareApp({
     const keys = new Set<string>();
     for (const item of displayItems) keys.add(shareDayKey(item.start));
     for (const summary of summaries) keys.add(shareDayKey(summary.at));
-    return [...keys].sort();
-  }, [displayItems, summaries]);
+    if (localShare) {
+      for (const entry of localShare.doc.days) keys.add(entry.date);
+    }
+    return [...keys].sort((a, b) => {
+      if (a === 'unknown') return 1;
+      if (b === 'unknown') return -1;
+      return a.localeCompare(b);
+    });
+  }, [displayItems, summaries, localShare]);
 
   useEffect(() => {
     if (days.length > 0 && !days.includes(day)) setDay(days[0]);
@@ -439,12 +504,46 @@ export function ShareApp({
     );
   }
 
-  const metadata = state.snapshot.metadata;
+  if (state.kind === 'local') {
+    const availability = localShareAvailability(state.share);
+    if (availability === 'revoked' || availability === 'expired') {
+      return (
+        <Center minHeight="100vh" padding={4}>
+          <VStack gap={3} data-testid="share-not-available">
+            <Banner
+              status="warning"
+              title="共有を利用できません"
+              description={localShareNotAvailableMessage()}
+              collapsible={false}
+            />
+          </VStack>
+        </Center>
+      );
+    }
+    if (availability === 'passcode') {
+      return (
+        <Center minHeight="100vh" padding={4}>
+          <VStack gap={3} data-testid="share-passcode-required">
+            <Banner
+              status="info"
+              title="パスコードで保護されています"
+              description="この共有はパスコードで保護されています。発行者に確認してください。AI Markdown / llms.txt は発行されていません。"
+              collapsible={false}
+            />
+          </VStack>
+        </Center>
+      );
+    }
+  }
+
+  if (!snapshot) return null;
+
+  const metadata = snapshot.metadata;
   const title = metadata.title || SHARE_DEFAULT_TITLE;
   const published = publishedLabel(metadata.publishedAt);
   const period = metadata.period;
   const isEmpty =
-    state.snapshot.items.length === 0 || (displayItems.length === 0 && summaries.length === 0);
+    snapshot.items.length === 0 || (displayItems.length === 0 && summaries.length === 0);
   const total =
     visibleDays.reduce(
       (sum, key) =>
@@ -557,6 +656,7 @@ export function ShareApp({
                       items={perDay.get(key)?.items ?? []}
                       summaries={perDay.get(key)?.summaries ?? []}
                       photos={photos}
+                      extra={localShare ? publishedShareDay(localShare, key) : undefined}
                       onOpenPhoto={openShot}
                     />
                   ))

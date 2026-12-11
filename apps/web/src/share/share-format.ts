@@ -63,3 +63,12 @@ export function passcodeHint(passcode: string): string {
   if (passcode.length < 8) return `8 文字以上を推奨します（現在 ${passcode.length} 文字）。`;
   return `8 文字以上です（${passcode.length} 文字）。`;
 }
+
+/** Turn a same-origin relative share path into a copyable absolute local URL. */
+export function absoluteShareUrl(url: string): string {
+  try {
+    return new URL(url, window.location.origin).href;
+  } catch {
+    return url;
+  }
+}

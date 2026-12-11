@@ -3,6 +3,7 @@ import { checkLayout, shot } from './layout';
 
 const DESKTOP_UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+const ORIGIN = 'http://127.0.0.1:4173';
 const SEEDED_MEMO =
   'これは合成データの共有メモです。キーノートで発表されたサーバーレスとエージェントの要点を、後で AI に読ませるための全文テキストです。';
 
@@ -157,10 +158,10 @@ for (const vp of [
 
       await expect(page.getByTestId(`share-state-${shareId}`)).toHaveText('有効');
       await expect(page.getByTestId(`share-url-${shareId}`)).toContainText(
-        `https://share.example.invalid/share/${shareId}`,
+        `${ORIGIN}/share/${shareId}`,
       );
       await expect(page.getByTestId(`share-index-url-${shareId}`)).toContainText(
-        `https://share.example.invalid/share/${shareId}/llms.txt`,
+        `${ORIGIN}/share/${shareId}/llms.txt`,
       );
       await expect(page.getByTestId(`share-copy-markdown-${shareId}`)).toBeVisible();
       await expect(page.getByTestId('ai-tokens-empty')).toBeVisible();

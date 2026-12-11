@@ -25,7 +25,13 @@ function time(value: number): string {
  * the shared builder and only the thumbnails the service projected from
  * shareable photo rows. It never receives the raw owner source.
  */
-export function SharePreview({ preview }: { preview: SharePreviewModel }) {
+export function SharePreview({
+  preview,
+  includeMarkdown = true,
+}: {
+  preview: SharePreviewModel;
+  includeMarkdown?: boolean;
+}) {
   const { doc, photos } = preview;
   return (
     <VStack gap={3} data-testid="share-preview">
@@ -165,7 +171,7 @@ export function SharePreview({ preview }: { preview: SharePreviewModel }) {
         ))
       )}
 
-      {preview.markdown && (
+      {includeMarkdown && preview.markdown && (
         <VStack gap={2}>
           <Heading level={4}>AI Markdown プレビュー</Heading>
           <Text size="sm" color="secondary">
