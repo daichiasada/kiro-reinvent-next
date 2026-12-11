@@ -54,6 +54,7 @@ export function DesktopShell({
       sideNav={
         <SideNav
           aria-label="メインメニュー"
+          data-print-hide="true"
           header={
             <SideNavHeading
               heading="re:Invent Companion"
@@ -75,7 +76,7 @@ export function DesktopShell({
         <Layout
           height="fill"
           header={
-            <LayoutHeader padding={4} hasDivider>
+            <LayoutHeader padding={4} hasDivider data-print-hide="true">
               <HStack gap={2} vAlign="center">
                 <Icon icon={current.icon} size="md" />
                 <Heading level={1} data-testid="screen-title">{current.label}</Heading>

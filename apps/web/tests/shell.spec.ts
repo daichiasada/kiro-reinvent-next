@@ -147,10 +147,10 @@ test.describe('desktop 1280x800', () => {
     await expect(page.getByTestId('timeline-list')).toBeVisible();
 
     await page.getByTestId('nav-memos').click();
-    await expect(page.getByTestId('memos-list')).toBeVisible();
-    await expect(page.getByTestId('memos-detail')).toBeVisible();
-    await page.getByTestId('memos-item-day-2').click();
-    await expect(page.getByTestId('memos-detail-title')).toHaveText('2日目レポート');
+    await expect(page.getByTestId('memo-list')).toBeVisible();
+    await expect(page.getByTestId('memo-detail')).toBeVisible();
+    await page.getByTestId('memo-report-r-memo-empty').click();
+    await expect(page.getByTestId('memo-report-title')).toHaveText('空のレポート');
   });
 
   test('skip link is visible on focus and sidebar links are keyboard reachable', async ({ page }) => {
