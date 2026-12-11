@@ -475,6 +475,103 @@ const photoEntry = (id, atMs, caption, extra = {}) => ({
   ...extra,
 });
 
+// T-051 conversation half: three completely synthetic saved sessions. The
+// long untitled one has 250 turns so the detail view exercises its 200-turn
+// page size. Times are chosen so the untitled fallback is `会話 15:02`.
+const aiConversationStart = D2('22:10:00');
+const userConversationStart = D1('20:32:00');
+const longConversationStart = D2('23:02:00');
+const longConversationItems = Array.from({ length: 250 }, (_, index) => {
+  const turn = index + 1;
+  const last = turn === 250;
+  const lang = last ? 'en' : index % 2 === 0 ? 'en' : 'ja';
+  return {
+    at: longConversationStart + index * 7_000,
+    lang,
+    original: last
+      ? 'This is the final saved turn.'
+      : lang === 'en'
+        ? `Long conversation turn ${turn}.`
+        : `長い会話の発話 ${turn}。`,
+    translated: last
+      ? 'これが最後の保存された発話です。'
+      : lang === 'en'
+        ? `長い会話の発話 ${turn}。`
+        : `Long conversation turn ${turn}.`,
+  };
+});
+const conversationSessions = [
+  {
+    id: 'conv-ai-runtime',
+    startedAt: aiConversationStart,
+    endedAt: D2('22:18:00'),
+    title: 'AgentCore Runtime と Gateway の質問',
+    titleSource: 'ai',
+    langs: ['en', 'ja'],
+    items: [
+      {
+        at: aiConversationStart + 10_000,
+        lang: 'en',
+        original: 'How does the runtime keep session state?',
+        translated: 'ランタイムはどのようにセッション状態を保持しますか？',
+      },
+      {
+        at: aiConversationStart + 65_000,
+        lang: 'ja',
+        original: 'セッションごとに状態を分けています。',
+        translated: 'State is kept separately for each session.',
+      },
+      {
+        at: aiConversationStart + 130_000,
+        lang: 'en',
+        original: 'Can the gateway share tools between agents?',
+        translated: 'ゲートウェイはエージェント間でツールを共有できますか？',
+      },
+      {
+        at: aiConversationStart + 200_000,
+        lang: 'ja',
+        original: '共有する場合もアクセス権限は分けたままです。',
+        translated: 'Sharing still keeps access permissions separated.',
+      },
+    ],
+  },
+  {
+    id: 'conv-user-serverless',
+    startedAt: userConversationStart,
+    endedAt: D1('20:41:00'),
+    title: '展示ブースで話したサーバーレスのこと',
+    titleSource: 'user',
+    langs: ['ja', 'en'],
+    items: [
+      {
+        at: userConversationStart + 12_000,
+        lang: 'ja',
+        original: 'イベント駆動の構成を相談しました。',
+        translated: 'We discussed an event-driven architecture.',
+      },
+      {
+        at: userConversationStart + 90_000,
+        lang: 'en',
+        original: 'Queues absorb the traffic spikes.',
+        translated: 'キューがトラフィックの急増を吸収します。',
+      },
+      {
+        at: userConversationStart + 175_000,
+        lang: 'ja',
+        original: '再試行と冪等性も確認できました。',
+        translated: 'We also confirmed retries and idempotency.',
+      },
+    ],
+  },
+  {
+    id: 'conv-long-untitled',
+    startedAt: longConversationStart,
+    endedAt: D2('23:35:00'),
+    langs: ['en', 'ja'],
+    items: longConversationItems,
+  },
+];
+
 const timelineBackup = {
   schema: 'retranslate-backup',
   version: 1,
@@ -538,7 +635,7 @@ const timelineBackup = {
       photoEntry('e-photo-day2-2', D2('17:15:00'), 'AgentCore 2'),
       photoEntry('e-photo-day2-single', D2('18:30:00'), '会場の外'),
     ],
-    convSessions: [],
+    convSessions: conversationSessions,
     camShots: [],
     trash: [
       {

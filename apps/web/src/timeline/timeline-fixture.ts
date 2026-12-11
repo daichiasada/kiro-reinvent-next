@@ -1,5 +1,9 @@
 import { parseBackup } from '../../../../services/shared/backup-reader';
 import {
+  buildConversationViewModel,
+  type ConversationViewModel,
+} from '../../../../services/shared/conversation-view';
+import {
   buildCaptionsViewModel,
   type CaptionsViewModel,
 } from '../../../../services/shared/captions-view-model';
@@ -28,3 +32,4 @@ export const timelineSupplement: TimelineSupplement = supplement;
 export const timelineBackup = backup;
 export const timelineViewModel: TimelineViewModel = buildTimelineViewModel(backup, supplement);
 export const captionsViewModel: CaptionsViewModel = buildCaptionsViewModel(backup, supplement);
+export const conversationViewModel: ConversationViewModel = buildConversationViewModel(backup);

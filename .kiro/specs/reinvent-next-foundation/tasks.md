@@ -262,7 +262,7 @@ also referenced in commits.
     740x360, 1280x800, 1920x1080) pass. Screenshots are gitignored under
     `apps/web/tests/artifacts/`.
   - Depends on: T-020, T-021, T-032.
-- [ ] **T-051 Captions and conversation views.**
+- [x] **T-051 Captions and conversation views.**
   - Captions half done (T-051): `services/shared/captions-view-model.ts` joins
     `oplog.ops` caption runs to `oplog.texts`, resolves `photoIds` to visible
     photo entries, reads optional summaries, and resolves fixture
@@ -278,8 +278,22 @@ also referenced in commits.
     caption rows open the same `op:<id>` detail through simple `App`
     navigation state. Unit tests and Playwright cover all six viewports,
     no external requests, no nested buttons, no overflow, and 40px targets.
-    **The conversation half remains open**; do not mark T-051 complete until
-    it is implemented.
+  - Conversation half done (T-051): `services/shared/conversation-view.ts`
+    turns reader-validated `convSessions` into a newest-first list with
+    client-side title/original/translated search, `会話 HH:mm` fallback and
+    AI-title summary labels, turn counts/last lines, speaker/language labels,
+    and 200-turn pagination metadata. `timeline.json` carries three synthetic
+    sessions: an AI-titled conversation, a user-titled conversation, and an
+    untitled 250-turn mixed ja/en conversation. `ConversationsScreen` replaces
+    the placeholder with search, list rows, phone list → detail/back, desktop
+    two-pane, start/end/duration, original and translated turns, `もっと表示`
+    for the remaining 50 turns, and empty states. It is read-only: speech
+    synthesis/`読み上げ`, edit, rename, and delete are intentionally absent;
+    no microphone, AWS, network call, storage write, or real user data.
+  - Verification: root `npm run check` (119 tests) and `npm run typecheck`,
+    `apps/web npm run build`, `npx astryx doctor --built dist` (15 pass / 0
+    fail), and the full Playwright suite including 26 conversation tests at
+    412x915, 360x780, 915x412, 740x360, 1280x800, and 1920x1080.
   - Depends on: T-020, T-021, T-032.
 - [ ] **T-052 Photo map and location history.**
 - [ ] **T-053 Memo reports and exports.**

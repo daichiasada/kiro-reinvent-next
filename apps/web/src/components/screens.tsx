@@ -8,6 +8,7 @@ import { Text } from '@astryxdesign/core/Text';
 import { useState } from 'react';
 import { NAV_BY_ID, type NavId } from '../navigation';
 import { CaptionsScreen } from '../captions/CaptionsScreen';
+import { ConversationsScreen } from '../conversations/ConversationsScreen';
 import { TimelineScreen } from '../timeline/TimelineScreen';
 
 const MEMO_ITEMS = [
@@ -111,5 +112,6 @@ export function Screen({
   if (id === 'captions') {
     return <CaptionsScreen desktop={desktop} requestedRunId={captionRunId} />;
   }
+  if (id === 'conversations') return <ConversationsScreen desktop={desktop} />;
   return <SimpleScreen id={id} />;
 }
