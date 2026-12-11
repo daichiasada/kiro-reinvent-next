@@ -23,9 +23,17 @@ also referenced in commits.
   - `infra/bin/`, `infra/lib/`, and a `ReInventCompanion` stack.
   - Done (T-010): environment-agnostic empty `ReInventCompanion` stack with synth-safe outputs; `npx cdk synth` passes. Web/API URL outputs are deferred until data/hosting resources exist because account/region/data ownership is undecided.
   - Depends on: T-001.
-- [ ] **T-011 Create the web app shell.**
+- [x] **T-011 Create the web app shell.**
   - Vite + React + TypeScript + Astryx.
   - Desktop sidebar and phone bottom navigation, with the correct breakpoint.
+  - Done (T-011): `apps/web` with Astryx 0.7.22, `useDesktop` gated by
+    `(min-width: 900px) and (pointer: fine) and (hover: hover)`, desktop sidebar and
+    header/content frame, phone bottom tabs plus その他 sheet, and placeholder
+    Timeline/Memos master-detail. `npm run build`, `npm run check`, and
+    `npx astryx doctor --built dist` pass (16 pass / 0 fail); Playwright smoke has
+    7 passing tests across 412x915, 360x780, 915x412, 740x360, and 1280x800. No
+    backend, AWS, user data, or deployment. Details in `apps/web/README.md` and
+    `qa/reports/T-011-web-shell.md`.
   - Depends on: T-001.
 - [x] **T-012 Add the model-policy module.**
   - Model registry, timeouts, token caps, daily counters, and cost estimates.

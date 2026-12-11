@@ -16,6 +16,7 @@ playwright-report/
 test-results/
 qa/.auth/
 qa/media/
+apps/web/tests/artifacts/
 outputs.json
 config.json
 *.local.md

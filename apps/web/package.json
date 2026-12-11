@@ -1,0 +1,31 @@
+{
+  "name": "reinvent-next-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "re:Invent Companion Next web app shell (T-011). Placeholder content only; no backend, AWS, or user data.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p . && vite build",
+    "preview": "vite preview",
+    "check": "node scripts/use-desktop-check.mjs",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.22",
+    "@astryxdesign/theme-neutral": "0.7.22",
+    "@heroicons/react": "^2.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "0.7.22",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "5.9.3",
+    "vite": "^8.3.8"
+  }
+}
