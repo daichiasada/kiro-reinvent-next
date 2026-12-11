@@ -251,9 +251,9 @@ backend, network fetch, real photo, real user record, or deployment.
   Vegas day). A `cover` override chooses the group cover; otherwise the
   earliest photo is used.
 - `services/shared/fixtures/timeline.json` is deterministic synthetic data:
-  three days (the third is intentionally empty), sessions with
-  code/track/venue, memos, captions, a manual stay, location fixes (stay and
-  move), hidden and trashed markers, and photo groups. Its unknown
+  three days (the third is session-only, with no personal records), sessions
+  with code/track/venue, memos, captions, a manual stay, location fixes
+  (stay and move), hidden and trashed markers, and photo groups. Its unknown
   `timelineFixture` block supplies the reference data the backup schema does
   not have: session catalog, place display names, day range, and tiny
   generated PNG data URLs. The backup reader ignores that block.
@@ -265,7 +265,8 @@ backend, network fetch, real photo, real user record, or deployment.
 
 - `TimelineScreen` keeps the existing shell scaffold: desktop `Layout` with
   the list in the start panel and detail in the content pane; phone shows
-  the list and opens a `BottomSheet` detail. Day tabs include the empty day.
+  the list and opens a `BottomSheet` detail. Day tabs include the third
+  session-only day.
 - Rows show time, kind, title, planned/inferred badges, session
   code/track/venue, place names, memo text, and caption excerpts/summary
   points. A day with no records shows an empty state.
@@ -288,7 +289,7 @@ grouping and cover selection, empty days, and input immutability.
 
 `tests/timeline.spec.ts` runs at 412x915, 360x780, 915x412, 740x360,
 1280x800, and 1920x1080. It checks day switching, badges, hidden/trash
-absence, empty state, 5 square thumbnails per phone row, lazy loading and
+absence, session-only third day, 5 square thumbnails per phone row, lazy loading and
 object-URL revocation, Astryx Lightbox button/arrow navigation, desktop
 two-pane selection, phone bottom-sheet dismissal, no external requests, no
 horizontal overflow, and 40px tap targets. Screenshots are written to the
@@ -580,3 +581,98 @@ entry order, lightbox navigation, each download's filename/MIME/content,
 object-URL revocation, print media showing only the report, no external
 requests, no horizontal overflow, and no under-40px targets. Screenshots
 are gitignored under `tests/artifacts/`.
+---
+
+## Next sessions from keynote captions (T-054)
+
+The Captions detail can now recommend sessions from a saved captions run.
+Everything is **local, deterministic, and rule-only**: there is no Bedrock,
+AWS SDK, AI call, network request, real user data, or fixture write.
+
+### Fixture catalog and clock
+
+`services/shared/fixtures/timeline.json` (`timelineFixture.sessions`) is the
+synthetic catalog. It has 12 rows across 2026-12-01..03: `KEY001` with the
+opening-keynote title, the remaining session rows with distinct
+topics/tracks/levels/formats/venues/times (including an already-started
+session), one resident all-day expo row (`EXPO00`, `resident: true`), one
+duplicate code (`AIM402` twice), and one already-planned session (`SVS301`,
+`status: "planned"`). The third timeline day has catalog sessions but no
+personal records.
+The day-1 captions run is linked to `session:keynote` through the existing
+`op:op-captions-day1` `linkEvent` override, so the recommendation source is
+the saved keynote captions. The resident expo is catalog metadata only: the
+timeline skips it as a row and as a photo-attachment target.
+
+`src/captions/next-sessions-fixture.ts` binds that catalog and a fixed
+fixture clock, `2026-12-01T18:05:00Z`. The clock is a function argument, not
+a global `Date.now()`; tests can also open the app with `?now=<epoch|ISO>`
+to reach states such as "no upcoming sessions".
+
+### Pure rule engine
+
+`services/shared/next-sessions.ts` is a pure module with no DOM, storage,
+clock, network, or AWS dependency:
+
+- `extractInformativeTerms` tokenizes only the run's English lines, removes
+  stop-words/generic verbs, normalizes simple variants (`agents` → `agent`,
+  `runtimes` → `runtime`), and returns frequency-ordered unique terms.
+- `hasEnoughCaptionText` gates the UI: at least 3 non-empty English lines
+  and 80 characters. Japanese lines do not count.
+- `recommendNextSessions` considers sessions that start in the next three
+  days and have not started. It excludes keynotes, expo/resident rows,
+  social/party rows, `status: "planned"` rows, sessions already in the
+  local plan, and skipped ids/codes. It scores the remaining sessions by
+  weighted matches against title, topics, track, format, code,
+  level/venue/room, then collapses duplicate codes.
+- A greedy diversity pass adds a bonus for a track not yet represented,
+  then returns at most six picks. Each pick has a reason and a quote copied
+  verbatim from an actual English line (`quoteLineIndex` points at it); a
+  candidate without a real matching line is never returned. Picks that
+  overlap the current plan stay in the list with
+  `計画と時間が重なっています`.
+- Already-planned sessions are returned separately and are never sent to
+  the scorer. The result also carries `upcomingSessions`, so the UI can
+  distinguish "nothing in the next three days" from "no keyword match".
+- The rule-only label is `ルールベース（AI・AWS 不使用）`; the data notice
+  is `英語の字幕だけを端末内で解析します`.
+
+`NextSessionPlanStore` keeps an in-memory plan and mirrors it to an
+injected key/value storage. The browser passes `localStorage`; the key is
+`reinvent-next:next-session-plan:v1:synthetic-user-001`. It supports
+add/remove/skip, ignores malformed/mismatched stored state, and never
+writes the fixture or parsed backup. Storage failures fall back to memory.
+
+### UI
+
+- The Captions detail has `次のセッションを探す`. It is disabled with an
+  explanation (`英語の字幕が3行・80文字以上…`) for short runs such as
+  `op-captions-day2-nosummary`.
+- Phone opens a tall Astryx `BottomSheet`; desktop opens an Astryx
+  `Dialog`. Both show the keynote name, the local-analysis notice, the
+  rule-only label, up to six picks, and the `すでに計画済み` list.
+- Each pick shows date/time, venue/room, track, level, format, reason, the
+  real English quote, and an overlap warning when applicable. `計画に追加`
+  moves it to the local plan; the plan list shows `追加済み` and `外す`
+  (for locally added rows). `スキップ` hides a pick for this synthetic user.
+- With `?now=` past the catalog, the panel shows
+  `これから3日間に、開始前のセッションはありません。`.
+- All controls are Astryx buttons (44px minimum via the theme), focusable
+  by keyboard; the sheet/dialog closes with Escape. No external request is
+  made while opening, adding, removing, or skipping.
+
+### Tests
+
+`services/shared/next-sessions.test.mjs` covers keyword extraction and the
+English-text gate, keynote/resident/party/past/planned/duplicate filtering,
+quote validity against the input lines, overlap warnings, track diversity,
+the no-upcoming state, and plan add/remove/skip persistence keyed by the
+synthetic user with fixture immutability.
+
+`tests/next-sessions.spec.ts` runs at 412x915, 360x780, and 1280x800. It
+checks the button/disabled explanation, keynote/data-notice/rule label,
+six picks with time/venue/track/level/format/reason/quote, duplicate/keynote/
+expo/past exclusion, the overlap warning, the already-planned fixture row,
+add-to-plan and remove through `localStorage`, the no-upcoming message,
+keyboard open/close, no external requests, no horizontal overflow, and
+40px targets (including a dedicated 360px layout check).

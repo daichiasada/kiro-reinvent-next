@@ -216,7 +216,8 @@ test('explicit day list includes empty days and the timeline fixture has every r
     vm.days.map((day) => day.key),
     ['2026-12-01', '2026-12-02', '2026-12-03'],
   );
-  assert.equal(vm.days[2].rows.length, 0);
+  assert.equal(vm.days[2].rows.filter((row) => row.kind !== 'session').length, 0);
+  assert.ok(vm.days[2].rows.some((row) => row.id === 'session:serverless-scale'));
 
   const day1 = vm.days[0].rows;
   const kinds = new Set(day1.map((row) => row.kind));

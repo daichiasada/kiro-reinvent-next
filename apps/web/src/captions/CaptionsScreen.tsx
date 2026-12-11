@@ -17,7 +17,13 @@ import {
   type CaptionPhoto,
   type CaptionRun,
 } from '../../../../services/shared/captions-view-model';
+import {
+  MIN_ENGLISH_CHARS,
+  MIN_ENGLISH_LINES,
+  hasEnoughCaptionText,
+} from '../../../../services/shared/next-sessions';
 import type { TimelinePhoto } from '../../../../services/shared/timeline-view-model';
+import { NextSessionsPanel } from './NextSessionsPanel';
 import { PhotoGalleryProvider, usePhotoGallery } from '../timeline/PhotoGallery';
 import { photoBlob } from '../timeline/photo-blobs';
 import { captionsViewModel } from '../timeline/timeline-fixture';
@@ -327,8 +333,10 @@ function CaptionDetail({
 }) {
   const [photoIndex, setPhotoIndex] = useState(0);
   const [highlightedLines, setHighlightedLines] = useState<number[]>([]);
+  const [nextSessionsOpen, setNextSessionsOpen] = useState(false);
   const scrollRef = useRef<HTMLElement | null>(null);
   const lineRefs = useRef<(HTMLElement | null)[]>([]);
+  const enoughCaptionText = hasEnoughCaptionText(run.lines);
 
   const selectPhoto = (index: number) => {
     const clamped = Math.max(0, Math.min(index, run.photos.length - 1));
@@ -403,6 +411,34 @@ function CaptionDetail({
           {`${formatCaptionDuration(run.durationMs)} · ${run.lineCount}行 · 写真${run.photoCount}枚`}
         </Text>
       </VStack>
+
+      <VStack gap={1} data-testid="captions-next-sessions">
+        <HStack gap={2} vAlign="center" wrap="wrap">
+          <Button
+            label="次のセッションを探す"
+            variant="secondary"
+            isDisabled={!enoughCaptionText}
+            onClick={() => setNextSessionsOpen(true)}
+            data-testid="captions-next-sessions-open"
+          />
+        </HStack>
+        {!enoughCaptionText && (
+          <Text
+            size="sm"
+            color="secondary"
+            textWrap="pretty"
+            data-testid="captions-next-sessions-disabled-reason"
+          >
+            {`英語の字幕が${MIN_ENGLISH_LINES}行・${MIN_ENGLISH_CHARS}文字以上あると、次のセッションを探せます。`}
+          </Text>
+        )}
+      </VStack>
+      <NextSessionsPanel
+        isOpen={nextSessionsOpen}
+        onOpenChange={setNextSessionsOpen}
+        desktop={desktop}
+        run={run}
+      />
 
       <CaptionPhotoStage run={run} photoIndex={photoIndex} onSelectPhoto={selectPhoto} />
       <CaptionSummary run={run} />
