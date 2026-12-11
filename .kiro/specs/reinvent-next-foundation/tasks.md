@@ -527,8 +527,20 @@ matching compatibility task and T-032.
 
 ## Decisions needed from the owner
 
-1. Repository name and visibility.
-2. AWS account and region for the new stack.
-3. Which features must be in the first usable release.
-4. Whether the new app may write to the existing backup bucket or needs a separate bucket.
-5. Whether Bedrock Gateway and AgentCore previews are acceptable for non-production experiments.
+Resolved:
+
+- Repository name and visibility: `daichiasada/kiro-reinvent-next`, public.
+- AWS account and region: the same account and us-west-2 as the current apps.
+- Identity: reuse the existing Cognito user pool and identity pool.
+- Existing backups are read-only inputs. The new app must not overwrite or delete them.
+- New resources are additive and use new names (see `docs/adr/0008-aws-environment.md`).
+- Bedrock Gateway remains a no-go until preview access, model support, Regions, and price are
+  confirmed. AgentCore Runtime experiments are allowed only in a disposable stack.
+
+Still open:
+
+1. Which features must be in the first usable release of the new app.
+2. Whether the new app may later write to the existing backup bucket, or should use a separate
+   bucket with a migration path.
+3. Whether the owner is ready for the parallel-use drill (T-060) after the remaining read-only
+   features are connected to a test backend.
