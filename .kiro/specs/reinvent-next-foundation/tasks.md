@@ -473,7 +473,43 @@ also referenced in commits.
     keyboard, layout/40px targets, and no external requests. Cost is ¥0.
     Details in `apps/web/README.md` and `qa/reports/T-055-navigator.md`.
   - Depends on: T-020, T-021, T-032, T-041.
-- [ ] **T-056 Reference mode for colleagues.**
+- [x] **T-056 Reference mode for colleagues.**
+  - Done (T-056): the owner share UI now produces working same-origin
+    `/share/<uuid>` links. `apps/web/src/share/local-share-contract.ts` is the
+    read-only type/constant boundary; `local-share-store.ts` (owner only)
+    persists the exact sanitized SnapshotDoc, safe thumbnails, Markdown,
+    llms.txt, and per-day Markdown to `localStorage`
+    (`reinvent-next.share.published.v1`) and mirrors them to a same-origin
+    Vite dev/preview relay (`scripts/local-share-relay.ts`), so a genuinely
+    isolated browser context can open the link. `share-loader.ts` prefers the
+    local store, then the relay, then the legacy `/share-api/<uuid>` path;
+    old `/share/?fixture=...` links still open. The viewer converts the
+    published SnapshotDoc to the existing read-only model and also renders
+    caption full text/conversations, with no edit-capable imports.
+  - The relay serves `/share/<uuid>` (rewritten to the separate share bundle),
+    `llms.txt`, `index.md`, `<day>.md`, and `index.json`; revoked/expired or
+    passcode-protected shares return a not-available message. Passcode shares
+    never get Markdown/llms URLs (service enforced) and the owner UI disables
+    that option; the passcode field is now actually passed to the service.
+    `ShareOwnerContent` displays/copies absolute same-origin URLs.
+  - `scripts/share-bundle-check.mjs` runs after every `apps/web` build and
+    fails on owner/app imports or write APIs in the `/share/` source graph or
+    built bundle. Root `npm run check` (159 tests), `npm run typecheck`,
+    `apps/web npm run build`, `npx astryx doctor --built dist` (15 pass /
+    0 fail), and the full Playwright suite (169 tests, including the new
+    `reference-mode.spec.ts` at 412x915 and 1280x800) pass. The new spec
+    covers default-category publish, exact preview text/day/photo matching,
+    same-context and isolated-context viewing, AI Markdown content, llms.txt
+    link resolution, revoke blocking viewer/Markdown/index, history/caption
+    confirmation and inclusion, passcode with no Markdown, old T-021 fixture
+    links, no external requests, no overflow, and keyboard dialog closure.
+  - **Deferred to T-060 backend:** a real owner-scoped share API, DDB/S3
+    persistence and thumbnails, CloudFront/static rewrites for the new URL
+    shape, server-side passcode/rate limiting, production AI document routes
+    and headers, live AI-client checks, and deployed Playwright. No AWS, real
+    user data, or deployment in this task; cost is ¥0.
+  - Details in `apps/web/README.md` and `qa/reports/T-056-reference-mode.md`.
+  - Depends on: T-021, T-031, T-032.
 
 Each task must include phone and PC tests, a data-safety note, and a cost note. Dependencies: the
 matching compatibility task and T-032.

@@ -6,9 +6,10 @@
   "description": "re:Invent Companion Next web app. T-050 timeline from synthetic fixtures; no backend, AWS, or user data.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -p . && vite build",
+    "build": "tsc -p . && vite build && node scripts/share-bundle-check.mjs",
     "preview": "vite preview",
     "check": "node scripts/use-desktop-check.mjs",
+    "check:share-bundle": "node scripts/share-bundle-check.mjs",
     "test": "playwright test"
   },
   "dependencies": {

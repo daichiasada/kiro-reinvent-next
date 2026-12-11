@@ -187,9 +187,19 @@ export interface ShareRecord {
   markdownUrl?: string;
   /** Safe projection from the same builder used by the preview/publish path. */
   doc: SnapshotDoc;
+  /** Safe thumbnail data URLs keyed by photo item id. Never photoOriginal. */
+  photos: Record<string, string>;
   markdown: string;
   llmsIndex: string;
 }
+
+export interface ShareServiceChange {
+  type: 'publish' | 'revoke' | 'purge' | 'purge-expired';
+  /** Current share records after the change. */
+  shares: ShareRecord[];
+}
+
+export type ShareServiceObserver = (change: ShareServiceChange) => void | Promise<void>;
 
 export type ShareTokenViewState = ShareTokenLifecycleState | 'blocked';
 
@@ -276,6 +286,12 @@ export interface LocalShareServiceOptions {
   now?: () => number;
   baseUrl?: string;
   seed?: OwnerShareSeed;
+  /**
+   * Optional local bridge. The browser binding uses it to mirror published
+   * snapshots into the read-only share store and the local dev relay; the
+   * shared mock remains network-free by default.
+   */
+  onChange?: ShareServiceObserver;
 }
 
 interface StoredShare {
@@ -293,6 +309,7 @@ interface StoredShare {
   indexUrl?: string;
   markdownUrl?: string;
   doc: SnapshotDoc;
+  photos: Record<string, string>;
   markdown: string;
   llmsIndex: string;
 }
@@ -344,6 +361,16 @@ function stringArray(value: unknown, max: number): string[] {
 function safePhoto(value: unknown): string | undefined {
   if (typeof value !== 'string' || value.length > MAX_PREVIEW_PHOTO_CHARS) return undefined;
   return PHOTO_DATA_URL.test(value) ? value : undefined;
+}
+
+function safePhotoMap(value: unknown): Record<string, string> {
+  if (!isRecord(value)) return {};
+  const photos: Record<string, string> = {};
+  for (const [id, photo] of Object.entries(value).slice(0, 5000)) {
+    const safe = safePhoto(photo);
+    if (safe) photos[id.slice(0, 160)] = safe;
+  }
+  return photos;
 }
 
 function isTrashed(item: OwnerShareItem): boolean {
@@ -529,6 +556,7 @@ function publicShare(share: StoredShare, now: number): ShareRecord {
     indexUrl: share.indexUrl,
     markdownUrl: share.markdownUrl,
     doc: share.doc,
+    photos: safePhotoMap(share.photos),
     markdown: share.markdown,
     llmsIndex: share.llmsIndex,
   };
@@ -743,6 +771,7 @@ export class LocalShareService implements ShareService {
   private readonly now: () => number;
   private readonly baseUrl: string;
   private readonly seed: OwnerShareSeed;
+  private readonly onChange?: ShareServiceObserver;
   private shares: StoredShare[] = [];
   private tokens: StoredToken[] = [];
 
@@ -759,7 +788,20 @@ export class LocalShareService implements ShareService {
     this.now = options.now ?? (() => Date.now());
     this.baseUrl = options.baseUrl ?? SHARE_SERVICE_DEFAULT_BASE_URL;
     this.seed = options.seed ?? createSyntheticShareSeed();
+    this.onChange = options.onChange;
     this.load();
+  }
+
+  private async emit(type: ShareServiceChange['type']): Promise<void> {
+    if (!this.onChange) return;
+    try {
+      await this.onChange({
+        type,
+        shares: this.shares.map((share) => publicShare(share, this.now())),
+      });
+    } catch {
+      // A local bridge failure must never break the owner's share operation.
+    }
   }
 
   private load(): void {
@@ -773,7 +815,11 @@ export class LocalShareService implements ShareService {
     try {
       const parsed: unknown = JSON.parse(raw);
       if (!isRecord(parsed) || parsed.version !== 1) return;
-      this.shares = Array.isArray(parsed.shares) ? parsed.shares.filter(isStoredShare) : [];
+      this.shares = Array.isArray(parsed.shares)
+        ? parsed.shares
+            .filter(isStoredShare)
+            .map((share) => ({ ...share, photos: safePhotoMap(share.photos) }))
+        : [];
       // Never trust a raw `token` field even if a future/corrupt value has one.
       this.tokens = Array.isArray(parsed.tokens)
         ? parsed.tokens.filter(isStoredToken).map((token) => ({
@@ -857,13 +903,16 @@ export class LocalShareService implements ShareService {
       throw new ShareServiceError('invalid-options', 'expiresAt must be epoch milliseconds');
     }
     const id = randomUuid();
-    const aiMarkdown = (options.markdown ?? options.aiMarkdown) !== false;
+    const passcodeProtected = typeof options.passcode === 'string' && options.passcode.length > 0;
+    // A passcode-protected viewer must not be bypassed by an unauthenticated
+    // Markdown/llms.txt URL, so passcode shares never offer AI documents.
+    const aiMarkdown =
+      !passcodeProtected && (options.markdown ?? options.aiMarkdown) !== false;
     const publishedAt = options.publishedAt ?? new Date(this.now()).toISOString();
     const projection = this.buildProjection(options, { indexId: id, publishedAt, aiMarkdown });
-    const passcode =
-      typeof options.passcode === 'string' && options.passcode.length > 0
-        ? await hashSharePasscode(options.passcode)
-        : null;
+    const passcode = passcodeProtected
+      ? await hashSharePasscode(options.passcode as string)
+      : null;
     const stored: StoredShare = {
       id,
       title: projection.doc.title,
@@ -879,11 +928,13 @@ export class LocalShareService implements ShareService {
       indexUrl: aiMarkdown ? projection.indexUrl : undefined,
       markdownUrl: aiMarkdown ? projection.markdownUrl : undefined,
       doc: projection.doc,
+      photos: projection.photos,
       markdown: aiMarkdown ? projection.markdown : '',
       llmsIndex: aiMarkdown ? projection.llmsIndex : '',
     };
     this.shares = [stored, ...this.shares];
     this.save();
+    await this.emit('publish');
     return {
       id,
       url: stored.url,
@@ -909,6 +960,7 @@ export class LocalShareService implements ShareService {
     if (!share) return undefined;
     if (share.revokedAt === null) share.revokedAt = this.now();
     this.save();
+    await this.emit('revoke');
     return publicShare(share, this.now());
   }
 
@@ -917,7 +969,10 @@ export class LocalShareService implements ShareService {
     this.shares = this.shares.filter((entry) => entry.id !== id);
     this.tokens = this.tokens.filter((entry) => entry.shareId !== id);
     const removed = this.shares.length !== before;
-    if (removed) this.save();
+    if (removed) {
+      this.save();
+      await this.emit('purge');
+    }
     return removed;
   }
 
@@ -939,6 +994,7 @@ export class LocalShareService implements ShareService {
     this.shares = this.shares.filter((share) => !purgeIds.has(share.id));
     this.tokens = this.tokens.filter((token) => !purgeIds.has(token.shareId));
     this.save();
+    await this.emit('purge-expired');
     return purgeIds.size;
   }
 

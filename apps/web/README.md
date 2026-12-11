@@ -757,3 +757,89 @@ The `ハンズオン` destination now renders `HandsOnScreen`:
   safe rel tokens, persistence after reload, note append only on tap,
   cancel/error retention, loading, layout/40px targets, and no external
   requests.
+## T-056 Reference mode for colleagues
+
+### What was connected
+
+T-032 could publish only into the owner mock (`reinvent-next.share.v1`) with
+`https://share.example.invalid` URLs, while T-021's `/share/` viewer could
+read only old `/share-api/<uuid>` envelopes or `?fixture=` data. T-056 joins
+those pieces without AWS:
+
+- `src/share/local-share-contract.ts` defines the read-only published-share
+  shape and constants. It is types/constants only, so the `/share/` bundle
+  has no owner dependency.
+- `src/share/local-share-store.ts` is owner-only. `LocalShareService`'s new
+  `onChange` observer writes the exact sanitized SnapshotDoc, safe photo
+  thumbnails, full/day Markdown, and llms.txt to
+  `localStorage["reinvent-next.share.published.v1"]`. It also mirrors the
+  same records to the local relay.
+- `scripts/local-share-relay.ts` is a Vite dev/`vite preview` plugin. It
+  keeps synthetic records in process memory and provides
+  `POST /__local-share/sync`, `GET /__local-share/<id>`, and same-origin
+  `/share/<uuid>`, `/share/<uuid>/llms.txt`, `index.md`, `<day>.md`, and
+  `index.json`. The relay is why a truly isolated Playwright browser context
+  (no shared localStorage) can open a locally published URL. It is not in
+  the app bundle and does not exist on a plain static/production host.
+- `src/share/share-loader.ts` reads the local store first, then the relay,
+  then falls back to the old `/share-api/<uuid>` envelope path. New URLs use
+  the `/share/<uuid>` path; old `/share/#<uuid>` and `?fixture=` links keep
+  working.
+- `src/share/local-share-view.ts` is a read-only adapter to the existing
+  viewer model. The viewer also renders caption full text/conversations
+  from the published doc. It has no app-state, DB, AWS, owner-service, or
+  storage-write imports.
+
+### Sharing behavior
+
+- Publish uses the same `buildProjection()` as the exact preview; the local
+  store receives the same doc/photos. The owner UI shows and copies absolute
+  same-origin URLs (`http://127.0.0.1:4173/share/<uuid>` under Playwright).
+- Revoking updates the local store and relay. The viewer, `index.md`,
+  `llms.txt`, and day Markdown return/show
+  `この共有は利用できません` / `This share is not available`.
+- A passcode is passed to `LocalShareService`, stored only as a PBKDF2 hash,
+  and forces `aiMarkdown: false`. The owner UI disables the AI Markdown
+  switch and hides its Markdown preview; the published row has no llms.txt
+  or Markdown link. The relay does not expose a passcode-protected snapshot.
+- The viewer supports title/days/sessions/memos/photos/summaries/places and
+  the explicitly confirmed history/caption text. Photo bytes are only the
+  validated thumbnail data URLs; `photoOriginal`, coordinates,
+  hidden/share-hidden/trash rows, and raw owner source never enter the
+  published record.
+
+### Build check
+
+`npm run build` runs `scripts/share-bundle-check.mjs` after Vite. The check
+walks the source import graph from `src/share/main.tsx` and the built
+`/share/` module graph, failing on:
+
+- owner app modules (`App`, shell/timeline/captions/handson/etc.), the owner
+  `share-service`/`local-share-store`, or write-capable shared modules;
+- `localStorage`/`sessionStorage` writes, IndexedDB, service worker
+  registration, cookie writes, XHR, or `POST`/`PUT`/`PATCH`/`DELETE` fetch
+  calls in the share bundle;
+- AWS SDK markers or owner-service identifiers.
+
+### Tests
+
+`tests/reference-mode.spec.ts` runs the whole flow at 412x915 and 1280x800:
+
+1. default categories, exact preview (day/memo/photo), publish URL;
+2. same-context page reads the local store;
+3. a fresh isolated browser context reads the relay and matches the preview
+   title/days/photos/memo, with private markers absent;
+4. `index.md` contains the selected content; `llms.txt` links are fetched
+   and return Markdown, and `index.json` resolves;
+5. revoke can be cancelled with Escape, then blocks viewer/Markdown/llms;
+6. re-publish with history + caption text requires the confirmation dialog
+   and the AI Markdown then contains both;
+7. a passcode share has no Markdown preview/link and the viewer shows the
+   passcode-protected state;
+8. old T-021 `?fixture=v1#<uuid>` links still open;
+9. no external requests, no horizontal overflow, and keyboard dialog
+   closure.
+
+Local only: no AWS, real user data, deployment, real passcode verification
+UI, or production CDN route is exercised. The relay and local store are a
+local reference-mode harness; the production backend remains T-060.

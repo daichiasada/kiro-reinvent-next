@@ -212,20 +212,26 @@ test('history and captionText require explicit confirmation', async () => {
 
 test('publish stores a share, optional index URLs, and only a passcode hash', async () => {
   const { service, storage } = makeService();
+  const plain = await service.publish(defaultOptions());
+  assert.equal(plain.indexUrl, `https://share.example.invalid/share/${plain.id}/llms.txt`);
+  assert.equal(plain.markdownUrl, `https://share.example.invalid/share/${plain.id}/index.md`);
+
   const result = await service.publish(
     defaultOptions({ passcode: 'correct horse battery staple', expiresAt: NOW + 7 * DAY }),
   );
 
   assert.match(result.id, /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
   assert.equal(result.url, `https://share.example.invalid/share/${result.id}`);
-  assert.equal(result.indexUrl, `https://share.example.invalid/share/${result.id}/llms.txt`);
-  assert.equal(result.markdownUrl, `https://share.example.invalid/share/${result.id}/index.md`);
+  // Passcode shares must not expose unauthenticated AI document URLs.
+  assert.equal(result.indexUrl, undefined);
+  assert.equal(result.markdownUrl, undefined);
 
   const shares = await service.listShares();
-  assert.equal(shares.length, 1);
-  assert.equal(shares[0].state, 'active');
-  assert.equal(shares[0].passcodeProtected, true);
-  assert.equal(shares[0].aiMarkdown, true);
+  const passcodeShare = shares.find((share) => share.id === result.id);
+  assert.ok(passcodeShare);
+  assert.equal(passcodeShare.state, 'active');
+  assert.equal(passcodeShare.passcodeProtected, true);
+  assert.equal(passcodeShare.aiMarkdown, false);
   assert.equal(storedJson(storage).includes('correct horse battery staple'), false);
   assert.match(storedJson(storage), /pbkdf2-sha256\$120000\$/);
 

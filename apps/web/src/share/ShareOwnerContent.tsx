@@ -29,6 +29,7 @@ import {
   CATEGORY_LABELS,
   EXPIRY_OPTIONS,
   SHARE_STATE_LABELS,
+  absoluteShareUrl,
   expiryLabel,
   expiryToTimestamp,
   formatDateTime,
@@ -89,6 +90,7 @@ export function ShareOwnerContent({ service }: { service: ShareService }) {
   }, [refresh]);
 
   const extraEnabled = categories.history || categories.captionText;
+  const markdownAllowed = passcode.length === 0;
 
   const buildOptions = (): SharePublishOptions => ({
     title,
@@ -96,7 +98,8 @@ export function ShareOwnerContent({ service }: { service: ShareService }) {
     categories,
     confirmExtra: extraEnabled ? extraConfirmed : false,
     expiresAt: expiryToTimestamp(expiry, Date.now()),
-    markdown: aiMarkdown,
+    passcode: passcode.length > 0 ? passcode : undefined,
+    markdown: aiMarkdown && markdownAllowed,
   });
 
   const ensureExtrasConfirmed = (): boolean => {
@@ -255,10 +258,16 @@ export function ShareOwnerContent({ service }: { service: ShareService }) {
         <Switch
           label="AI Markdown / llms.txt を発行する"
           description="同じスナップショットから AI 向けの URL も作ります。"
-          value={aiMarkdown}
+          value={aiMarkdown && markdownAllowed}
           onChange={setAiMarkdown}
+          isDisabled={!markdownAllowed}
           data-testid="share-ai-markdown"
         />
+        {!markdownAllowed && (
+          <Text size="sm" color="secondary" data-testid="share-passcode-no-markdown">
+            パスコード付き共有では AI Markdown / llms.txt を発行しません。
+          </Text>
+        )}
       </VStack>
 
       {error && <Banner status="error" title={error} />}
@@ -266,7 +275,7 @@ export function ShareOwnerContent({ service }: { service: ShareService }) {
         <Banner
           status="success"
           title="共有リンクを発行しました"
-          description={published.url}
+          description={absoluteShareUrl(published.url)}
           data-testid="share-published"
         />
       )}
@@ -287,7 +296,7 @@ export function ShareOwnerContent({ service }: { service: ShareService }) {
         />
       </HStack>
 
-      {preview && <SharePreview preview={preview} />}
+      {preview && <SharePreview preview={preview} includeMarkdown={markdownAllowed} />}
 
       <VStack gap={3} data-testid="share-list">
         <HStack gap={2} vAlign="center" hAlign="between" wrap="wrap">
@@ -333,7 +342,7 @@ export function ShareOwnerContent({ service }: { service: ShareService }) {
                     wordBreak="break-all"
                     data-testid={`share-url-${share.id}`}
                   >
-                    {share.url}
+                    {absoluteShareUrl(share.url)}
                   </Text>
                   {share.aiMarkdown && share.indexUrl && (
                     <>
@@ -346,20 +355,20 @@ export function ShareOwnerContent({ service }: { service: ShareService }) {
                         wordBreak="break-all"
                         data-testid={`share-index-url-${share.id}`}
                       >
-                        {share.indexUrl}
+                        {absoluteShareUrl(share.indexUrl)}
                       </Text>
                     </>
                   )}
                 </VStack>
                 <HStack gap={2} wrap="wrap">
                   <CopyButton
-                    text={share.url}
+                    text={absoluteShareUrl(share.url)}
                     label="URL をコピー"
                     testid={`share-copy-url-${share.id}`}
                   />
                   {share.aiMarkdown && share.markdownUrl && (
                     <CopyButton
-                      text={share.markdownUrl}
+                      text={absoluteShareUrl(share.markdownUrl)}
                       label="AI Markdown URL をコピー"
                       testid={`share-copy-markdown-${share.id}`}
                     />
