@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "data": {
+    "app": "re:Translate",
+    "schema": "retranslate-timeline-export",
+    "version": 1,
+    "exportedAt": "2026-12-03T08:00:00.000Z",
+    "timezone": "America/Los_Angeles",
+    "items": [
+      {
+        "id": "session:keynote",
+        "kind": "session",
+        "start": 1796144400000,
+        "end": 1796148000000,
+        "placeName": "Example Hall",
+        "status": "confirmed",
+        "title": "Opening Keynote (synthetic)",
+        "evidence": [
+          "catalog"
+        ],
+        "session": {
+          "eventId": "event-keynote",
+          "title": "Opening Keynote (synthetic)",
+          "titleJa": "基調講演 (合成データ)",
+          "code": "KEY001",
+          "typeLabel": "Keynote",
+          "level": 0,
+          "levelLabel": "",
+          "trackId": "track-ai",
+          "trackJa": "AI",
+          "venueId": "venue-example",
+          "room": "Hall A",
+          "link": "https://example.invalid/catalog?search=KEY001"
+        }
+      },
+      {
+        "id": "memo:1",
+        "kind": "memo",
+        "start": 1796148900000,
+        "end": 1796148900000,
+        "status": "confirmed",
+        "title": "キーノートのメモ",
+        "text": "これは合成データのメモです。AgentCore の発表を確認する。",
+        "evidence": [],
+        "futureItemField": "unknown item fields must be ignored"
+      },
+      {
+        "id": "stay:1",
+        "kind": "stay",
+        "start": 1796151600000,
+        "end": 1796153400000,
+        "placeName": "Example Expo Hall",
+        "status": "inferred",
+        "title": "Example Expo Hall",
+        "evidence": [
+          "stay"
+        ]
+      },
+      {
+        "id": "photo:1",
+        "kind": "photo",
+        "start": 1796154300000,
+        "end": 1796154300000,
+        "status": "confirmed",
+        "title": "会場の写真",
+        "text": "Example ブース",
+        "evidence": [],
+        "photo": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAf/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIQAxAAAAEf/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABBQJ//8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAwEBPwF//8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAgEBPwF//8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAGPwJ//8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPyF//9oADAMBAAIAAwAAABB//8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAwEBPxB//8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAgEBPxB//8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxB//9k="
+      }
+    ],
+    "futureField": {
+      "unknown": "top-level fields must be ignored"
+    }
+  }
+}

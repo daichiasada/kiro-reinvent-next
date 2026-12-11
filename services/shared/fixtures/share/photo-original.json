@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "data": {
+    "app": "re:Translate",
+    "schema": "retranslate-timeline-export",
+    "version": 1,
+    "exportedAt": "2026-12-03T08:00:00.000Z",
+    "timezone": "America/Los_Angeles",
+    "items": [
+      {
+        "id": "photo:with-original",
+        "kind": "photo",
+        "start": 1796144400000,
+        "end": 1796144400000,
+        "status": "confirmed",
+        "title": "写真 (合成)",
+        "text": "元画像は共有に出ない",
+        "evidence": [],
+        "photo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQmBZFFcQwatCoQaMGjRo0atCoQQNvEADcnXYf4lHJNAAAAABJRU5ErkJggg==",
+        "photoOriginal": "data:image/svg+xml;base64,PHN2Zy8+",
+        "futureItemField": {
+          "nested": true
+        }
+      }
+    ],
+    "futureField": "ignored"
+  }
+}

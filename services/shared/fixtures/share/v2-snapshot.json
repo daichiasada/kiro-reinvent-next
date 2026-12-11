@@ -1,0 +1,149 @@
+{
+  "app": "re:Translate",
+  "schema": "retranslate-timeline-export",
+  "version": 1,
+  "exportedAt": "2026-12-04T09:00:00.000Z",
+  "timezone": "America/Los_Angeles",
+  "items": [
+    {
+      "id": "session:day1",
+      "kind": "session",
+      "start": 1796144400000,
+      "end": 1796148000000,
+      "placeName": "Example Room 101",
+      "status": "confirmed",
+      "title": "Serverless Patterns (synthetic)",
+      "evidence": [
+        "catalog"
+      ],
+      "session": {
+        "eventId": "event-serverless",
+        "title": "Serverless Patterns (synthetic)",
+        "titleJa": "サーバーレスパターン (合成データ)",
+        "code": "SVS301",
+        "typeLabel": "Session",
+        "level": 300,
+        "levelLabel": "300",
+        "trackId": "track-serverless",
+        "trackJa": "サーバーレス",
+        "venueId": "venue-example",
+        "room": "Room 101",
+        "link": "https://example.invalid/catalog?search=SVS301"
+      }
+    },
+    {
+      "id": "memo:day1",
+      "kind": "memo",
+      "start": 1796149800000,
+      "end": 1796149800000,
+      "status": "confirmed",
+      "title": "1日目のメモ",
+      "text": "合成データ: Lambda Function URLs のメモ。",
+      "evidence": []
+    },
+    {
+      "id": "photo:day1",
+      "kind": "photo",
+      "start": 1796151600000,
+      "end": 1796151600000,
+      "status": "confirmed",
+      "title": "1日目の写真",
+      "text": "青い合成画像",
+      "evidence": [],
+      "photo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQyDtBFcQwatCoQaMGjRo0atCoQQNvEAD2oxOut9i18wAAAABJRU5ErkJggg=="
+    },
+    {
+      "id": "session:day2",
+      "kind": "session",
+      "start": 1796230800000,
+      "end": 1796234400000,
+      "placeName": "Example Room 202",
+      "status": "confirmed",
+      "title": "AgentCore Deep Dive (synthetic)",
+      "evidence": [
+        "catalog"
+      ],
+      "session": {
+        "eventId": "event-agentcore",
+        "title": "AgentCore Deep Dive (synthetic)",
+        "titleJa": "AgentCore 深掘り (合成データ)",
+        "code": "AIM402",
+        "typeLabel": "Session",
+        "level": 400,
+        "levelLabel": "400",
+        "trackId": "track-ai",
+        "trackJa": "AI",
+        "venueId": "venue-example",
+        "room": "Room 202",
+        "link": "https://example.invalid/catalog?search=AIM402"
+      }
+    },
+    {
+      "id": "stay:day2",
+      "kind": "stay",
+      "start": 1796235300000,
+      "end": 1796237100000,
+      "placeName": "Example Lounge",
+      "status": "inferred",
+      "title": "Example Lounge",
+      "evidence": [
+        "stay"
+      ]
+    },
+    {
+      "id": "photo:day2",
+      "kind": "photo",
+      "start": 1796238000000,
+      "end": 1796238000000,
+      "status": "confirmed",
+      "title": "2日目の写真",
+      "text": "白い合成画像",
+      "evidence": [],
+      "photo": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAf/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIQAxAAAAEf/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABBQJ//8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAwEBPwF//8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAgEBPwF//8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAGPwJ//8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPyF//9oADAMBAAIAAwAAABB//8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAwEBPxB//8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAgEBPxB//8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxB//9k="
+    }
+  ],
+  "reference": {
+    "v": 2,
+    "title": "Example re:Invent 2026 共有",
+    "description": "これは合成データの共有です。実際の記録ではありません。",
+    "publishedAt": "2026-12-04T09:00:00.000Z",
+    "categories": {
+      "sessions": true,
+      "photos": true,
+      "memos": true,
+      "summaries": true,
+      "places": true,
+      "history": false,
+      "captionText": false
+    },
+    "summaries": [
+      {
+        "id": "captions:day1",
+        "at": 1796148000000,
+        "sessionId": "session:day1",
+        "place": "Example Room 101",
+        "overview": "基調講演の合成要約です。",
+        "points": [
+          "サーバーレスの新機能",
+          "運用の自動化"
+        ],
+        "notes": [
+          "Example Service"
+        ]
+      }
+    ],
+    "index": [
+      {
+        "id": "00000000-0000-4000-8000-0000000000c1",
+        "title": "1日目の記録"
+      },
+      "00000000-0000-4000-8000-0000000000c2",
+      {
+        "id": "00000000-0000-4000-8000-0000000000c3",
+        "title": "3日目の記録",
+        "url": "https://share-fixtures.invalid/c3"
+      }
+    ],
+    "futureReferenceField": "unknown reference fields must be ignored"
+  }
+}

@@ -159,8 +159,8 @@ resolves a validated ref. There is no S3 implementation in this task.
   overwrite, delete, or repair any production record.
 - No restore semantics: the old app only **adds missing rows** on restore,
   and this module does not attempt to reproduce that write path.
-- No share-link parsing (T-021) and no identity mapping (T-022); those tasks
-  remain open.
+- No share-link parsing in this module. Old share-link compatibility is
+  T-021 (`share-reader.ts`, below); identity mapping (T-022) remains open.
 - No real-backup validation yet. The exact identity ID is caller-provided;
   the old code's `backup/<identityId>/` prefix is known, but a real backup
   has not been inspected in this task.
@@ -178,3 +178,74 @@ resolves a validated ref. There is no S3 implementation in this task.
 The fixtures use a synthetic zero-ish identity and contain no personal data,
 email addresses, or AWS account IDs. Regenerate them with `npm run fixtures`.
 Tests live in `backup-reader.test.mjs` and run through `npm run check`.
+---
+
+## Share reader (`share-reader.ts`)
+
+> **Status (T-021): read-only compatibility module.** It parses the old
+> public `/share-api/<uuid>` envelopes and the `retranslate-timeline-export`
+> payload. It performs no network request, does not execute HTML, does not
+> import the old app, and has not been run against a real share link.
+
+### Envelopes and output
+
+| Input | Output |
+|---|---|
+| `{ ok: true, data: ExportFile }` (v1) | `{ ok: true, source: 'v1', snapshot }` |
+| `{ ok: true, v: 2, url }` (v2) | `{ ok: true, source: 'v2', url }` — the caller fetches and passes the body to `parseShareSnapshot` |
+| `{ ok: false, error, message }` | `{ ok: false, reason, serverError }` |
+| Malformed JSON/envelope/ExportFile | `{ ok: false, reason, code }` |
+
+The returned `ShareSnapshot` contains:
+
+- `items`: validated timeline rows (`id`, `kind`, `start`, `end`, `status`,
+  `title`, optional `text`, `placeId`/`placeName`, `evidence`, `sessionId`,
+  `session`, `cover`, `photo`). The old importer's optional `oplog` appendix
+  is validated and appended the same way the old reader did.
+- `photos`: `itemId -> image data URL`, extracted only from `item.photo`.
+- `metadata`: `title`, `description`, `publishedAt`, `period`
+  (`from`/`to` Las Vegas days), `categories`, `summaries`, and `index`.
+- `reference`: the validated v2 `reference` block, or `null` for v1.
+- `source`: `v1` or `v2`.
+
+### Defensive behaviour
+
+- `schema` must be `retranslate-timeline-export`; `version` must be `1`.
+  `items` must be an array of at most 5,000 rows (oplog also 5,000). Unknown
+  top-level/row/reference fields are dropped, including `photoOriginal`.
+- Text is clamped to the old importer's limits (id 160, title 300, item text
+  4,000, place name 120, evidence 10×30, etc.). The raw JSON text is capped at
+  40 MB.
+- `item.photo` must be a base64 data URL with exactly `image/jpeg`,
+  `image/png`, or `image/webp`. SVG, GIF, HTML, external URLs, whitespace and
+  non-base64 payloads are rejected. One photo is capped at 2 MB and the total
+  at 36 MB, matching the old import caps. A bad photo rejects the snapshot.
+- v2 URLs must be HTTPS (HTTP is allowed only for localhost/127.0.0.1 in
+  development), with no embedded credentials. The reader never follows it.
+- `reference` is parsed only when `v === 2`; malformed reference blocks are
+  treated as v1, matching the old viewer. Caption summaries are capped at 200
+  with the old field limits. Categories use the old seven flags; v1 categories
+  are derived from the item kinds that are present.
+- The optional index list is read from `reference.index` (or a top-level
+  `index` fallback) as strings or `{ id, title?, url? }` entries, capped at
+  50. Only HTTPS URLs are kept, and the viewer does not render them as
+  external links.
+- The input is never mutated; output objects and arrays are new. The tests
+  deep-freeze the v2 fixture and verify that edits to the result do not reach
+  the input.
+
+### Fixtures
+
+`fixtures/share/make-fixtures.mjs` writes deterministic synthetic-only files:
+
+- `v1.json` — v1 envelope with a session, memo, stay, JPEG photo, and unknown
+  fields.
+- `v2.json` + `v2-snapshot.json` — v2 URL envelope (reserved `.invalid` host)
+  and the larger ExportFile with reference title, categories, index list, two
+  days, photos, and a caption summary.
+- `corrupt.json` — invalid JSON text.
+- `bad-mime.json` — SVG photo data URL, rejected.
+- `photo-original.json` — valid PNG photo plus an ignored `photoOriginal`.
+- `empty.json` — valid ExportFile with no items.
+
+Run `npm run fixtures` to regenerate all backup and share fixtures.

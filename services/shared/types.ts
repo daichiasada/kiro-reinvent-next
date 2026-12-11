@@ -372,3 +372,150 @@ export interface BackupReadResult {
   skippedRows: SkippedRow[];
   warnings: string[];
 }
+
+// ---------------------------------------------------------------------------
+// Old share-link snapshots (T-021)
+// ---------------------------------------------------------------------------
+//
+// The old public share links are a snapshot of the timeline JSON export:
+//
+//   /share/#<uuid> -> GET /share-api/<uuid>
+//     v1: { ok: true, data: ExportFile }
+//     v2: { ok: true, v: 2, url: <short-lived presigned URL to ExportFile> }
+//
+// ExportFile is the shape written by reinvent-translator's
+// web/src/lib/timeline/export.ts (`EXPORT_SCHEMA`). v2 adds a `reference`
+// block from web/src/lib/shareRef.ts. These independent copies keep the
+// reader compatible without importing the old app. Unknown fields are
+// deliberately not represented: the reader is additive-compatible and drops
+// them.
+
+export type ShareItemKind =
+  | 'session'
+  | 'photo'
+  | 'memo'
+  | 'move'
+  | 'stay'
+  | 'conv'
+  | 'cam'
+  | 'ask'
+  | 'captions'
+  | 'translate'
+  | 'voice'
+  | 'reco'
+  | 'report'
+  | 'announce';
+
+export type ShareItemStatus = 'confirmed' | 'planned' | 'inferred';
+
+/** The session catalog subset embedded in an exported timeline item. */
+export interface ShareSessionSummary {
+  eventId: string;
+  title: string;
+  titleJa?: string;
+  code?: string;
+  typeLabel: string;
+  level: number;
+  levelLabel?: string;
+  trackId: string;
+  trackJa: string;
+  venueId?: string;
+  room: string;
+}
+
+/** One exported timeline row. `photo` is an embedded image data URL. */
+export interface ShareItem {
+  id: string;
+  kind: ShareItemKind;
+  start: number;
+  end: number;
+  placeId?: string;
+  placeName?: string;
+  status: ShareItemStatus;
+  title: string;
+  text?: string;
+  evidence: string[];
+  needsConfirm?: boolean;
+  sessionId?: string;
+  session?: ShareSessionSummary;
+  cover?: boolean;
+  photo?: string;
+}
+
+export type ShareCategory =
+  | 'sessions'
+  | 'places'
+  | 'photos'
+  | 'memos'
+  | 'summaries'
+  | 'history'
+  | 'captionText';
+
+export type ShareCategories = Record<ShareCategory, boolean>;
+
+export interface ShareSummary {
+  id: string;
+  at: number;
+  place?: string;
+  sessionId?: string;
+  overview: string;
+  points: string[];
+  notes: string[];
+}
+
+/**
+ * Optional additive index/list metadata. The old app served index records
+ * separately (`/share-api/<indexId>/llms.txt`); newer/forward-compatible
+ * snapshots may embed a list in the reference block. Unknown extra fields
+ * are ignored.
+ */
+export interface ShareIndexEntry {
+  id: string;
+  title?: string;
+  url?: string;
+}
+
+export interface SharePeriod {
+  /** Las Vegas day, YYYY-MM-DD. */
+  from: string;
+  /** Las Vegas day, YYYY-MM-DD. */
+  to: string;
+}
+
+export interface ShareMetadata {
+  /** Empty when the snapshot has no reference title (the UI supplies a fallback). */
+  title: string;
+  description: string;
+  /** ISO string, or empty when the snapshot did not carry a valid one. */
+  publishedAt: string;
+  period: SharePeriod | null;
+  categories: ShareCategories;
+  summaries: ShareSummary[];
+  index: ShareIndexEntry[];
+}
+
+export interface ShareReference {
+  v: 2;
+  title: string;
+  description: string;
+  publishedAt: string;
+  categories: ShareCategories;
+  summaries: ShareSummary[];
+  index: ShareIndexEntry[];
+}
+
+export interface ShareSnapshot {
+  schema: 'retranslate-timeline-export';
+  version: number;
+  exportedAt: string;
+  timezone: string;
+  /** Validated timeline rows (including any validated op-log rows, as the old importer did). */
+  items: ShareItem[];
+  /** itemId -> safe image data URL, extracted from item.photo. */
+  photos: Record<string, string>;
+  metadata: ShareMetadata;
+  /** Present only for a valid v2 `reference` block. */
+  reference: ShareReference | null;
+  /** Which old envelope supplied the snapshot. */
+  source: 'v1' | 'v2';
+}

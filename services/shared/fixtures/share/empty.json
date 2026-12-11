@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "data": {
+    "app": "re:Translate",
+    "schema": "retranslate-timeline-export",
+    "version": 1,
+    "exportedAt": "2026-12-03T08:00:00.000Z",
+    "timezone": "America/Los_Angeles",
+    "items": []
+  }
+}

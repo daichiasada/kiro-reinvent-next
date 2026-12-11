@@ -53,9 +53,28 @@ also referenced in commits.
     `npm run typecheck` pass. No AWS calls, no real backup/user data, no
     writes/restore, no deploy. T-021 and T-022 remain open.
   - Depends on: T-010, T-011.
-- [ ] **T-021 Implement old share-link compatibility.**
+- [x] **T-021 Implement old share-link compatibility.**
   - Render v1 and v2 share snapshots in the new viewer.
   - Preserve snapshot validation and no-index/no-store/no-referrer behavior.
+  - Done (T-021): `services/shared/share-reader.ts` parses both old
+    `/share-api/<uuid>` envelopes and validates the ExportFile strictly
+    (schema/version, items, length caps, jpeg/png/webp photo data URLs, unknown
+    fields ignored, reasons on malformed input) into a typed `ShareSnapshot`
+    (items, photos, metadata with title/description/publishedAt/period/
+    categories/index/summaries). `apps/web/share/index.html` is a second static
+    Vite input at `/share/` with fragment ids, a test-only fixture map
+    (`?fixture=`), and an injected fetch; it renders the title, read-only
+    badge, day tabs, sessions/memos/stays, caption summaries, lazy photo
+    thumbnails, search/kind filters, an Astryx lightbox, and empty/error
+    states. No editing, AWS SDK, auth, microphone, analytics, external
+    resource loads, or HTML execution. Synthetic fixtures live in
+    `services/shared/fixtures/share/`. `npm run check` (32 tests), root
+    `npm run typecheck`, `apps/web npm run build`,
+    `npx astryx doctor --built dist`, and Playwright (15 tests incl. 8 share
+    tests at 1280x800/412x915, same-origin request assertion, corrupt/empty
+    states, and meta tags) pass. No AWS calls, real share/user data, or
+    deployment. Details in `qa/reports/T-021-share-compat.md`. T-022 remains
+    open.
   - Depends on: T-011.
 - [ ] **T-022 Implement identity mapping.**
   - Map the signed-in user-pool `sub` to the existing Cognito identity ID.

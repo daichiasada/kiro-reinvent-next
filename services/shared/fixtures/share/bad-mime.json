@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "data": {
+    "app": "re:Translate",
+    "schema": "retranslate-timeline-export",
+    "version": 1,
+    "exportedAt": "2026-12-03T08:00:00.000Z",
+    "timezone": "America/Los_Angeles",
+    "items": [
+      {
+        "id": "photo:bad",
+        "kind": "photo",
+        "start": 1796144400000,
+        "end": 1796144400000,
+        "status": "confirmed",
+        "title": "unsafe photo",
+        "evidence": [],
+        "photo": "data:image/svg+xml;base64,PHN2Zy8+"
+      }
+    ]
+  }
+}
