@@ -420,6 +420,14 @@
         "start": 1796155500000
       },
       {
+        "id": "op:op-captions-day1",
+        "linkEvent": "session:keynote"
+      },
+      {
+        "id": "op:op-captions-day2",
+        "linkEvent": "session:agentcore"
+      },
+      {
         "id": "manual:stay-expo",
         "manual": {
           "title": "Example Expo Hall",
@@ -442,9 +450,14 @@
         "done": true,
         "v": 1,
         "data": {
-          "lines": 2,
+          "lines": 8,
           "ar": false,
-          "textSaved": true
+          "textSaved": true,
+          "stability": "high",
+          "photoIds": [
+            "e-photo-k6",
+            "e-photo-k7"
+          ]
         }
       },
       {
@@ -453,6 +466,24 @@
         "at": 1796231100000,
         "end": 1796232300000,
         "updatedAt": 1796232300000,
+        "done": true,
+        "v": 1,
+        "data": {
+          "lines": 8,
+          "ar": false,
+          "textSaved": true,
+          "photoIds": [
+            "e-photo-day2-1",
+            "e-photo-day2-2"
+          ]
+        }
+      },
+      {
+        "id": "op-captions-day2-nosummary",
+        "kind": "captions",
+        "at": 1796235600000,
+        "end": 1796236500000,
+        "updatedAt": 1796236500000,
         "done": true,
         "v": 1,
         "data": {
@@ -469,25 +500,57 @@
         "lines": [
           {
             "at": 1796145660000,
-            "en": "Welcome to re:Invent.",
-            "ja": "re:Invent へようこそ。"
+            "en": "Welcome to the session.",
+            "ja": "セッションへようこそ。"
           },
           {
-            "at": 1796145720000,
-            "en": "Meet AgentCore.",
-            "ja": "AgentCore を紹介します。"
+            "at": 1796145780000,
+            "en": "Today we will talk about agents.",
+            "ja": "今日はエージェントについて話します。"
+          },
+          {
+            "at": 1796145900000,
+            "en": "AgentCore helps you run agents.",
+            "ja": "AgentCore はエージェントの実行を助けます。"
+          },
+          {
+            "at": 1796146020000,
+            "en": "Nova 2 Lite is fast and small.",
+            "ja": "Nova 2 Lite は高速で小型です。"
+          },
+          {
+            "at": 1796146200000,
+            "en": "Let us look at a simple example.",
+            "ja": "簡単な例を見てみましょう。"
+          },
+          {
+            "at": 1796146380000,
+            "en": "The runtime keeps the session state.",
+            "ja": "ランタイムがセッションの状態を保ちます。"
+          },
+          {
+            "at": 1796146560000,
+            "en": "Thank you for listening.",
+            "ja": "ご清聴ありがとうございました。"
+          },
+          {
+            "at": 1796146680000,
+            "en": "Please enjoy the rest of the day.",
+            "ja": "今日の残りもお楽しみください。"
           }
         ],
-        "bytes": 512,
+        "bytes": 2048,
         "summary": {
           "overview": "キーノートの字幕要約",
           "points": [
             "AgentCore の発表",
-            "Nova 2 Lite"
+            "Nova 2 Lite",
+            "ランタイムの仕組み"
           ],
           "notes": [
             "AgentCore",
-            "Nova 2 Lite"
+            "Nova 2 Lite",
+            "Runtime"
           ],
           "createdAt": 1796147100000,
           "model": "us.amazon.nova-2-lite-v1:0",
@@ -500,24 +563,79 @@
         "lines": [
           {
             "at": 1796231160000,
-            "en": "AgentCore runtime.",
-            "ja": "AgentCore ランタイム。"
+            "en": "Welcome back to the deep dive.",
+            "ja": "深掘りセッションへようこそ。"
+          },
+          {
+            "at": 1796231280000,
+            "en": "We start with the runtime.",
+            "ja": "最初はランタイムです。"
+          },
+          {
+            "at": 1796231460000,
+            "en": "Next is the gateway.",
+            "ja": "次はゲートウェイです。"
+          },
+          {
+            "at": 1796231640000,
+            "en": "Here is the architecture.",
+            "ja": "アーキテクチャを見ていきます。"
+          },
+          {
+            "at": 1796231820000,
+            "en": "Identity keeps data separate.",
+            "ja": "アイデンティティがデータを分離します。"
+          },
+          {
+            "at": 1796232000000,
+            "en": "You can deploy with one command.",
+            "ja": "1 つのコマンドでデプロイできます。"
+          },
+          {
+            "at": 1796232120000,
+            "en": "Observability is built in.",
+            "ja": "可観測性も組み込まれています。"
+          },
+          {
+            "at": 1796232240000,
+            "en": "Questions are welcome.",
+            "ja": "質問を受け付けます。"
           }
         ],
-        "bytes": 256,
+        "bytes": 2048,
         "summary": {
           "overview": "AgentCore の深掘り",
           "points": [
             "Runtime",
-            "Gateway"
+            "Gateway",
+            "可観測性"
           ],
           "notes": [
-            "AgentCore"
+            "AgentCore",
+            "Runtime",
+            "Gateway"
           ],
           "createdAt": 1796232600000,
           "model": "us.amazon.nova-2-lite-v1:0",
           "sampled": false
         }
+      },
+      {
+        "id": "op-captions-day2-nosummary",
+        "at": 1796235600000,
+        "lines": [
+          {
+            "at": 1796235660000,
+            "en": "This is a short saved caption.",
+            "ja": "これは短い保存字幕です。"
+          },
+          {
+            "at": 1796236080000,
+            "en": "It has no summary yet.",
+            "ja": "まだ要約はありません。"
+          }
+        ],
+        "bytes": 256
       }
     ]
   },

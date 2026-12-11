@@ -17,7 +17,17 @@ import { Screen } from './screens';
  * current screen heading, and a content frame. Mounted only when useDesktop()
  * is true, so a landscape phone never renders the sidebar.
  */
-export function DesktopShell({ tab, onTab }: { tab: NavId; onTab: (id: NavId) => void }) {
+export function DesktopShell({
+  tab,
+  onTab,
+  captionRunId,
+  onOpenCaptionRun,
+}: {
+  tab: NavId;
+  onTab: (id: NavId) => void;
+  captionRunId?: string;
+  onOpenCaptionRun: (id: string) => void;
+}) {
   const current = NAV_BY_ID[tab];
   const item = (id: NavId) => {
     const nav = NAV_BY_ID[id];
@@ -68,7 +78,14 @@ export function DesktopShell({ tab, onTab }: { tab: NavId; onTab: (id: NavId) =>
               </HStack>
             </LayoutHeader>
           }
-          content={<Screen id={tab} desktop />}
+          content={
+            <Screen
+              id={tab}
+              desktop
+              captionRunId={captionRunId}
+              onOpenCaptionRun={onOpenCaptionRun}
+            />
+          }
         />
       </VStack>
     </AppShell>

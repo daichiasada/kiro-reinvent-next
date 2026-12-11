@@ -75,11 +75,12 @@ the neutral theme CSS/fonts. Run `npx astryx doctor --built dist` after UI chang
 
 ## What is still placeholder
 
-Timeline (T-050), the old share viewer (T-021), and the owner share/AI-token UI
-(T-032) are implemented locally. Memos, captions, conversations, map,
-events, hands-on, data, settings, real recording, backup, auth, sharing
-backend, and AWS integration remain placeholders or separate tasks. No
-backend, deployment, or real user data is used.
+Timeline (T-050), saved captions (T-051 captions half), the old share viewer
+(T-021), and the owner share/AI-token UI (T-032) are implemented locally.
+Memos, conversations (the other half of T-051), map, events, hands-on, data,
+settings, real recording, backup, auth, sharing backend, and AWS integration
+remain placeholders or separate tasks. No backend, deployment, or real user
+data is used.
 ---
 
 ## Read-only old share viewer (T-021)
@@ -292,3 +293,70 @@ object-URL revocation, Astryx Lightbox button/arrow navigation, desktop
 two-pane selection, phone bottom-sheet dismissal, no external requests, no
 horizontal overflow, and 40px tap targets. Screenshots are written to the
 gitignored `tests/artifacts/` directory.
+
+---
+
+## Saved captions (T-051 captions half)
+
+The Captions placeholder is now a saved-run list and a synchronized
+photo/transcript detail. It is **fixture-only**: there is no microphone, live
+Transcribe, AI summary generation, AWS SDK, backend, network fetch, storage
+write, deployment, or real user data. The conversation half of T-051 remains
+open.
+
+### Data path
+
+- `services/shared/captions-view-model.ts` is a pure builder from the same
+  `BackupReadResult` used by the timeline. It joins `oplog.ops` caption rows to
+  `oplog.texts`, resolves `data.photoIds` to visible photo entries (hidden and
+  trashed photos excluded), reads the optional `summary`, and resolves the
+  explicit `timeline.overrides[].linkEvent` fixture link to a session title.
+  Runs are sorted newest first and keep the timeline's stable `op:<id>` ids.
+- `services/shared/fixtures/timeline.json` now has two rich caption runs on
+  different days. Each has eight English/Japanese lines, an
+  overview/key-points/notes summary, and two `photoIds` whose photo entries
+  have synthetic captions. A third short run intentionally has no summary and
+  no photos to exercise the disabled `要約を作る` placeholder and the photo
+  empty state. All text is invented; no real conference speech or account id
+  is present.
+- `src/timeline/timeline-fixture.ts` parses the fixture once and builds both
+  `timelineViewModel` and `captionsViewModel`, so a timeline caption row and
+  the Captions list refer to the same saved run.
+
+### UI and time sync
+
+- `CaptionsScreen` shows a run list with date, duration, line count, photo
+  count, summary status, and the first Japanese line. Desktop uses a
+  two-pane `Layout` (list in the start panel, detail in the content pane);
+  phone shows the list first and opens the detail with a `字幕一覧` back
+  button. The phone bottom bar remains visible in both states.
+- The detail shows the linked session title (when present), a large centered
+  photo or a no-photo placeholder, previous/next controls, the run time, a
+  summary panel, and the English/Japanese transcript.
+- `nearestIndexByTime`, `captionLineWindowAtTime`, and
+  `nearestPhotoIndexAtTime` are pure shared helpers. Moving to a photo
+  highlights the nearest line plus its immediate neighbours and scrolls that
+  window into the transcript viewport. Scrolling the transcript selects the
+  photo nearest the line at the viewport centre.
+- The large photo opens the same `PhotoGalleryProvider` / Astryx `Lightbox`
+  used by T-050; its prev/next buttons, arrow keys, counter, zoom, and Escape
+  are Astryx behaviour. Object URLs are revoked on photo change/unmount.
+- A run without a summary shows a disabled `要約を作る` button and the text
+  `AI 要約はまだ利用できません。`; there is no AI client or request.
+- Timeline caption rows now navigate through `App`'s small in-app state to
+  the same `CaptionsScreen` detail (`op:<id>`), on both phone and desktop.
+
+### Tests
+
+`services/shared/captions-view-model.test.mjs` covers run ordering, line and
+summary mapping, `photoIds` resolution, hidden/trashed photo exclusion, no
+summary/photo placeholders, input immutability, and the time-matching
+functions.
+
+`tests/captions.spec.ts` runs at 412x915, 360x780, 915x412, 740x360,
+1280x800, and 1920x1080. It checks newest-first list metadata, phone
+list/detail/back, desktop two-pane, transcript lines, photo empty state,
+summary present/absent, linked session titles, photo selection highlight and
+scroll, transcript-scroll photo switching, Astryx Lightbox arrow keys, the
+timeline caption link, no AI/external requests, no nested buttons, no
+horizontal overflow, and 40px targets.

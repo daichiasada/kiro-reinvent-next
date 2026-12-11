@@ -7,6 +7,7 @@ import { VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { useState } from 'react';
 import { NAV_BY_ID, type NavId } from '../navigation';
+import { CaptionsScreen } from '../captions/CaptionsScreen';
 import { TimelineScreen } from '../timeline/TimelineScreen';
 
 const MEMO_ITEMS = [
@@ -92,8 +93,23 @@ function SimpleScreen({ id }: { id: NavId }) {
   );
 }
 
-export function Screen({ id, desktop }: { id: NavId; desktop: boolean }) {
-  if (id === 'timeline') return <TimelineScreen desktop={desktop} />;
+export function Screen({
+  id,
+  desktop,
+  captionRunId,
+  onOpenCaptionRun,
+}: {
+  id: NavId;
+  desktop: boolean;
+  captionRunId?: string;
+  onOpenCaptionRun: (id: string) => void;
+}) {
+  if (id === 'timeline') {
+    return <TimelineScreen desktop={desktop} onOpenCaptionRun={onOpenCaptionRun} />;
+  }
   if (id === 'memos') return <MemosScreen desktop={desktop} />;
+  if (id === 'captions') {
+    return <CaptionsScreen desktop={desktop} requestedRunId={captionRunId} />;
+  }
   return <SimpleScreen id={id} />;
 }

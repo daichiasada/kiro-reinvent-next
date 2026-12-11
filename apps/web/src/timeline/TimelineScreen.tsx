@@ -379,7 +379,13 @@ function TimelineList({
  * Desktop keeps the shell's master/detail scaffold; phone opens the detail in
  * a BottomSheet.
  */
-export function TimelineScreen({ desktop }: { desktop: boolean }) {
+export function TimelineScreen({
+  desktop,
+  onOpenCaptionRun,
+}: {
+  desktop: boolean;
+  onOpenCaptionRun?: (id: string) => void;
+}) {
   const days = timelineViewModel.days;
   const [dayKey, setDayKey] = useState(days[0]?.key ?? '');
   const [selectedId, setSelectedId] = useState('');
@@ -395,6 +401,12 @@ export function TimelineScreen({ desktop }: { desktop: boolean }) {
   }, [dayKey]);
 
   const openRow = (row: TimelineRow) => {
+    if (row.kind === 'caption') {
+      // T-051: the timeline caption row is a link to the saved run detail;
+      // the Captions screen owns the full transcript/photo experience.
+      onOpenCaptionRun?.(row.id);
+      return;
+    }
     setSelectedId(row.id);
     if (!desktop) setSheetOpen(true);
   };

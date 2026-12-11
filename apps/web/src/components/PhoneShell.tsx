@@ -20,7 +20,17 @@ const MORE_ITEMS = NAV_ITEMS.filter(
  * Primary tabs stay one tap away; the remaining destinations live in the
  * その他 bottom sheet, matching the existing app.
  */
-export function PhoneShell({ tab, onTab }: { tab: NavId; onTab: (id: NavId) => void }) {
+export function PhoneShell({
+  tab,
+  onTab,
+  captionRunId,
+  onOpenCaptionRun,
+}: {
+  tab: NavId;
+  onTab: (id: NavId) => void;
+  captionRunId?: string;
+  onOpenCaptionRun: (id: string) => void;
+}) {
   const [moreOpen, setMoreOpen] = useState(false);
   const current = NAV_BY_ID[tab];
 
@@ -41,7 +51,14 @@ export function PhoneShell({ tab, onTab }: { tab: NavId; onTab: (id: NavId) => v
             </HStack>
           </LayoutHeader>
         }
-        content={<Screen id={tab} desktop={false} />}
+        content={
+          <Screen
+            id={tab}
+            desktop={false}
+            captionRunId={captionRunId}
+            onOpenCaptionRun={onOpenCaptionRun}
+          />
+        }
         footer={
           <LayoutFooter padding={0}>
             <VStack data-testid="bottom-nav">

@@ -263,6 +263,24 @@ also referenced in commits.
     `apps/web/tests/artifacts/`.
   - Depends on: T-020, T-021, T-032.
 - [ ] **T-051 Captions and conversation views.**
+  - Captions half done (T-051): `services/shared/captions-view-model.ts` joins
+    `oplog.ops` caption runs to `oplog.texts`, resolves `photoIds` to visible
+    photo entries, reads optional summaries, and resolves fixture
+    `linkEvent` session links. `timeline.json` now has two rich runs on
+    different days (eight EN/JA lines, overview/points/notes, two captioned
+    photos each) plus a no-summary/no-photo edge case. `CaptionsScreen`
+    replaces the placeholder: newest-first saved-run list (date, duration,
+    line/photo counts, summary status, first line), phone list → detail with
+    back, desktop two-pane, large photo/placeholder with prev/next and the
+    T-050 `PhotoGalleryProvider` Astryx Lightbox, synced transcript/photo
+    selection via pure time-matching helpers, summary panel or disabled
+    `要約を作る` placeholder (no AI), and linked session title. Timeline
+    caption rows open the same `op:<id>` detail through simple `App`
+    navigation state. Unit tests and Playwright cover all six viewports,
+    no external requests, no nested buttons, no overflow, and 40px targets.
+    **The conversation half remains open**; do not mark T-051 complete until
+    it is implemented.
+  - Depends on: T-020, T-021, T-032.
 - [ ] **T-052 Photo map and location history.**
 - [ ] **T-053 Memo reports and exports.**
 - [ ] **T-054 Session recommendations from keynote captions.**
