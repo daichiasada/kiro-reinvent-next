@@ -8,7 +8,7 @@ import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Tab, TabList } from '@astryxdesign/core/TabList';
 import { EllipsisHorizontalIcon } from '@heroicons/react/24/outline';
 import { useState } from 'react';
-import { isNavId, NAV_BY_ID, NAV_ITEMS, PHONE_PRIMARY_IDS, type NavId } from '../navigation';
+import { isNavId, NAV_BY_ID, NAV_ITEMS, PHONE_PRIMARY_IDS, type NavId, type TimelineTarget } from '../navigation';
 import { Screen } from './screens';
 
 const MORE_ITEMS = NAV_ITEMS.filter(
@@ -24,12 +24,16 @@ export function PhoneShell({
   tab,
   onTab,
   captionRunId,
+  timelineTarget,
   onOpenCaptionRun,
+  onOpenTimelinePhoto,
 }: {
   tab: NavId;
   onTab: (id: NavId) => void;
   captionRunId?: string;
+  timelineTarget?: TimelineTarget;
   onOpenCaptionRun: (id: string) => void;
+  onOpenTimelinePhoto: (dayKey: string, rowId: string) => void;
 }) {
   const [moreOpen, setMoreOpen] = useState(false);
   const current = NAV_BY_ID[tab];
@@ -56,7 +60,9 @@ export function PhoneShell({
             id={tab}
             desktop={false}
             captionRunId={captionRunId}
+            timelineTarget={timelineTarget}
             onOpenCaptionRun={onOpenCaptionRun}
+            onOpenTimelinePhoto={onOpenTimelinePhoto}
           />
         }
         footer={

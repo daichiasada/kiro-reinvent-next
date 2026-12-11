@@ -447,6 +447,8 @@ const timelinePhotoIds = [
   'e-photo-day2-single',
   'e-hidden-photo',
   'e-trash-photo',
+  'e-photo-takenpos',
+  'e-photo-nofix',
 ];
 const PHOTO_COLOURS = [
   [40, 110, 200],
@@ -465,6 +467,14 @@ const photoImages = Object.fromEntries(
 
 const D1 = (time) => at(`2026-12-01T${time}Z`);
 const D2 = (time) => at(`2026-12-02T${time}Z`);
+// T-052: an old location-history day. It is more than seven days older than
+// the fixture's current day, so it proves the map is not the 24-hour team
+// sharing view.
+const OLD = (time) => at(`2026-11-20T${time}Z`);
+const VENETIAN = { lat: 36.1215, lng: -115.1697 };
+const EXPO = { lat: 36.13, lng: -115.16 };
+const HOTEL = { lat: 36.115, lng: -115.175 };
+const fix = (ts, point, placeId) => ({ ts, lat: point.lat, lng: point.lng, placeId });
 const photoEntry = (id, atMs, caption, extra = {}) => ({
   id,
   reportId: 'r-timeline',
@@ -623,7 +633,9 @@ const timelineBackup = {
       photoEntry('e-photo-late12', D1('21:42:00'), '夜の写真 12'),
       photoEntry('e-photo-late13', D1('21:46:00'), '夜の写真 13'),
       photoEntry('e-photo-late14', D1('21:50:00'), '夜の写真 14'),
-      photoEntry('e-hidden-photo', D1('17:11:00'), 'HIDDEN_TIMELINE_MARKER'),
+      photoEntry('e-hidden-photo', D1('17:11:00'), 'HIDDEN_TIMELINE_MARKER', {
+        takenPos: { lat: VENETIAN.lat, lng: VENETIAN.lng },
+      }),
       {
         id: 'e-memo-day2',
         reportId: 'r-timeline',
@@ -633,7 +645,17 @@ const timelineBackup = {
       },
       photoEntry('e-photo-day2-1', D2('17:12:00'), 'AgentCore 1'),
       photoEntry('e-photo-day2-2', D2('17:15:00'), 'AgentCore 2'),
-      photoEntry('e-photo-day2-single', D2('18:30:00'), '会場の外'),
+      photoEntry('e-photo-day2-single', D2('18:30:00'), '会場の外', {
+        // A nearby fix (18:40) wins over this EXIF position on the map.
+        takenPos: { lat: 36.14, lng: -115.17 },
+      }),
+      // No fix is within 15 minutes, so this photo appears only through its
+      // own EXIF position.
+      photoEntry('e-photo-takenpos', D2('15:00:00'), 'EXIF 位置の写真', {
+        takenPos: { lat: 36.1305, lng: -115.1605 },
+      }),
+      // Neither a nearby fix nor takenPos: the map must omit this photo.
+      photoEntry('e-photo-nofix', D2('15:05:00'), 'NO_FIX_PHOTO_MARKER'),
     ],
     convSessions: conversationSessions,
     camShots: [],
@@ -648,10 +670,28 @@ const timelineBackup = {
   },
   timeline: {
     fixes: [
-      { ts: D2('18:40:00'), lat: 36.12, lng: -115.17, placeId: 'venetian' },
-      { ts: D2('18:45:00'), lat: 36.12, lng: -115.17, placeId: 'venetian' },
-      { ts: D2('19:40:00'), lat: 36.13, lng: -115.16, placeId: 'expo' },
-      { ts: D2('19:50:00'), lat: 36.13, lng: -115.16, placeId: 'expo' },
+      // 2026-12-01: keynote, expo, hotel, and a late-night move.
+      fix(D1('17:05:00'), VENETIAN, 'venetian'),
+      fix(D1('17:15:00'), VENETIAN, 'venetian'),
+      fix(D1('17:25:00'), VENETIAN, 'venetian'),
+      fix(D1('19:35:00'), EXPO, 'expo'),
+      fix(D1('19:50:00'), EXPO, 'expo'),
+      fix(D1('20:05:00'), HOTEL, 'hotel'),
+      fix(D1('20:30:00'), HOTEL, 'hotel'),
+      fix(D1('20:50:00'), HOTEL, 'hotel'),
+      fix(D1('21:30:00'), VENETIAN, 'venetian'),
+      fix(D1('21:50:00'), VENETIAN, 'venetian'),
+      // 2026-12-02: the original day-2 track plus an earlier session fix.
+      fix(D2('17:10:00'), VENETIAN, 'venetian'),
+      fix(D2('18:40:00'), VENETIAN, 'venetian'),
+      fix(D2('18:45:00'), VENETIAN, 'venetian'),
+      fix(D2('19:40:00'), EXPO, 'expo'),
+      fix(D2('19:50:00'), EXPO, 'expo'),
+      // 2026-11-20: an old local day; the map must still show it.
+      fix(OLD('16:00:00'), HOTEL, 'hotel'),
+      fix(OLD('16:20:00'), HOTEL, 'hotel'),
+      fix(OLD('16:45:00'), VENETIAN, 'venetian'),
+      fix(OLD('17:00:00'), VENETIAN, 'venetian'),
     ],
     overrides: [
       { id: 'entry:e-photo-k4', cover: true },
@@ -793,6 +833,39 @@ const timelineBackup = {
       expo: 'Example Expo Hall',
       hotel: 'Example Hotel',
     },
+    // Explicit reference rows keep the T-050 timeline stable now that the
+    // fixture also carries rich location fixes for the map. When present,
+    // the view-model intentionally skips fix-derived stay/move rows.
+    visits: [
+      {
+        id: 'visit:stay-venetian',
+        kind: 'stay',
+        start: D2('18:40:00'),
+        end: D2('18:45:00'),
+        placeId: 'venetian',
+        placeName: 'The Venetian',
+        status: 'confirmed',
+      },
+      {
+        id: 'visit:move-expo',
+        kind: 'move',
+        start: D2('18:45:00'),
+        end: D2('19:40:00'),
+        placeId: 'expo',
+        placeName: 'Example Expo Hall',
+        fromPlaceName: 'The Venetian',
+        status: 'confirmed',
+      },
+      {
+        id: 'visit:stay-expo',
+        kind: 'stay',
+        start: D2('19:40:00'),
+        end: D2('19:50:00'),
+        placeId: 'expo',
+        placeName: 'Example Expo Hall',
+        status: 'confirmed',
+      },
+    ],
     sessions: [
       {
         id: 'session:keynote',
@@ -863,6 +936,45 @@ const timelineBackup = {
         status: 'inferred',
       },
     ],
+    // Offline map reference data. The SVG map draws this GeoJSON-shaped outline
+    // and a generated grid instead of loading external tiles.
+    map: {
+      bounds: { west: -115.19, south: 36.105, east: -115.145, north: 36.145 },
+      gridStep: 0.005,
+      geojson: {
+        type: 'FeatureCollection',
+        features: [
+          {
+            type: 'Feature',
+            properties: { id: 'synthetic-venetian', name: 'Synthetic Venetian outline' },
+            geometry: {
+              type: 'Polygon',
+              coordinates: [[
+                [-115.172, 36.119],
+                [-115.167, 36.119],
+                [-115.167, 36.124],
+                [-115.172, 36.124],
+                [-115.172, 36.119],
+              ]],
+            },
+          },
+          {
+            type: 'Feature',
+            properties: { id: 'synthetic-expo', name: 'Synthetic Expo outline' },
+            geometry: {
+              type: 'Polygon',
+              coordinates: [[
+                [-115.162, 36.128],
+                [-115.158, 36.128],
+                [-115.158, 36.132],
+                [-115.162, 36.132],
+                [-115.162, 36.128],
+              ]],
+            },
+          },
+        ],
+      },
+    },
     photoImages,
   },
 };

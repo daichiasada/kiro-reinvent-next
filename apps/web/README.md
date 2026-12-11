@@ -76,11 +76,11 @@ the neutral theme CSS/fonts. Run `npx astryx doctor --built dist` after UI chang
 ## What is still placeholder
 
 Timeline (T-050), saved captions and saved conversations (both halves of
-T-051), the old share viewer (T-021), and the owner share/AI-token UI (T-032)
-are implemented locally. Memos, map, events, hands-on, data, settings, real
-recording, backup, auth, sharing backend, and AWS integration remain
-placeholders or separate tasks. No backend, deployment, or real user data is
-used.
+T-051), the photo map (T-052), the old share viewer (T-021), and the owner
+share/AI-token UI (T-032) are implemented locally. Memos, events, hands-on,
+data, settings, real recording, backup, auth, sharing backend, and AWS
+integration remain placeholders or separate tasks. No backend, deployment,
+or real user data is used.
 ---
 
 ## Read-only old share viewer (T-021)
@@ -418,3 +418,89 @@ detail time/duration/speaker/language/original/translated content, absence
 of read-aloud/edit/rename/delete controls, phone back, desktop two-pane,
 200-turn pagination plus `もっと表示` and the final turn, the synthetic empty
 state, no external requests, no horizontal overflow, and 40px targets.
+---
+
+## Photo map and location history (T-052)
+
+The Map destination is now a fixture-backed owner map. It is **offline and
+synthetic only**: there is no MapLibre/tile request, geocoding, AWS SDK,
+network fetch, geolocation permission, upload, IndexedDB, real photo,
+real user location, or deployment.
+
+### Map implementation choice: SVG, not MapLibre
+
+The task allowed MapLibre with an inline style, or an SVG map when MapLibre is
+too heavy or flaky. This implementation chooses **SVG** because MapLibre is
+not a dependency of this app, and adding WebGL, workers, glyph/style handling,
+and a second rendering stack would make the offline guarantee and Playwright
+runs less deterministic. The SVG map keeps the same data and interaction
+contract:
+
+- a background plus a generated grid and the fixture's GeoJSON-shaped venue
+  outlines (`timelineFixture.map`) — no external style/tile/glyph URL;
+- a polyline and one marker per unique fix coordinate for the owner's track
+  (duplicates at one venue stay reachable through the slider, so markers
+  never stack into an unclickable pile);
+- deterministic grid clustering in `services/shared/location-history.ts`,
+  which plays the role of MapLibre's GeoJSON cluster source. Tapping a
+  cluster zooms; a pin or a max-zoom cluster opens the photo panel;
+- explicit zoom in/out, four pan buttons, and a reset button. The map always
+  renders its local background and never depends on a tile response.
+
+### Data path
+
+- `services/shared/location-history.ts` is pure and unit-tested:
+  `buildLocationDayIndex` (including extra empty days), `fixesForDay`,
+  `nearestFixWithin` (15 minutes, earlier fix wins a tie), and
+  `buildPhotoPoints`. Photo points use the same effective time as the
+  timeline (manual override > `takenAt` > `at`). A nearby fix wins; otherwise
+  EXIF `takenPos` is used. Photos with neither are omitted, as are hidden and
+  trashed photos. The result is newest-first with a hard cap of 500 and
+  `total`/`capped` metadata for the UI note.
+- `make-fixtures.mjs` now has fixes for 2026-12-01 (10), 2026-12-02 (5), and
+  2026-11-20 (4). The November day is more than seven days older than the
+  fixture's current day, proving the map is owner history rather than the
+  24-hour team-sharing view. The fixture also adds a photo with only
+  `takenPos`, a photo with neither a nearby fix nor `takenPos`, and a hidden
+  photo with coordinates.
+- `timelineFixture.visits` supplies the T-050 reference stay/move rows
+  explicitly, so richer map fixes do not add timeline rows or extra days.
+  `timelineFixture.map` carries the offline bounds, grid step, and GeoJSON
+  outline.
+- `?fixture=photo-cap` is a QA-only in-memory 520-photo fixture. It proves
+  the 500-point cap and its `新しい順に500件` note without bloating the real
+  synthetic timeline.
+
+### UI and photo behavior
+
+- The mode starts as `自分の記録`. Day buttons include every fix day plus the
+  explicit empty day. The Astryx time slider supports Home/End/arrow keys;
+  clicking a marker also selects it. The selected time and place name are
+  shown, and an empty day shows `この日の位置情報はありません`.
+- The `写真` switch is off by default. Turning it on shows the chosen day or
+  `すべて`; the map layer is SVG only, so no image URL is created for pins or
+  clusters. Clusters show counts and zoom on tap. A pin or max-zoom cluster
+  opens a phone BottomSheet / desktop Dialog.
+- The photo panel shows 12 thumbnails per page with `もっと見る`.
+  Thumbnails are lazy-loaded through `IntersectionObserver` and a bounded LRU
+  object-URL cache (`src/map/map-thumbnail-cache.ts`), not full-size pin
+  images. Tapping a thumbnail opens the same Astryx Lightbox used by T-050.
+- Each thumbnail has `タイムラインで見る`. It closes the panel and uses App's
+  existing in-app navigation state to select the timeline day and the exact
+  photo row (including a grouped photo row), opening the phone detail sheet
+  or desktop detail pane.
+
+### Tests
+
+`services/shared/location-history.test.mjs` covers day grouping/empty days,
+day filtering, the 15-minute nearest-fix rule, effective-time precedence,
+hidden/trash/no-position exclusion, the 500-newest cap, deterministic
+clustering, and input immutability.
+
+`tests/map.spec.ts` runs at 412x915, 360x780, 915x412, 740x360, 1280x800,
+and 1920x1080. It checks the old and empty day, slider keyboard selection,
+time/place display, default-off photo mode, the 520-photo cap fixture and
+note, cluster zoom, 12-at-a-time paging, lightbox open/close, timeline
+selection, hidden/no-fix absence, day/all-day filtering, no external
+requests, no horizontal overflow, and 40px targets. Screenshots are
+gitignored under `tests/artifacts/`.

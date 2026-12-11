@@ -15,6 +15,7 @@ import type {
   TimelinePhoto,
   TimelineRow,
 } from '../../../../services/shared/timeline-view-model';
+import type { TimelineTarget } from '../navigation';
 import { ShareOwnerSheet } from '../share/ShareOwnerSheet';
 import { PhotoGalleryProvider, usePhotoGallery } from './PhotoGallery';
 import { photoBlob } from './photo-blobs';
@@ -196,9 +197,11 @@ function SessionMeta({ row }: { row: TimelineRow }) {
 function TimelineRowItem({
   row,
   onOpen,
+  isSelected,
 }: {
   row: TimelineRow;
   onOpen: (row: TimelineRow) => void;
+  isSelected: boolean;
 }) {
   return (
     <ListItem
@@ -206,6 +209,8 @@ function TimelineRowItem({
       data-testid={`timeline-row-${row.id}`}
       data-kind={row.kind}
       data-start={String(row.start)}
+      data-selected={isSelected ? 'true' : 'false'}
+      isSelected={isSelected}
       endContent={
         <Button
           label="詳細"
@@ -216,7 +221,7 @@ function TimelineRowItem({
         />
       }
       label={
-        <VStack gap={1}>
+        <VStack gap={1} data-selected={isSelected ? 'true' : 'false'}>
           <HStack gap={2} vAlign="center" wrap="wrap">
             <Text size="sm" color="secondary" hasTabularNumbers>
               {rowTime(row)}
@@ -328,6 +333,7 @@ function TimelineList({
   days,
   day,
   rows,
+  selectedId,
   onDay,
   onOpenRow,
   onShare,
@@ -335,6 +341,7 @@ function TimelineList({
   days: TimelineDay[];
   day: TimelineDay;
   rows: TimelineRow[];
+  selectedId: string;
   onDay: (key: string) => void;
   onOpenRow: (row: TimelineRow) => void;
   onShare: () => void;
@@ -365,7 +372,12 @@ function TimelineList({
       ) : (
         <List density="balanced" hasDividers>
           {rows.map((row) => (
-            <TimelineRowItem key={row.id} row={row} onOpen={onOpenRow} />
+            <TimelineRowItem
+              key={row.id}
+              row={row}
+              onOpen={onOpenRow}
+              isSelected={row.id === selectedId}
+            />
           ))}
         </List>
       )}
@@ -381,15 +393,17 @@ function TimelineList({
  */
 export function TimelineScreen({
   desktop,
+  requestedTarget,
   onOpenCaptionRun,
 }: {
   desktop: boolean;
+  requestedTarget?: TimelineTarget;
   onOpenCaptionRun?: (id: string) => void;
 }) {
   const days = timelineViewModel.days;
-  const [dayKey, setDayKey] = useState(days[0]?.key ?? '');
-  const [selectedId, setSelectedId] = useState('');
-  const [sheetOpen, setSheetOpen] = useState(false);
+  const [dayKey, setDayKey] = useState(requestedTarget?.dayKey ?? days[0]?.key ?? '');
+  const [selectedId, setSelectedId] = useState(requestedTarget?.rowId ?? '');
+  const [sheetOpen, setSheetOpen] = useState(!!requestedTarget && !desktop);
   const [shareOpen, setShareOpen] = useState(false);
 
   const day = days.find((entry) => entry.key === dayKey) ?? days[0];
@@ -397,8 +411,11 @@ export function TimelineScreen({
   const selected = rows.find((row) => row.id === selectedId) ?? rows[0];
 
   useEffect(() => {
-    setSheetOpen(false);
-  }, [dayKey]);
+    if (!requestedTarget) return;
+    setDayKey(requestedTarget.dayKey);
+    setSelectedId(requestedTarget.rowId);
+    if (!desktop) setSheetOpen(true);
+  }, [requestedTarget?.nonce, desktop]);
 
   const openRow = (row: TimelineRow) => {
     if (row.kind === 'caption') {
@@ -414,6 +431,7 @@ export function TimelineScreen({
   const changeDay = (key: string) => {
     setDayKey(key);
     setSelectedId('');
+    setSheetOpen(false);
   };
 
   const list = day ? (
@@ -421,6 +439,7 @@ export function TimelineScreen({
       days={days}
       day={day}
       rows={rows}
+      selectedId={selectedId}
       onDay={changeDay}
       onOpenRow={openRow}
       onShare={() => setShareOpen(true)}

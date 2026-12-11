@@ -598,3 +598,33 @@ The suite covers old/current fixture compatibility, manual/takenAt/at
 precedence and sort order, hidden/trash exclusion, session and burst
 grouping, cover selection, empty days, every row kind, and input
 immutability.
+---
+
+## Location history and photo map (`location-history.ts`)
+
+> **Status (T-052): pure helpers, fixture UI only.** No geolocation capture,
+> map tile, AWS call, upload, or real user location is involved.
+
+The owner's local fixes are not the 24-hour team-sharing data, so the helpers
+work for any day that has fixes:
+
+- `buildLocationDayIndex(fixes, { extraDays })` groups fixes by Las Vegas
+  calendar day and can include an intentionally empty day for the UI.
+- `fixesForDay(fixes, dayKey)` returns that day's fixes oldest first.
+- `nearestFixWithin(fixes, ts, 15 * 60_000)` returns the closest fix inside
+  the window (earlier fix wins a tie), or `undefined` rather than silently
+  widening the window.
+- `buildPhotoPoints(backup, { cap, maxFixDeltaMs })` resolves visible photo
+  entries with the timeline's effective-time rule. A nearby fix wins; EXIF
+  `takenPos` is the fallback. Hidden, trashed, and position-less photos are
+  omitted. The result is newest-first, capped at 500 by default, with
+  `total` and `capped` so the UI can show the cap note.
+- `clusterPhotoPoints(points, cellSize)` is the deterministic grid clustering
+  used by the offline SVG map in place of MapLibre's GeoJSON cluster source.
+
+`location-history.test.mjs` covers day grouping/empty days, day filtering,
+the 15-minute rule, fix-over-`takenPos` precedence, hidden/trash/no-position
+exclusion, the 500-newest cap, clustering, and input immutability. The
+fixture generator adds three fix days (one more than seven days old) and
+photos with/without `takenPos`; the web UI is documented in
+`apps/web/README.md` and `qa/reports/T-052-photo-map.md`.

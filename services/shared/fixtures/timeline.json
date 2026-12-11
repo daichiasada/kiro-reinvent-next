@@ -316,7 +316,11 @@
           "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-hidden-photo/photo",
           "type": "image/jpeg"
         },
-        "caption": "HIDDEN_TIMELINE_MARKER"
+        "caption": "HIDDEN_TIMELINE_MARKER",
+        "takenPos": {
+          "lat": 36.1215,
+          "lng": -115.1697
+        }
       },
       {
         "id": "e-memo-day2",
@@ -356,7 +360,37 @@
           "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-day2-single/photo",
           "type": "image/jpeg"
         },
-        "caption": "会場の外"
+        "caption": "会場の外",
+        "takenPos": {
+          "lat": 36.14,
+          "lng": -115.17
+        }
+      },
+      {
+        "id": "e-photo-takenpos",
+        "reportId": "r-timeline",
+        "at": 1796223600000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-takenpos/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "EXIF 位置の写真",
+        "takenPos": {
+          "lat": 36.1305,
+          "lng": -115.1605
+        }
+      },
+      {
+        "id": "e-photo-nofix",
+        "reportId": "r-timeline",
+        "at": 1796223900000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-nofix/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "NO_FIX_PHOTO_MARKER"
       }
     ],
     "convSessions": [
@@ -1961,15 +1995,81 @@
   "timeline": {
     "fixes": [
       {
+        "ts": 1796144700000,
+        "lat": 36.1215,
+        "lng": -115.1697,
+        "placeId": "venetian"
+      },
+      {
+        "ts": 1796145300000,
+        "lat": 36.1215,
+        "lng": -115.1697,
+        "placeId": "venetian"
+      },
+      {
+        "ts": 1796145900000,
+        "lat": 36.1215,
+        "lng": -115.1697,
+        "placeId": "venetian"
+      },
+      {
+        "ts": 1796153700000,
+        "lat": 36.13,
+        "lng": -115.16,
+        "placeId": "expo"
+      },
+      {
+        "ts": 1796154600000,
+        "lat": 36.13,
+        "lng": -115.16,
+        "placeId": "expo"
+      },
+      {
+        "ts": 1796155500000,
+        "lat": 36.115,
+        "lng": -115.175,
+        "placeId": "hotel"
+      },
+      {
+        "ts": 1796157000000,
+        "lat": 36.115,
+        "lng": -115.175,
+        "placeId": "hotel"
+      },
+      {
+        "ts": 1796158200000,
+        "lat": 36.115,
+        "lng": -115.175,
+        "placeId": "hotel"
+      },
+      {
+        "ts": 1796160600000,
+        "lat": 36.1215,
+        "lng": -115.1697,
+        "placeId": "venetian"
+      },
+      {
+        "ts": 1796161800000,
+        "lat": 36.1215,
+        "lng": -115.1697,
+        "placeId": "venetian"
+      },
+      {
+        "ts": 1796231400000,
+        "lat": 36.1215,
+        "lng": -115.1697,
+        "placeId": "venetian"
+      },
+      {
         "ts": 1796236800000,
-        "lat": 36.12,
-        "lng": -115.17,
+        "lat": 36.1215,
+        "lng": -115.1697,
         "placeId": "venetian"
       },
       {
         "ts": 1796237100000,
-        "lat": 36.12,
-        "lng": -115.17,
+        "lat": 36.1215,
+        "lng": -115.1697,
         "placeId": "venetian"
       },
       {
@@ -1983,6 +2083,30 @@
         "lat": 36.13,
         "lng": -115.16,
         "placeId": "expo"
+      },
+      {
+        "ts": 1795190400000,
+        "lat": 36.115,
+        "lng": -115.175,
+        "placeId": "hotel"
+      },
+      {
+        "ts": 1795191600000,
+        "lat": 36.115,
+        "lng": -115.175,
+        "placeId": "hotel"
+      },
+      {
+        "ts": 1795193100000,
+        "lat": 36.1215,
+        "lng": -115.1697,
+        "placeId": "venetian"
+      },
+      {
+        "ts": 1795194000000,
+        "lat": 36.1215,
+        "lng": -115.1697,
+        "placeId": "venetian"
       }
     ],
     "overrides": [
@@ -2253,7 +2377,9 @@
     "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-day2-2/photo": 1234,
     "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-day2-single/photo": 1234,
     "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-hidden-photo/photo": 1234,
-    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-trash-photo/photo": 1234
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-trash-photo/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-takenpos/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-nofix/photo": 1234
   },
   "timelineFixture": {
     "days": [
@@ -2266,6 +2392,36 @@
       "expo": "Example Expo Hall",
       "hotel": "Example Hotel"
     },
+    "visits": [
+      {
+        "id": "visit:stay-venetian",
+        "kind": "stay",
+        "start": 1796236800000,
+        "end": 1796237100000,
+        "placeId": "venetian",
+        "placeName": "The Venetian",
+        "status": "confirmed"
+      },
+      {
+        "id": "visit:move-expo",
+        "kind": "move",
+        "start": 1796237100000,
+        "end": 1796240400000,
+        "placeId": "expo",
+        "placeName": "Example Expo Hall",
+        "fromPlaceName": "The Venetian",
+        "status": "confirmed"
+      },
+      {
+        "id": "visit:stay-expo",
+        "kind": "stay",
+        "start": 1796240400000,
+        "end": 1796241000000,
+        "placeId": "expo",
+        "placeName": "Example Expo Hall",
+        "status": "confirmed"
+      }
+    ],
     "sessions": [
       {
         "id": "session:keynote",
@@ -2336,6 +2492,88 @@
         "status": "inferred"
       }
     ],
+    "map": {
+      "bounds": {
+        "west": -115.19,
+        "south": 36.105,
+        "east": -115.145,
+        "north": 36.145
+      },
+      "gridStep": 0.005,
+      "geojson": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "id": "synthetic-venetian",
+              "name": "Synthetic Venetian outline"
+            },
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    -115.172,
+                    36.119
+                  ],
+                  [
+                    -115.167,
+                    36.119
+                  ],
+                  [
+                    -115.167,
+                    36.124
+                  ],
+                  [
+                    -115.172,
+                    36.124
+                  ],
+                  [
+                    -115.172,
+                    36.119
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "id": "synthetic-expo",
+              "name": "Synthetic Expo outline"
+            },
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    -115.162,
+                    36.128
+                  ],
+                  [
+                    -115.158,
+                    36.128
+                  ],
+                  [
+                    -115.158,
+                    36.132
+                  ],
+                  [
+                    -115.162,
+                    36.132
+                  ],
+                  [
+                    -115.162,
+                    36.128
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    },
     "photoImages": {
       "e-photo-k1": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQyDtBFcQwatCoQaMGjRo0atCoQQNvEAD2oxOut9i18wAAAABJRU5ErkJggg==",
       "e-photo-k2": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQmBZFFcQwatCoQaMGjRo0atCoQQNvEADcnXYf4lHJNAAAAABJRU5ErkJggg==",
@@ -2367,7 +2605,9 @@
       "e-photo-day2-2": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPoCdhCFcQwatCoQaMGjRo0atCoQQNvEAARUIQuNGygnwAAAABJRU5ErkJggg==",
       "e-photo-day2-single": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGM44RZFFcQwatCoQaMGjRo0atCoQQNvEABY0you3R9DWQAAAABJRU5ErkJggg==",
       "e-hidden-photo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGOQm7aKKohh1KBRg0YNGjVo1KBRgwbeIAAjshOuvRH93wAAAABJRU5ErkJggg==",
-      "e-trash-photo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQyDtBFcQwatCoQaMGjRo0atCoQQNvEAD2oxOut9i18wAAAABJRU5ErkJggg=="
+      "e-trash-photo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQyDtBFcQwatCoQaMGjRo0atCoQQNvEAD2oxOut9i18wAAAABJRU5ErkJggg==",
+      "e-photo-takenpos": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQmBZFFcQwatCoQaMGjRo0atCoQQNvEADcnXYf4lHJNAAAAABJRU5ErkJggg==",
+      "e-photo-nofix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGM4UaFBFcQwatCoQaMGjRo0atCoQQNvEADJUyouEUFhnwAAAABJRU5ErkJggg=="
     }
   }
 }

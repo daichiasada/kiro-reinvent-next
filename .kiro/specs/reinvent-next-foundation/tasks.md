@@ -295,7 +295,50 @@ also referenced in commits.
     fail), and the full Playwright suite including 26 conversation tests at
     412x915, 360x780, 915x412, 740x360, 1280x800, and 1920x1080.
   - Depends on: T-020, T-021, T-032.
-- [ ] **T-052 Photo map and location history.**
+- [x] **T-052 Photo map and location history.**
+  - Done (T-052): added `services/shared/location-history.ts` with pure
+    `buildLocationDayIndex`, `fixesForDay`, `nearestFixWithin` (15-minute
+    window, deterministic tie-break), `buildPhotoPoints` (nearby fix first,
+    then EXIF `takenPos`, hidden/trash/no-position excluded, 500 newest-first
+    cap with `total`/`capped`), and deterministic `clusterPhotoPoints`. It
+    reuses the timeline's effective photo time (manual > `takenAt` > `at`)
+    and never mutates reader output. 7 unit tests are in `npm run check`.
+  - Map choice: **offline SVG, not MapLibre**. MapLibre was not installed and
+    would add a WebGL/worker/tile dependency and headless flakiness without
+    changing the product data. The SVG map uses an inline background, a
+    generated grid, and the fixture's GeoJSON-shaped outline; it has pan/zoom
+    buttons, a polyline and one marker per unique fix location, and grid
+    clustering that plays the role of MapLibre's GeoJSON cluster source.
+    There are no tile/style/glyph requests, no AWS, no geolocation capture,
+    and no blank-map failure mode.
+  - Fixture: `make-fixtures.mjs` now supplies fixes for 2026-12-01,
+    2026-12-02, and 2026-11-20 (more than seven days earlier, proving this is
+    owner history rather than the 24-hour team view), plus photos with and
+    without `takenPos` and a hidden photo carrying coordinates. Explicit
+    `timelineFixture.visits` keep T-050's day rows stable while the map reads
+    the richer fixes.
+  - UI: `MapScreen` defaults to `自分の記録`; the `写真` switch defaults off.
+    Own mode selects any day with fixes (including the old and empty day),
+    draws the track, and supports the Astryx time slider plus Home/End/arrow
+    keys with the selected time and place name. Photo mode offers the chosen
+    day or all days; clusters zoom on tap; pins and max-zoom clusters open a
+    phone BottomSheet / desktop Dialog with 12 thumbnails per page,
+    `もっと見る`, IntersectionObserver lazy thumbnails backed by a bounded
+    LRU object-URL cache, and the Astryx Lightbox. `タイムラインで見る` uses
+    App's in-app navigation state to open the timeline day with the matching
+    photo row selected. Hidden and position-less photos are absent.
+  - Verification: root `npm run check` (126 tests), `npm run typecheck`,
+    `apps/web npm run build`, `npx astryx doctor --built dist` (15 pass / 0
+    fail), and the full Playwright suite (120 tests, including 24 map tests at
+    412x915, 360x780, 915x412, 740x360, 1280x800, 1920x1080) pass. The map
+    tests cover old/empty days, slider keys, default-off photo mode, the
+    500-cap fixture and note, cluster zoom, 12-at-a-time paging, lightbox,
+    timeline deep link, hidden/no-fix exclusion, no external requests, no
+    overflow, and 40px targets.
+  - Fixture-only: no AWS, real map tile, real photo, real user/location data,
+    upload, geolocation, storage, or deployment. Cost is ¥0. Details in
+    `apps/web/README.md` and `qa/reports/T-052-photo-map.md`.
+  - Depends on: T-020, T-021, T-032.
 - [ ] **T-053 Memo reports and exports.**
 - [ ] **T-054 Session recommendations from keynote captions.**
 - [ ] **T-055 Hands-on captures and Navigator.**

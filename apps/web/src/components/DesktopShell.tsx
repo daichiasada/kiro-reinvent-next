@@ -9,7 +9,7 @@ import {
 } from '@astryxdesign/core/SideNav';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Heading } from '@astryxdesign/core/Heading';
-import { NAV_BY_ID, NAV_ITEMS, type NavId } from '../navigation';
+import { NAV_BY_ID, NAV_ITEMS, type NavId, type TimelineTarget } from '../navigation';
 import { Screen } from './screens';
 
 /**
@@ -21,12 +21,16 @@ export function DesktopShell({
   tab,
   onTab,
   captionRunId,
+  timelineTarget,
   onOpenCaptionRun,
+  onOpenTimelinePhoto,
 }: {
   tab: NavId;
   onTab: (id: NavId) => void;
   captionRunId?: string;
+  timelineTarget?: TimelineTarget;
   onOpenCaptionRun: (id: string) => void;
+  onOpenTimelinePhoto: (dayKey: string, rowId: string) => void;
 }) {
   const current = NAV_BY_ID[tab];
   const item = (id: NavId) => {
@@ -83,7 +87,9 @@ export function DesktopShell({
               id={tab}
               desktop
               captionRunId={captionRunId}
+              timelineTarget={timelineTarget}
               onOpenCaptionRun={onOpenCaptionRun}
+              onOpenTimelinePhoto={onOpenTimelinePhoto}
             />
           }
         />
