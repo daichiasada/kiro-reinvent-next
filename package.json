@@ -1,0 +1,14 @@
+{
+  "name": "reinvent-companion-next",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "re:Invent Companion Next. Shared TypeScript modules and their lightweight checks.",
+  "scripts": {
+    "check": "node --test services/shared/model-policy.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

@@ -19,17 +19,18 @@ also referenced in commits.
 
 ## Wave 1 — Foundation
 
-- [ ] **T-010 Create the AWS CDK application.**
+- [x] **T-010 Create the AWS CDK application.**
   - `infra/bin/`, `infra/lib/`, and a `ReInventCompanion` stack.
-  - Output the web and API URLs.
+  - Done (T-010): environment-agnostic empty `ReInventCompanion` stack with synth-safe outputs; `npx cdk synth` passes. Web/API URL outputs are deferred until data/hosting resources exist because account/region/data ownership is undecided.
   - Depends on: T-001.
 - [ ] **T-011 Create the web app shell.**
   - Vite + React + TypeScript + Astryx.
   - Desktop sidebar and phone bottom navigation, with the correct breakpoint.
   - Depends on: T-001.
-- [ ] **T-012 Add the model-policy module.**
+- [x] **T-012 Add the model-policy module.**
   - Model registry, timeouts, token caps, daily counters, and cost estimates.
   - Unit tests for caps, fallback order, and no direct model access from views.
+  - Done (T-012): `services/shared/model-policy.ts` with registry, per-task defaults, feature flags (Ergo opt-in), limits, daily caps, cost estimates, and allowlist enforcement; `npm run check` and `tsc --noEmit` pass. README notes it is not yet wired to any AWS call.
   - Depends on: T-001.
 
 ## Wave 2 — Compatibility and data
