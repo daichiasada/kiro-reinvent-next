@@ -75,9 +75,11 @@ the neutral theme CSS/fonts. Run `npx astryx doctor --built dist` after UI chang
 
 ## What is still placeholder
 
-All screen content is static sample data. Timeline/Memos list-detail selection is local
-state only. Real data, recording, captions, maps, events, hands-on captures, backup,
-settings, auth, sharing, and AWS integration are left to their own tasks.
+Timeline (T-050), the old share viewer (T-021), and the owner share/AI-token UI
+(T-032) are implemented locally. Memos, captions, conversations, map,
+events, hands-on, data, settings, real recording, backup, auth, sharing
+backend, and AWS integration remain placeholders or separate tasks. No
+backend, deployment, or real user data is used.
 ---
 
 ## Read-only old share viewer (T-021)
@@ -229,3 +231,64 @@ records only.
 **Backend wiring is deferred.** There is no deployed share route, token verification
 endpoint, rate limit, audit log, real AI client, or production data source. The local
 URLs and config snippets are deliberately non-functional examples.
+---
+
+## Timeline and photo grid (T-050)
+
+The placeholder Timeline is replaced by a fixture-driven day timeline. It is
+still **local and synthetic only**: there is no IndexedDB, auth, AWS SDK,
+backend, network fetch, real photo, real user record, or deployment.
+
+### Data path
+
+- `services/shared/timeline-view-model.ts` is a pure view-model builder. It
+  takes the output of `parseBackup` (`services/shared/backup-reader.ts`) and
+  applies the old app's time rule once: manual `override.start` >
+  `takenAt` > `at`. Rows are sorted by that effective time, hidden and
+  trashed entries are excluded, and photo groups are built from session
+  attachments plus same-place bursts (10 minute gap, 60 minute span, one Las
+  Vegas day). A `cover` override chooses the group cover; otherwise the
+  earliest photo is used.
+- `services/shared/fixtures/timeline.json` is deterministic synthetic data:
+  three days (the third is intentionally empty), sessions with
+  code/track/venue, memos, captions, a manual stay, location fixes (stay and
+  move), hidden and trashed markers, and photo groups. Its unknown
+  `timelineFixture` block supplies the reference data the backup schema does
+  not have: session catalog, place display names, day range, and tiny
+  generated PNG data URLs. The backup reader ignores that block.
+- `src/timeline/timeline-fixture.ts` parses the backup through the shared
+  reader and passes the reference block to the view-model. No reader change
+  was needed.
+
+### UI and photos
+
+- `TimelineScreen` keeps the existing shell scaffold: desktop `Layout` with
+  the list in the start panel and detail in the content pane; phone shows
+  the list and opens a `BottomSheet` detail. Day tabs include the empty day.
+- Rows show time, kind, title, planned/inferred badges, session
+  code/track/venue, place names, memo text, and caption excerpts/summary
+  points. A day with no records shows an empty state.
+- `PhotoGrid` uses Astryx `Grid` with exactly 5 columns below 720px and 8 at
+  720px and above. Thumbnails are square, lazy-loaded through
+  `IntersectionObserver`, and use real object URLs that are revoked on
+  unmount. The cover thumbnail carries a `+N` badge for the remaining group
+  photos.
+- `PhotoGalleryProvider` builds an Astryx `Lightbox` media array for the
+  group and supplies its own object URLs, also revoked on close. Trigger
+  props are spread on the `<img>` itself (role/button/keyboard), so there is
+  no button nested inside another button. Prev/next buttons, counter, arrow
+  keys, swipe, zoom, and Escape come from Astryx.
+
+### Tests
+
+`services/shared/timeline-view-model.test.mjs` covers v1/current fixture
+compatibility, precedence and sort, hidden/trash exclusion, burst/session
+grouping and cover selection, empty days, and input immutability.
+
+`tests/timeline.spec.ts` runs at 412x915, 360x780, 915x412, 740x360,
+1280x800, and 1920x1080. It checks day switching, badges, hidden/trash
+absence, empty state, 5 square thumbnails per phone row, lazy loading and
+object-URL revocation, Astryx Lightbox button/arrow navigation, desktop
+two-pane selection, phone bottom-sheet dismissal, no external requests, no
+horizontal overflow, and 40px tap targets. Screenshots are written to the
+gitignored `tests/artifacts/` directory.

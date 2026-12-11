@@ -1,0 +1,675 @@
+{
+  "schema": "retranslate-backup",
+  "version": 1,
+  "createdAt": 1796198400000,
+  "main": {
+    "reports": [
+      {
+        "id": "r-timeline",
+        "title": "re:Invent 2026 合成タイムライン",
+        "createdAt": 1796112000000,
+        "updatedAt": 1796198400000
+      }
+    ],
+    "entries": [
+      {
+        "id": "e-memo-keynote",
+        "reportId": "r-timeline",
+        "at": 1796148600000,
+        "kind": "text",
+        "text": "キーノートの要点: AgentCore と Nova 2 Lite。\n後で共有メモにまとめる。"
+      },
+      {
+        "id": "e-photo-k1",
+        "reportId": "r-timeline",
+        "at": 1796145000000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-k1/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "キーノート 1",
+        "takenAt": 1796144970000
+      },
+      {
+        "id": "e-photo-k2",
+        "reportId": "r-timeline",
+        "at": 1796145120000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-k2/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "キーノート 2"
+      },
+      {
+        "id": "e-photo-k3",
+        "reportId": "r-timeline",
+        "at": 1796145240000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-k3/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "キーノート 3"
+      },
+      {
+        "id": "e-photo-k4",
+        "reportId": "r-timeline",
+        "at": 1796145360000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-k4/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "キーノート 4"
+      },
+      {
+        "id": "e-photo-k5",
+        "reportId": "r-timeline",
+        "at": 1796145480000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-k5/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "キーノート 5"
+      },
+      {
+        "id": "e-photo-k6",
+        "reportId": "r-timeline",
+        "at": 1796145600000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-k6/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "キーノート 6"
+      },
+      {
+        "id": "e-photo-k7",
+        "reportId": "r-timeline",
+        "at": 1796145720000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-k7/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "キーノート 7"
+      },
+      {
+        "id": "e-photo-burst1",
+        "reportId": "r-timeline",
+        "at": 1796154000000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-burst1/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "Expo 1"
+      },
+      {
+        "id": "e-photo-burst2",
+        "reportId": "r-timeline",
+        "at": 1796154180000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-burst2/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "Expo 2"
+      },
+      {
+        "id": "e-photo-burst3",
+        "reportId": "r-timeline",
+        "at": 1796154360000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-burst3/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "Expo 3"
+      },
+      {
+        "id": "e-photo-burst4",
+        "reportId": "r-timeline",
+        "at": 1796154540000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-burst4/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "Expo 4"
+      },
+      {
+        "id": "e-photo-manual",
+        "reportId": "r-timeline",
+        "at": 1796155800000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-manual/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "手動で時刻を修正した写真",
+        "takenAt": 1796145660000
+      },
+      {
+        "id": "e-photo-late1",
+        "reportId": "r-timeline",
+        "at": 1796157000000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late1/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "夜の写真 1"
+      },
+      {
+        "id": "e-photo-late2",
+        "reportId": "r-timeline",
+        "at": 1796157180000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late2/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "夜の写真 2"
+      },
+      {
+        "id": "e-photo-late3",
+        "reportId": "r-timeline",
+        "at": 1796157360000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late3/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "夜の写真 3"
+      },
+      {
+        "id": "e-photo-late4",
+        "reportId": "r-timeline",
+        "at": 1796157540000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late4/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "夜の写真 4"
+      },
+      {
+        "id": "e-photo-late5",
+        "reportId": "r-timeline",
+        "at": 1796157720000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late5/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "夜の写真 5"
+      },
+      {
+        "id": "e-photo-late6",
+        "reportId": "r-timeline",
+        "at": 1796157900000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late6/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "夜の写真 6"
+      },
+      {
+        "id": "e-photo-late7",
+        "reportId": "r-timeline",
+        "at": 1796158080000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late7/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "夜の写真 7"
+      },
+      {
+        "id": "e-photo-late8",
+        "reportId": "r-timeline",
+        "at": 1796158260000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late8/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "夜の写真 8"
+      },
+      {
+        "id": "e-photo-late9",
+        "reportId": "r-timeline",
+        "at": 1796160600000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late9/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "夜の写真 9"
+      },
+      {
+        "id": "e-photo-late10",
+        "reportId": "r-timeline",
+        "at": 1796160840000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late10/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "夜の写真 10"
+      },
+      {
+        "id": "e-photo-late11",
+        "reportId": "r-timeline",
+        "at": 1796161080000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late11/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "夜の写真 11"
+      },
+      {
+        "id": "e-photo-late12",
+        "reportId": "r-timeline",
+        "at": 1796161320000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late12/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "夜の写真 12"
+      },
+      {
+        "id": "e-photo-late13",
+        "reportId": "r-timeline",
+        "at": 1796161560000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late13/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "夜の写真 13"
+      },
+      {
+        "id": "e-photo-late14",
+        "reportId": "r-timeline",
+        "at": 1796161800000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late14/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "夜の写真 14"
+      },
+      {
+        "id": "e-hidden-photo",
+        "reportId": "r-timeline",
+        "at": 1796145060000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-hidden-photo/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "HIDDEN_TIMELINE_MARKER"
+      },
+      {
+        "id": "e-memo-day2",
+        "reportId": "r-timeline",
+        "at": 1796232600000,
+        "kind": "text",
+        "text": "AgentCore deep dive のメモ。Runtime と Gateway を確認する。"
+      },
+      {
+        "id": "e-photo-day2-1",
+        "reportId": "r-timeline",
+        "at": 1796231520000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-day2-1/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "AgentCore 1"
+      },
+      {
+        "id": "e-photo-day2-2",
+        "reportId": "r-timeline",
+        "at": 1796231700000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-day2-2/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "AgentCore 2"
+      },
+      {
+        "id": "e-photo-day2-single",
+        "reportId": "r-timeline",
+        "at": 1796236200000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-day2-single/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "会場の外"
+      }
+    ],
+    "convSessions": [],
+    "camShots": [],
+    "trash": [
+      {
+        "id": "e-trash-photo",
+        "reportId": "r-timeline",
+        "at": 1796231580000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-trash-photo/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "TRASH_TIMELINE_MARKER",
+        "deletedAt": 1796241600000,
+        "purgeAt": 1796846400000,
+        "deletedV": 1
+      }
+    ]
+  },
+  "timeline": {
+    "fixes": [
+      {
+        "ts": 1796236800000,
+        "lat": 36.12,
+        "lng": -115.17,
+        "placeId": "venetian"
+      },
+      {
+        "ts": 1796237100000,
+        "lat": 36.12,
+        "lng": -115.17,
+        "placeId": "venetian"
+      },
+      {
+        "ts": 1796240400000,
+        "lat": 36.13,
+        "lng": -115.16,
+        "placeId": "expo"
+      },
+      {
+        "ts": 1796241000000,
+        "lat": 36.13,
+        "lng": -115.16,
+        "placeId": "expo"
+      }
+    ],
+    "overrides": [
+      {
+        "id": "entry:e-photo-k4",
+        "cover": true
+      },
+      {
+        "id": "entry:e-hidden-photo",
+        "hidden": true,
+        "shareHidden": true
+      },
+      {
+        "id": "entry:e-photo-manual",
+        "start": 1796155500000
+      },
+      {
+        "id": "manual:stay-expo",
+        "manual": {
+          "title": "Example Expo Hall",
+          "placeId": "expo",
+          "text": "合成データの滞在メモ。ブースを回った。",
+          "start": 1796238000000,
+          "end": 1796239800000
+        }
+      }
+    ]
+  },
+  "oplog": {
+    "ops": [
+      {
+        "id": "op-captions-day1",
+        "kind": "captions",
+        "at": 1796145600000,
+        "end": 1796146800000,
+        "updatedAt": 1796146800000,
+        "done": true,
+        "v": 1,
+        "data": {
+          "lines": 2,
+          "ar": false,
+          "textSaved": true
+        }
+      },
+      {
+        "id": "op-captions-day2",
+        "kind": "captions",
+        "at": 1796231100000,
+        "end": 1796232300000,
+        "updatedAt": 1796232300000,
+        "done": true,
+        "v": 1,
+        "data": {
+          "lines": 2,
+          "ar": false,
+          "textSaved": true
+        }
+      }
+    ],
+    "texts": [
+      {
+        "id": "op-captions-day1",
+        "at": 1796145600000,
+        "lines": [
+          {
+            "at": 1796145660000,
+            "en": "Welcome to re:Invent.",
+            "ja": "re:Invent へようこそ。"
+          },
+          {
+            "at": 1796145720000,
+            "en": "Meet AgentCore.",
+            "ja": "AgentCore を紹介します。"
+          }
+        ],
+        "bytes": 512,
+        "summary": {
+          "overview": "キーノートの字幕要約",
+          "points": [
+            "AgentCore の発表",
+            "Nova 2 Lite"
+          ],
+          "notes": [
+            "AgentCore",
+            "Nova 2 Lite"
+          ],
+          "createdAt": 1796147100000,
+          "model": "us.amazon.nova-2-lite-v1:0",
+          "sampled": false
+        }
+      },
+      {
+        "id": "op-captions-day2",
+        "at": 1796231100000,
+        "lines": [
+          {
+            "at": 1796231160000,
+            "en": "AgentCore runtime.",
+            "ja": "AgentCore ランタイム。"
+          }
+        ],
+        "bytes": 256,
+        "summary": {
+          "overview": "AgentCore の深掘り",
+          "points": [
+            "Runtime",
+            "Gateway"
+          ],
+          "notes": [
+            "AgentCore"
+          ],
+          "createdAt": 1796232600000,
+          "model": "us.amazon.nova-2-lite-v1:0",
+          "sampled": false
+        }
+      }
+    ]
+  },
+  "local": {
+    "currentReportId": "r-timeline"
+  },
+  "blobs": {
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-k1/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-k2/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-k3/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-k4/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-k5/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-k6/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-k7/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-burst1/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-burst2/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-burst3/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-burst4/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-manual/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late1/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late2/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late3/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late4/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late5/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late6/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late7/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late8/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late9/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late10/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late11/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late12/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late13/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-late14/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-day2-1/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-day2-2/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-day2-single/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-hidden-photo/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-trash-photo/photo": 1234
+  },
+  "timelineFixture": {
+    "days": [
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03"
+    ],
+    "places": {
+      "venetian": "The Venetian",
+      "expo": "Example Expo Hall",
+      "hotel": "Example Hotel"
+    },
+    "sessions": [
+      {
+        "id": "session:keynote",
+        "title": "re:Invent 2026 Opening Keynote",
+        "titleJa": "re:Invent 2026 オープニングキーノート",
+        "code": "KEY001",
+        "typeLabel": "Keynote",
+        "level": 0,
+        "levelLabel": "",
+        "trackId": "track-ai",
+        "trackJa": "AI",
+        "venueId": "venetian",
+        "venue": "The Venetian",
+        "room": "Palazzo Ballroom",
+        "start": 1796144400000,
+        "end": 1796148000000,
+        "status": "confirmed"
+      },
+      {
+        "id": "session:serverless",
+        "title": "Serverless Patterns",
+        "titleJa": "サーバーレスパターン",
+        "code": "SVS301",
+        "typeLabel": "Session",
+        "level": 300,
+        "levelLabel": "300",
+        "trackId": "track-serverless",
+        "trackJa": "サーバーレス",
+        "venueId": "venetian",
+        "venue": "The Venetian",
+        "room": "Room 101",
+        "start": 1796149800000,
+        "end": 1796153400000,
+        "status": "planned"
+      },
+      {
+        "id": "session:agentcore",
+        "title": "AgentCore Deep Dive",
+        "titleJa": "AgentCore 深掘り",
+        "code": "AIM402",
+        "typeLabel": "Session",
+        "level": 400,
+        "levelLabel": "400",
+        "trackId": "track-ai",
+        "trackJa": "AI",
+        "venueId": "venetian",
+        "venue": "The Venetian",
+        "room": "Room 202",
+        "start": 1796230800000,
+        "end": 1796234400000,
+        "status": "confirmed"
+      },
+      {
+        "id": "session:evening",
+        "title": "Evening social (inferred)",
+        "titleJa": "イブニングソーシャル (推定)",
+        "code": "SOC100",
+        "typeLabel": "Social",
+        "level": 0,
+        "levelLabel": "",
+        "trackId": "track-community",
+        "trackJa": "コミュニティ",
+        "venueId": "hotel",
+        "venue": "Example Hotel",
+        "room": "Lounge",
+        "start": 1796241600000,
+        "end": 1796243400000,
+        "status": "inferred"
+      }
+    ],
+    "photoImages": {
+      "e-photo-k1": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQyDtBFcQwatCoQaMGjRo0atCoQQNvEAD2oxOut9i18wAAAABJRU5ErkJggg==",
+      "e-photo-k2": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQmBZFFcQwatCoQaMGjRo0atCoQQNvEADcnXYf4lHJNAAAAABJRU5ErkJggg==",
+      "e-photo-k3": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGM4UaFBFcQwatCoQaMGjRo0atCoQQNvEADJUyouEUFhnwAAAABJRU5ErkJggg==",
+      "e-photo-k4": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPoCdhCFcQwatCoQaMGjRo0atCoQQNvEAARUIQuNGygnwAAAABJRU5ErkJggg==",
+      "e-photo-k5": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGM44RZFFcQwatCoQaMGjRo0atCoQQNvEABY0you3R9DWQAAAABJRU5ErkJggg==",
+      "e-photo-k6": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGOQm7aKKohh1KBRg0YNGjVo1KBRgwbeIAAjshOuvRH93wAAAABJRU5ErkJggg==",
+      "e-photo-k7": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQyDtBFcQwatCoQaMGjRo0atCoQQNvEAD2oxOut9i18wAAAABJRU5ErkJggg==",
+      "e-photo-burst1": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQmBZFFcQwatCoQaMGjRo0atCoQQNvEADcnXYf4lHJNAAAAABJRU5ErkJggg==",
+      "e-photo-burst2": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGM4UaFBFcQwatCoQaMGjRo0atCoQQNvEADJUyouEUFhnwAAAABJRU5ErkJggg==",
+      "e-photo-burst3": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPoCdhCFcQwatCoQaMGjRo0atCoQQNvEAARUIQuNGygnwAAAABJRU5ErkJggg==",
+      "e-photo-burst4": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGM44RZFFcQwatCoQaMGjRo0atCoQQNvEABY0you3R9DWQAAAABJRU5ErkJggg==",
+      "e-photo-manual": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGOQm7aKKohh1KBRg0YNGjVo1KBRgwbeIAAjshOuvRH93wAAAABJRU5ErkJggg==",
+      "e-photo-late1": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQyDtBFcQwatCoQaMGjRo0atCoQQNvEAD2oxOut9i18wAAAABJRU5ErkJggg==",
+      "e-photo-late2": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQmBZFFcQwatCoQaMGjRo0atCoQQNvEADcnXYf4lHJNAAAAABJRU5ErkJggg==",
+      "e-photo-late3": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGM4UaFBFcQwatCoQaMGjRo0atCoQQNvEADJUyouEUFhnwAAAABJRU5ErkJggg==",
+      "e-photo-late4": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPoCdhCFcQwatCoQaMGjRo0atCoQQNvEAARUIQuNGygnwAAAABJRU5ErkJggg==",
+      "e-photo-late5": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGM44RZFFcQwatCoQaMGjRo0atCoQQNvEABY0you3R9DWQAAAABJRU5ErkJggg==",
+      "e-photo-late6": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGOQm7aKKohh1KBRg0YNGjVo1KBRgwbeIAAjshOuvRH93wAAAABJRU5ErkJggg==",
+      "e-photo-late7": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQyDtBFcQwatCoQaMGjRo0atCoQQNvEAD2oxOut9i18wAAAABJRU5ErkJggg==",
+      "e-photo-late8": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQmBZFFcQwatCoQaMGjRo0atCoQQNvEADcnXYf4lHJNAAAAABJRU5ErkJggg==",
+      "e-photo-late9": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGM4UaFBFcQwatCoQaMGjRo0atCoQQNvEADJUyouEUFhnwAAAABJRU5ErkJggg==",
+      "e-photo-late10": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPoCdhCFcQwatCoQaMGjRo0atCoQQNvEAARUIQuNGygnwAAAABJRU5ErkJggg==",
+      "e-photo-late11": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGM44RZFFcQwatCoQaMGjRo0atCoQQNvEABY0you3R9DWQAAAABJRU5ErkJggg==",
+      "e-photo-late12": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGOQm7aKKohh1KBRg0YNGjVo1KBRgwbeIAAjshOuvRH93wAAAABJRU5ErkJggg==",
+      "e-photo-late13": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQyDtBFcQwatCoQaMGjRo0atCoQQNvEAD2oxOut9i18wAAAABJRU5ErkJggg==",
+      "e-photo-late14": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQmBZFFcQwatCoQaMGjRo0atCoQQNvEADcnXYf4lHJNAAAAABJRU5ErkJggg==",
+      "e-photo-day2-1": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGM4UaFBFcQwatCoQaMGjRo0atCoQQNvEADJUyouEUFhnwAAAABJRU5ErkJggg==",
+      "e-photo-day2-2": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPoCdhCFcQwatCoQaMGjRo0atCoQQNvEAARUIQuNGygnwAAAABJRU5ErkJggg==",
+      "e-photo-day2-single": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGM44RZFFcQwatCoQaMGjRo0atCoQQNvEABY0you3R9DWQAAAABJRU5ErkJggg==",
+      "e-hidden-photo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGOQm7aKKohh1KBRg0YNGjVo1KBRgwbeIAAjshOuvRH93wAAAABJRU5ErkJggg==",
+      "e-trash-photo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQyDtBFcQwatCoQaMGjRo0atCoQQNvEAD2oxOut9i18wAAAABJRU5ErkJggg=="
+    }
+  }
+}

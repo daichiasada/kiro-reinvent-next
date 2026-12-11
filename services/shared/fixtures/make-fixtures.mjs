@@ -11,6 +11,7 @@
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { deflateSync } from 'node:zlib';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -359,3 +360,364 @@ const current = {
 
 write('v1-minimal.json', v1Minimal);
 write('current.json', current);
+
+// ---------------------------------------------------------------------------
+// T-050 timeline fixture: a purpose-built, synthetic owner timeline.
+//
+// The `timelineFixture` top-level key is intentionally unknown to
+// backup-reader (which must ignore it). It carries reference data the old
+// backup schema does not have: a session catalog, place display names, the
+// explicit day range (including an empty day), and tiny generated PNGs for
+// the web view. All personal rows use the normal backup shape.
+// ---------------------------------------------------------------------------
+const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
+  let c = n;
+  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  return c >>> 0;
+});
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (const byte of buf) c = CRC_TABLE[(c ^ byte) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+function pngChunk(type, data) {
+  const len = Buffer.alloc(4);
+  len.writeUInt32BE(data.length);
+  const body = Buffer.concat([Buffer.from(type, 'ascii'), data]);
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(body));
+  return Buffer.concat([len, body, crc]);
+}
+/** A solid RGB PNG data URL, generated without any image library. */
+function timelinePng(width, height, [r, g, b]) {
+  const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 2;
+  const stride = width * 3 + 1;
+  const raw = Buffer.alloc(stride * height);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = y * stride + 1 + x * 3;
+      raw[i] = r;
+      raw[i + 1] = g;
+      raw[i + 2] = b;
+    }
+  }
+  const file = Buffer.concat([
+    signature,
+    pngChunk('IHDR', ihdr),
+    pngChunk('IDAT', deflateSync(raw)),
+    pngChunk('IEND', Buffer.alloc(0)),
+  ]);
+  return `data:image/png;base64,${file.toString('base64')}`;
+}
+
+const timelinePhotoIds = [
+  'e-photo-k1',
+  'e-photo-k2',
+  'e-photo-k3',
+  'e-photo-k4',
+  'e-photo-k5',
+  'e-photo-k6',
+  'e-photo-k7',
+  'e-photo-burst1',
+  'e-photo-burst2',
+  'e-photo-burst3',
+  'e-photo-burst4',
+  'e-photo-manual',
+  'e-photo-late1',
+  'e-photo-late2',
+  'e-photo-late3',
+  'e-photo-late4',
+  'e-photo-late5',
+  'e-photo-late6',
+  'e-photo-late7',
+  'e-photo-late8',
+  'e-photo-late9',
+  'e-photo-late10',
+  'e-photo-late11',
+  'e-photo-late12',
+  'e-photo-late13',
+  'e-photo-late14',
+  'e-photo-day2-1',
+  'e-photo-day2-2',
+  'e-photo-day2-single',
+  'e-hidden-photo',
+  'e-trash-photo',
+];
+const PHOTO_COLOURS = [
+  [40, 110, 200],
+  [40, 150, 90],
+  [200, 120, 40],
+  [140, 80, 180],
+  [200, 70, 90],
+  [30, 150, 170],
+];
+const photoImages = Object.fromEntries(
+  timelinePhotoIds.map((id, index) => [
+    id,
+    timelinePng(24, 24, PHOTO_COLOURS[index % PHOTO_COLOURS.length]),
+  ]),
+);
+
+const D1 = (time) => at(`2026-12-01T${time}Z`);
+const D2 = (time) => at(`2026-12-02T${time}Z`);
+const photoEntry = (id, atMs, caption, extra = {}) => ({
+  id,
+  reportId: 'r-timeline',
+  at: atMs,
+  kind: 'photo',
+  photo: blob('entries', id, 'photo'),
+  caption,
+  ...extra,
+});
+
+const timelineBackup = {
+  schema: 'retranslate-backup',
+  version: 1,
+  createdAt: D2('08:00:00'),
+  main: {
+    reports: [
+      {
+        id: 'r-timeline',
+        title: 're:Invent 2026 合成タイムライン',
+        createdAt: D1('08:00:00'),
+        updatedAt: D2('08:00:00'),
+      },
+    ],
+    entries: [
+      {
+        id: 'e-memo-keynote',
+        reportId: 'r-timeline',
+        at: D1('18:10:00'),
+        kind: 'text',
+        text: 'キーノートの要点: AgentCore と Nova 2 Lite。\n後で共有メモにまとめる。',
+      },
+      photoEntry('e-photo-k1', D1('17:10:00'), 'キーノート 1', { takenAt: D1('17:09:30') }),
+      photoEntry('e-photo-k2', D1('17:12:00'), 'キーノート 2'),
+      photoEntry('e-photo-k3', D1('17:14:00'), 'キーノート 3'),
+      photoEntry('e-photo-k4', D1('17:16:00'), 'キーノート 4'),
+      photoEntry('e-photo-k5', D1('17:18:00'), 'キーノート 5'),
+      photoEntry('e-photo-k6', D1('17:20:00'), 'キーノート 6'),
+      photoEntry('e-photo-k7', D1('17:22:00'), 'キーノート 7'),
+      photoEntry('e-photo-burst1', D1('19:40:00'), 'Expo 1'),
+      photoEntry('e-photo-burst2', D1('19:43:00'), 'Expo 2'),
+      photoEntry('e-photo-burst3', D1('19:46:00'), 'Expo 3'),
+      photoEntry('e-photo-burst4', D1('19:49:00'), 'Expo 4'),
+      // takenAt (17:21) would attach this to the keynote; the manual edit
+      // moves it to 20:05, proving manual > takenAt > at.
+      photoEntry('e-photo-manual', D1('20:10:00'), '手動で時刻を修正した写真', {
+        takenAt: D1('17:21:00'),
+      }),
+      photoEntry('e-photo-late1', D1('20:30:00'), '夜の写真 1'),
+      photoEntry('e-photo-late2', D1('20:33:00'), '夜の写真 2'),
+      photoEntry('e-photo-late3', D1('20:36:00'), '夜の写真 3'),
+      photoEntry('e-photo-late4', D1('20:39:00'), '夜の写真 4'),
+      photoEntry('e-photo-late5', D1('20:42:00'), '夜の写真 5'),
+      photoEntry('e-photo-late6', D1('20:45:00'), '夜の写真 6'),
+      photoEntry('e-photo-late7', D1('20:48:00'), '夜の写真 7'),
+      photoEntry('e-photo-late8', D1('20:51:00'), '夜の写真 8'),
+      photoEntry('e-photo-late9', D1('21:30:00'), '夜の写真 9'),
+      photoEntry('e-photo-late10', D1('21:34:00'), '夜の写真 10'),
+      photoEntry('e-photo-late11', D1('21:38:00'), '夜の写真 11'),
+      photoEntry('e-photo-late12', D1('21:42:00'), '夜の写真 12'),
+      photoEntry('e-photo-late13', D1('21:46:00'), '夜の写真 13'),
+      photoEntry('e-photo-late14', D1('21:50:00'), '夜の写真 14'),
+      photoEntry('e-hidden-photo', D1('17:11:00'), 'HIDDEN_TIMELINE_MARKER'),
+      {
+        id: 'e-memo-day2',
+        reportId: 'r-timeline',
+        at: D2('17:30:00'),
+        kind: 'text',
+        text: 'AgentCore deep dive のメモ。Runtime と Gateway を確認する。',
+      },
+      photoEntry('e-photo-day2-1', D2('17:12:00'), 'AgentCore 1'),
+      photoEntry('e-photo-day2-2', D2('17:15:00'), 'AgentCore 2'),
+      photoEntry('e-photo-day2-single', D2('18:30:00'), '会場の外'),
+    ],
+    convSessions: [],
+    camShots: [],
+    trash: [
+      {
+        ...photoEntry('e-trash-photo', D2('17:13:00'), 'TRASH_TIMELINE_MARKER'),
+        deletedAt: D2('20:00:00'),
+        purgeAt: D2('20:00:00') + 7 * 24 * 60 * 60_000,
+        deletedV: 1,
+      },
+    ],
+  },
+  timeline: {
+    fixes: [
+      { ts: D2('18:40:00'), lat: 36.12, lng: -115.17, placeId: 'venetian' },
+      { ts: D2('18:45:00'), lat: 36.12, lng: -115.17, placeId: 'venetian' },
+      { ts: D2('19:40:00'), lat: 36.13, lng: -115.16, placeId: 'expo' },
+      { ts: D2('19:50:00'), lat: 36.13, lng: -115.16, placeId: 'expo' },
+    ],
+    overrides: [
+      { id: 'entry:e-photo-k4', cover: true },
+      { id: 'entry:e-hidden-photo', hidden: true, shareHidden: true },
+      { id: 'entry:e-photo-manual', start: D1('20:05:00') },
+      {
+        id: 'manual:stay-expo',
+        manual: {
+          title: 'Example Expo Hall',
+          placeId: 'expo',
+          text: '合成データの滞在メモ。ブースを回った。',
+          start: D2('19:00:00'),
+          end: D2('19:30:00'),
+        },
+      },
+    ],
+  },
+  oplog: {
+    ops: [
+      {
+        id: 'op-captions-day1',
+        kind: 'captions',
+        at: D1('17:20:00'),
+        end: D1('17:40:00'),
+        updatedAt: D1('17:40:00'),
+        done: true,
+        v: 1,
+        data: { lines: 2, ar: false, textSaved: true },
+      },
+      {
+        id: 'op-captions-day2',
+        kind: 'captions',
+        at: D2('17:05:00'),
+        end: D2('17:25:00'),
+        updatedAt: D2('17:25:00'),
+        done: true,
+        v: 1,
+        data: { lines: 2, ar: false, textSaved: true },
+      },
+    ],
+    texts: [
+      {
+        id: 'op-captions-day1',
+        at: D1('17:20:00'),
+        lines: [
+          { at: D1('17:21:00'), en: 'Welcome to re:Invent.', ja: 're:Invent へようこそ。' },
+          { at: D1('17:22:00'), en: 'Meet AgentCore.', ja: 'AgentCore を紹介します。' },
+        ],
+        bytes: 512,
+        summary: {
+          overview: 'キーノートの字幕要約',
+          points: ['AgentCore の発表', 'Nova 2 Lite'],
+          notes: ['AgentCore', 'Nova 2 Lite'],
+          createdAt: D1('17:45:00'),
+          model: 'us.amazon.nova-2-lite-v1:0',
+          sampled: false,
+        },
+      },
+      {
+        id: 'op-captions-day2',
+        at: D2('17:05:00'),
+        lines: [
+          { at: D2('17:06:00'), en: 'AgentCore runtime.', ja: 'AgentCore ランタイム。' },
+        ],
+        bytes: 256,
+        summary: {
+          overview: 'AgentCore の深掘り',
+          points: ['Runtime', 'Gateway'],
+          notes: ['AgentCore'],
+          createdAt: D2('17:30:00'),
+          model: 'us.amazon.nova-2-lite-v1:0',
+          sampled: false,
+        },
+      },
+    ],
+  },
+  local: { currentReportId: 'r-timeline' },
+  blobs: Object.fromEntries(
+    timelinePhotoIds.map((id) => [
+      `${PREFIX}blobs/entries/${id}/photo`,
+      1234,
+    ]),
+  ),
+  // Unknown to the reader: reference data + fixture images for T-050.
+  timelineFixture: {
+    days: ['2026-12-01', '2026-12-02', '2026-12-03'],
+    places: {
+      venetian: 'The Venetian',
+      expo: 'Example Expo Hall',
+      hotel: 'Example Hotel',
+    },
+    sessions: [
+      {
+        id: 'session:keynote',
+        title: 're:Invent 2026 Opening Keynote',
+        titleJa: 're:Invent 2026 オープニングキーノート',
+        code: 'KEY001',
+        typeLabel: 'Keynote',
+        level: 0,
+        levelLabel: '',
+        trackId: 'track-ai',
+        trackJa: 'AI',
+        venueId: 'venetian',
+        venue: 'The Venetian',
+        room: 'Palazzo Ballroom',
+        start: D1('17:00:00'),
+        end: D1('18:00:00'),
+        status: 'confirmed',
+      },
+      {
+        id: 'session:serverless',
+        title: 'Serverless Patterns',
+        titleJa: 'サーバーレスパターン',
+        code: 'SVS301',
+        typeLabel: 'Session',
+        level: 300,
+        levelLabel: '300',
+        trackId: 'track-serverless',
+        trackJa: 'サーバーレス',
+        venueId: 'venetian',
+        venue: 'The Venetian',
+        room: 'Room 101',
+        start: D1('18:30:00'),
+        end: D1('19:30:00'),
+        status: 'planned',
+      },
+      {
+        id: 'session:agentcore',
+        title: 'AgentCore Deep Dive',
+        titleJa: 'AgentCore 深掘り',
+        code: 'AIM402',
+        typeLabel: 'Session',
+        level: 400,
+        levelLabel: '400',
+        trackId: 'track-ai',
+        trackJa: 'AI',
+        venueId: 'venetian',
+        venue: 'The Venetian',
+        room: 'Room 202',
+        start: D2('17:00:00'),
+        end: D2('18:00:00'),
+        status: 'confirmed',
+      },
+      {
+        id: 'session:evening',
+        title: 'Evening social (inferred)',
+        titleJa: 'イブニングソーシャル (推定)',
+        code: 'SOC100',
+        typeLabel: 'Social',
+        level: 0,
+        levelLabel: '',
+        trackId: 'track-community',
+        trackJa: 'コミュニティ',
+        venueId: 'hotel',
+        venue: 'Example Hotel',
+        room: 'Lounge',
+        start: D2('20:00:00'),
+        end: D2('20:30:00'),
+        status: 'inferred',
+      },
+    ],
+    photoImages,
+  },
+};
+
+write('timeline.json', timelineBackup);

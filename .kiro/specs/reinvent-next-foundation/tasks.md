@@ -233,7 +233,35 @@ also referenced in commits.
 
 ## Wave 5 — Product features
 
-- [ ] **T-050 Timeline and photo grid.**
+- [x] **T-050 Timeline and photo grid.**
+  - Done (T-050): added `services/shared/timeline-view-model.ts`, a pure
+    reader-based day view-model (manual `start` > `takenAt` > `at`, stable time
+    sort, hidden/trash exclusion, session/manual stays, derived moves,
+    caption rows, session photo groups and same-place bursts with cover
+    selection). Added deterministic synthetic `fixtures/timeline.json` (with
+    the reader-ignored `timelineFixture` reference block) and 8 unit tests.
+    `apps/web/src/timeline/` maps the fixture through `parseBackup` and renders
+    day tabs, session/memo/photo/caption/stay/move rows, planned/inferred
+    badges, 5-column phone / 8-column wide square thumbnails, IntersectionObserver
+    lazy loading with object URLs revoked on unmount, cover `+N`, Astryx
+    Lightbox gallery (prev/next + arrow keys), desktop master/detail, phone
+    detail BottomSheet, and empty days. No reader change was needed.
+  - Real: the reader mapping, view-model, grouping/sort/precedence/hidden
+    logic, responsive Astryx UI, lazy object-URL lifecycle, and tests. The
+    existing share action remains wired on the Timeline header.
+  - Fixture-only: all records/images are synthetic. No IndexedDB, auth,
+    AWS/backend/network call, real photo/user data, or deployment. The old
+    backup schema has no session catalog or place names and stores blobs by
+    reference, so the fixture's `timelineFixture` block supplies sessions,
+    place names, the day range, and tiny generated PNG bytes. Session
+    attachment is time-based; T-051 still owns full captions/conversation
+    views.
+  - Verification: `npm run check` (106 tests), `npm run typecheck`,
+    `apps/web npm run build`, `npx astryx doctor --built dist` (15 pass),
+    and Playwright (42 tests, including T-050 at 412x915, 360x780, 915x412,
+    740x360, 1280x800, 1920x1080) pass. Screenshots are gitignored under
+    `apps/web/tests/artifacts/`.
+  - Depends on: T-020, T-021, T-032.
 - [ ] **T-051 Captions and conversation views.**
 - [ ] **T-052 Photo map and location history.**
 - [ ] **T-053 Memo reports and exports.**

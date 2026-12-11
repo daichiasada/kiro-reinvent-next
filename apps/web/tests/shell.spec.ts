@@ -137,9 +137,13 @@ test.describe('desktop 1280x800', () => {
     await page.getByTestId('nav-timeline').click();
     await expect(page.getByTestId('timeline-list')).toBeVisible();
     await expect(page.getByTestId('timeline-detail')).toBeVisible();
-    await expect(page.getByTestId('timeline-detail-title')).toHaveText('Keynote: opening notes');
-    await page.getByTestId('timeline-item-session').click();
-    await expect(page.getByTestId('timeline-detail-title')).toHaveText('Session: serverless patterns');
+    await expect(page.getByTestId('timeline-detail-title')).toHaveText(
+      're:Invent 2026 オープニングキーノート',
+    );
+    await page.getByTestId('timeline-open-entry:e-memo-keynote').click();
+    await expect(page.getByTestId('timeline-detail-title')).toHaveText(
+      'キーノートの要点: AgentCore と Nova 2 Lite。',
+    );
     await expect(page.getByTestId('timeline-list')).toBeVisible();
 
     await page.getByTestId('nav-memos').click();

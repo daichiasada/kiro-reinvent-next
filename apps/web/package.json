@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "re:Invent Companion Next web app shell (T-011). Placeholder content only; no backend, AWS, or user data.",
+  "description": "re:Invent Companion Next web app. T-050 timeline from synthetic fixtures; no backend, AWS, or user data.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -p . && vite build",
