@@ -23,3 +23,4 @@ Related: [model comparison and selection decision](../model-comparison.md) and t
 - [0005: Bedrock Gateway](0005-bedrock-gateway.md)
 - [0006: AgentCore Navigator](0006-agentcore-navigator.md)
 - [0007: AWS Context](0007-aws-context.md)
+- [0008: AWS environment](0008-aws-environment.md)
