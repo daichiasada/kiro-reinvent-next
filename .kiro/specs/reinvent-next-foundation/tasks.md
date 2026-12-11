@@ -171,21 +171,47 @@ also referenced in commits.
 
 ## Wave 4 — re:Invent 2026 agent architecture
 
-- [ ] **T-040 Amplify migration spike.**
+- [x] **T-040 Amplify migration spike.**
   - Confirm the new Amplify experience, auth integration, and hosting behavior.
   - Write an ADR before changing the shell.
+  - Done (T-040, research only): `docs/adr/0004-amplify-evaluation.md` confirms the
+    re:Invent 2026 Amplify hosting, PostgreSQL 17, Better Auth (an existing Cognito user pool can
+    be connected as a provider), PostgREST-compatible Data API, us-west-2 availability, and the
+    Basic/Pro/Pro Plus plan model. Exact us-west-2 invoice price and preservation of the existing
+    Cognito identity ID/IAM scoping are unverified. Recommendation: a future hosting-only new
+    shell with the existing in-app Cognito session, no backend/identity migration, and CDK +
+    CloudFront retained for data/share and production fallback. A small disposable spike plan is
+    recorded; no deployment or AWS resources were created. `npm run check` and
+    `npm run typecheck` pass.
   - Depends on: T-011, T-022.
 - [ ] **T-041 Strands + AgentCore Navigator spike.**
   - Build a disposable agent that answers one hands-on question with official sources.
   - Measure cold start, latency, and cost per answer.
   - Depends on: T-012.
-- [ ] **T-042 Bedrock Gateway evaluation.**
+- [x] **T-042 Bedrock Gateway evaluation.**
   - Check preview access, model support, per-user budget controls, and prices.
   - Do not make production depend on it until the evaluation is written and approved.
+  - Done (T-042): `docs/adr/0005-bedrock-gateway.md` confirms gated preview with no access for
+    this repository, per-user/group/IAM-role dollar budgets enforced before inference, S3 request
+    logs with caller/model/cost, and smart routing limited to Anthropic/OpenAI families in the
+    preview (no Nova/Ergo). Price, Regions (including us-west-2), exact Gateway model list,
+    Converse/ConverseStream with forced tool use, and end-user identity propagation are
+    unverified. Recommendation: no-go for now; keep `services/shared/model-policy.ts` as the
+    model-access abstraction and add no Gateway/router resources. Re-entry criteria are in the
+    ADR. `npm run check` and `npm run typecheck` pass.
   - Depends on: T-012.
-- [ ] **T-043 Model comparison.**
+- [x] **T-043 Model comparison.**
   - Compare Nova 2 Lite, Ergo, and Claude Haiku 4.5 on the real ask, caption-summary, and
     recommendation sets. Keep the default unless the evidence supports a change.
+  - Done (T-043): `docs/model-comparison.md` records the current defaults and the Issue #42
+    5-question/32-question ask results (Haiku better latency/cost; quality mixed; Ergo not the
+    default), the session-picker results (Ergo better picks but about 22 s average and higher
+    cost), a decision matrix, and the final decision: Nova 2 Lite default, Ergo opt-in, Haiku 4.5
+    for quality answers. The existing registry/defaults in `services/shared/model-policy.ts`
+    already agree, so no code or test change was needed. `npm run check` (98 tests) and
+    `npm run typecheck` pass. Measurement sources: Issue #42, commit `249c621`,
+    `translator/qa/QA_REPORT.md`, and `session-picker/PICKER_DESIGN.md` in
+    `daichiasada/kiro-reinvent`. No new AWS calls or resources.
   - Depends on: T-012.
 
 ## Wave 5 — Product features
