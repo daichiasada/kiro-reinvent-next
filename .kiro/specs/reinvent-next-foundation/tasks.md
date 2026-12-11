@@ -98,8 +98,22 @@ also referenced in commits.
 
 ## Wave 3 — Read-only AI access
 
-- [ ] **T-030 Implement the personal-token MCP server.**
+- [x] **T-030 Implement the personal-token MCP server.**
   - Streamable HTTP, read-only tools, token hash lookup, rate limits, and no content logs.
+  - Done (T-030): `services/mcp/` with a pure Streamable HTTP handler
+    (initialize/version negotiation, notifications/initialized, ping,
+    tools/list, tools/call, prompts/list/get; POST JSON only; GET 405; no
+    CORS), `rtm_` + 32-byte base64url personal tokens stored only as
+    SHA-256 hashes with expiry/revocation/`lastUsedAt`, token-derived
+    `region:uuid` owner isolation, `McpStore` plus a synthetic in-memory
+    implementation, eight read-only tools with safe projections,
+    cursor/size-capped responses, the `write_trip_report` prompt, and a
+    loopback-only Node adapter with a per-process token bucket and no
+    token/content logs. `npm run check` (62 tests incl. local HTTP
+    integration) and `npm run typecheck` pass. No AWS calls, real user data,
+    deployment, or live MCP client checks; deployment and live client checks
+    are deferred. Details in `services/mcp/README.md` and
+    `qa/reports/T-030-mcp-readonly.md`.
   - Depends on: T-020, T-022.
 - [ ] **T-031 Implement Markdown and `llms.txt` publishing.**
   - Generate from the same snapshot builder as the viewer.
