@@ -1275,3 +1275,141 @@ const memoBackup = {
 };
 
 write('memos.json', memoBackup);
+
+// ---------------------------------------------------------------------------
+// T-055 hands-on fixture: one synthetic lab with three captures. The shots
+// use the old app's `handson` key shape. Image bytes are tiny generated PNG
+// data URLs in the reader-unknown `handsonFixture` block (same pattern as
+// timeline/memos), so the read-only backup reader needs no change. The only
+// credential-shaped value is AWS's documented example access key
+// `AKIAIOSFODNN7EXAMPLE`; the account id is the documentation example
+// `123456789012` and the email uses example.com. No real secret/user data.
+// ---------------------------------------------------------------------------
+const handsonImages = {
+  'shot-001': timelinePng(24, 24, [40, 110, 200]),
+  'shot-002': timelinePng(24, 24, [200, 120, 40]),
+  'shot-003': timelinePng(24, 24, [40, 150, 90]),
+};
+
+const handsonMockAnswer = {
+  kind: 'next',
+  question: 'AWS の画面です。この画面で次にやる操作は? 関係する AWS のサービス名も。',
+  answer:
+    '「バケットを作成」を選び、表示されたエラーコードを確認します。' +
+    'AccessDenied の場合は、IAM ポリシーで s3:CreateBucket / s3:PutObject が許可されているかを確認してください。',
+  sources: [
+    {
+      n: 1,
+      url: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-bucket.html',
+      title: 'Amazon S3 ユーザーガイド: バケットの作成',
+    },
+    {
+      n: 2,
+      url: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot.html',
+      title: 'Amazon S3 ユーザーガイド: トラブルシューティング',
+    },
+    {
+      n: 3,
+      url: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html',
+      title: 'IAM ユーザーガイド: アクセスキー',
+    },
+  ],
+  grounded: true,
+  at: D2('16:21:00'),
+};
+
+const handsonBackup = {
+  schema: 'retranslate-backup',
+  version: 1,
+  createdAt: D2('08:30:00'),
+  main: {
+    reports: [],
+    entries: [],
+    events: [],
+    plans: [],
+    prefs: [],
+    convSessions: [],
+    camShots: [],
+    askThreads: [],
+    recoAi: [],
+  },
+  handson: {
+    version: 1,
+    labs: [
+      {
+        id: 'lab-001',
+        title: 'Amazon S3 ハンズオン（合成）',
+        startedAt: D2('16:00:00'),
+        endedAt: D2('17:00:00'),
+        sessionItemId: 'event-example-handson',
+        note: 'ラボのメモ: バケット作成から権限確認まで。',
+        updatedAt: D2('16:30:00'),
+      },
+    ],
+    shots: [
+      {
+        id: 'shot-001',
+        labId: 'lab-001',
+        at: D2('16:05:00'),
+        ocrText: [
+          'AWS Management Console',
+          'Create bucket',
+          'Bucket name: example-reinvent-next-001',
+          'Access key: AKIAIOSFODNN7EXAMPLE',
+          'Account ID: 123456789012',
+          'Contact: user@example.com',
+          'Region: us-west-2',
+        ].join('\n'),
+        note: '手順 1: バケット名を入力',
+        source: 'pc',
+        stepNo: 1,
+      },
+      {
+        id: 'shot-002',
+        labId: 'lab-001',
+        at: D2('16:12:00'),
+        ocrText: [
+          'An error occurred (AccessDenied) when calling the PutObject operation',
+          'User: arn:aws:iam::123456789012:user/handson-example is not authorized',
+          'Time 12:34:56 / Room 101 / Session AIM402',
+        ].join('\n'),
+        note: '手順 2: オブジェクトをアップロード',
+        source: 'pc',
+        stepNo: 2,
+        navigator: {
+          kind: 'error',
+          question: [
+            'AWS の画面に出たエラーの原因と対処は? 関係する AWS のサービス名も。',
+            '[画面]',
+            'An error occurred (AccessDenied) when calling the PutObject operation',
+            'User: arn:aws:iam::[アカウントID]:user/handson-example is not authorized',
+          ].join('\n'),
+          answer: handsonMockAnswer.answer,
+          sources: handsonMockAnswer.sources,
+          grounded: true,
+          at: D2('16:21:00'),
+        },
+      },
+      {
+        id: 'shot-003',
+        labId: 'lab-001',
+        at: D2('16:20:00'),
+        ocrText: [
+          'Amazon S3 > example-reinvent-next-001',
+          'Permissions',
+          'Block Public Access',
+          'arn:aws:s3:::example-reinvent-next-001',
+        ].join('\n'),
+        note: '手順 3: 公開設定を確認',
+        source: 'pc',
+        stepNo: 3,
+      },
+    ],
+  },
+  handsonFixture: {
+    images: handsonImages,
+    mockAnswer: handsonMockAnswer,
+  },
+};
+
+write('handson.json', handsonBackup);

@@ -431,7 +431,48 @@ also referenced in commits.
     deployment. Cost is ¥0. Details in `apps/web/README.md` and
     `qa/reports/T-054-next-sessions.md`.
   - Depends on: T-020, T-021, T-032, T-051.
-- [ ] **T-055 Hands-on captures and Navigator.**
+- [x] **T-055 Hands-on captures and Navigator.**
+  - Done (T-055): generated `services/shared/fixtures/handson.json` with one
+    synthetic lab and three captures in the old `handson` key shape (existing
+    read-only reader needs no change). Images are tiny generated PNG data URLs
+    in the reader-unknown `handsonFixture` block; OCR includes the documented
+    example key `AKIAIOSFODNN7EXAMPLE`, account id `123456789012`, and
+    `user@example.com`; one capture has a saved Navigator answer.
+  - Pure logic: `apps/web/src/lib/handson/navigator.ts` ports the old
+    `maskSecrets` rules/counts (long tokens, ARN account ids, emails, access
+    key ids, 40-character secret-like strings, standalone 12-digit account
+    ids), `keyLines`, and `buildQuestion` (fixed Japanese prompt, 380-unit
+    screen part, 500-unit cap, surrogate-safe, mask-before-cut). `AskNavigator`
+    is the boundary: deterministic `MockNavigator` returns the fixture answer
+    with official `docs.aws.amazon.com` sources; `StrandsAgentCoreNavigator`
+    documents the future owner-scoped backend contract and performs no
+    network call. Outgoing questions are masked/capped again and unsafe
+    sources are dropped.
+  - UI: `apps/web/src/handson/` adds the Hands-on screen to the shell. Phone
+    list → detail/back and desktop master/detail show capture thumbnails,
+    editable OCR text and notes. Each capture has `次にやること` /
+    `エラーの原因`, opening an inline panel with masked counts, editable
+    masked text, optional question, `N / 500` counter, exact preview, send,
+    cancel, loading, cited answer with `rel="noopener noreferrer"` official
+    source links and a grounded/warning note. Answers save to the capture's
+    `navigator` field in an in-memory + injected-localStorage store
+    (`reinvent-next:handson:v1:synthetic-user-001`) and survive reload; the
+    note is untouched unless `メモに追加` is tapped. Errors are Japanese and
+    keep all text. A persistent notice says the answer is a local mock.
+  - **Deferred: real AgentCore/Strands deployment, live AWS official-source
+    retrieval, identity-scoped backend data, per-identity caps, and deployed
+    latency/cost verification remain future backend work.** No AWS calls,
+    real AgentCore deployment, real user data, or secrets.
+  - Verification: root `npm run check` (159 tests, 16 new), `npm run
+    typecheck`, `apps/web npm run build`, `npx astryx doctor --built dist`
+    (15 pass / 0 fail), and the full Playwright suite (167 tests, including
+    9 new hands-on tests at 412x915 and 1280x800). Coverage: masking/false
+    positives/500 cap/emoji, safe sources, no-network stub, lab/captures,
+    masked counts, no raw secret in the request, answer/sources, reload
+    persistence, memo append only on tap, cancel/error retention, loading,
+    keyboard, layout/40px targets, and no external requests. Cost is ¥0.
+    Details in `apps/web/README.md` and `qa/reports/T-055-navigator.md`.
+  - Depends on: T-020, T-021, T-032, T-041.
 - [ ] **T-056 Reference mode for colleagues.**
 
 Each task must include phone and PC tests, a data-safety note, and a cost note. Dependencies: the
