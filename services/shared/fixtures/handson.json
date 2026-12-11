@@ -1,0 +1,114 @@
+{
+  "schema": "retranslate-backup",
+  "version": 1,
+  "createdAt": 1796200200000,
+  "main": {
+    "reports": [],
+    "entries": [],
+    "events": [],
+    "plans": [],
+    "prefs": [],
+    "convSessions": [],
+    "camShots": [],
+    "askThreads": [],
+    "recoAi": []
+  },
+  "handson": {
+    "version": 1,
+    "labs": [
+      {
+        "id": "lab-001",
+        "title": "Amazon S3 ハンズオン（合成）",
+        "startedAt": 1796227200000,
+        "endedAt": 1796230800000,
+        "sessionItemId": "event-example-handson",
+        "note": "ラボのメモ: バケット作成から権限確認まで。",
+        "updatedAt": 1796229000000
+      }
+    ],
+    "shots": [
+      {
+        "id": "shot-001",
+        "labId": "lab-001",
+        "at": 1796227500000,
+        "ocrText": "AWS Management Console\nCreate bucket\nBucket name: example-reinvent-next-001\nAccess key: AKIAIOSFODNN7EXAMPLE\nAccount ID: 123456789012\nContact: user@example.com\nRegion: us-west-2",
+        "note": "手順 1: バケット名を入力",
+        "source": "pc",
+        "stepNo": 1
+      },
+      {
+        "id": "shot-002",
+        "labId": "lab-001",
+        "at": 1796227920000,
+        "ocrText": "An error occurred (AccessDenied) when calling the PutObject operation\nUser: arn:aws:iam::123456789012:user/handson-example is not authorized\nTime 12:34:56 / Room 101 / Session AIM402",
+        "note": "手順 2: オブジェクトをアップロード",
+        "source": "pc",
+        "stepNo": 2,
+        "navigator": {
+          "kind": "error",
+          "question": "AWS の画面に出たエラーの原因と対処は? 関係する AWS のサービス名も。\n[画面]\nAn error occurred (AccessDenied) when calling the PutObject operation\nUser: arn:aws:iam::[アカウントID]:user/handson-example is not authorized",
+          "answer": "「バケットを作成」を選び、表示されたエラーコードを確認します。AccessDenied の場合は、IAM ポリシーで s3:CreateBucket / s3:PutObject が許可されているかを確認してください。",
+          "sources": [
+            {
+              "n": 1,
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-bucket.html",
+              "title": "Amazon S3 ユーザーガイド: バケットの作成"
+            },
+            {
+              "n": 2,
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot.html",
+              "title": "Amazon S3 ユーザーガイド: トラブルシューティング"
+            },
+            {
+              "n": 3,
+              "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+              "title": "IAM ユーザーガイド: アクセスキー"
+            }
+          ],
+          "grounded": true,
+          "at": 1796228460000
+        }
+      },
+      {
+        "id": "shot-003",
+        "labId": "lab-001",
+        "at": 1796228400000,
+        "ocrText": "Amazon S3 > example-reinvent-next-001\nPermissions\nBlock Public Access\narn:aws:s3:::example-reinvent-next-001",
+        "note": "手順 3: 公開設定を確認",
+        "source": "pc",
+        "stepNo": 3
+      }
+    ]
+  },
+  "handsonFixture": {
+    "images": {
+      "shot-001": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQyDtBFcQwatCoQaMGjRo0atCoQQNvEAD2oxOut9i18wAAAABJRU5ErkJggg==",
+      "shot-002": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGM4UaFBFcQwatCoQaMGjRo0atCoQQNvEADJUyouEUFhnwAAAABJRU5ErkJggg==",
+      "shot-003": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQmBZFFcQwatCoQaMGjRo0atCoQQNvEADcnXYf4lHJNAAAAABJRU5ErkJggg=="
+    },
+    "mockAnswer": {
+      "kind": "next",
+      "question": "AWS の画面です。この画面で次にやる操作は? 関係する AWS のサービス名も。",
+      "answer": "「バケットを作成」を選び、表示されたエラーコードを確認します。AccessDenied の場合は、IAM ポリシーで s3:CreateBucket / s3:PutObject が許可されているかを確認してください。",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-bucket.html",
+          "title": "Amazon S3 ユーザーガイド: バケットの作成"
+        },
+        {
+          "n": 2,
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot.html",
+          "title": "Amazon S3 ユーザーガイド: トラブルシューティング"
+        },
+        {
+          "n": 3,
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+          "title": "IAM ユーザーガイド: アクセスキー"
+        }
+      ],
+      "grounded": true,
+      "at": 1796228460000
+    }
+  }
+}

@@ -467,6 +467,7 @@ const photoImages = Object.fromEntries(
 
 const D1 = (time) => at(`2026-12-01T${time}Z`);
 const D2 = (time) => at(`2026-12-02T${time}Z`);
+const D3 = (time) => at(`2026-12-03T${time}Z`);
 // T-052: an old location-history day. It is more than seven days older than
 // the fixture's current day, so it proves the map is not the 24-hour team
 // sharing view.
@@ -766,11 +767,11 @@ const timelineBackup = {
         at: D1('17:20:00'),
         lines: [
           { at: D1('17:21:00'), en: 'Welcome to the session.', ja: 'セッションへようこそ。' },
-          { at: D1('17:23:00'), en: 'Today we will talk about agents.', ja: '今日はエージェントについて話します。' },
+          { at: D1('17:23:00'), en: 'Today we will talk about agents and serverless.', ja: '今日はエージェントとサーバーレスについて話します。' },
           { at: D1('17:25:00'), en: 'AgentCore helps you run agents.', ja: 'AgentCore はエージェントの実行を助けます。' },
           { at: D1('17:27:00'), en: 'Nova 2 Lite is fast and small.', ja: 'Nova 2 Lite は高速で小型です。' },
-          { at: D1('17:30:00'), en: 'Let us look at a simple example.', ja: '簡単な例を見てみましょう。' },
-          { at: D1('17:33:00'), en: 'The runtime keeps the session state.', ja: 'ランタイムがセッションの状態を保ちます。' },
+          { at: D1('17:30:00'), en: 'Let us look at a simple data example.', ja: '簡単なデータの例を見てみましょう。' },
+          { at: D1('17:33:00'), en: 'The runtime keeps session state with security and observability.', ja: 'ランタイムがセキュリティと可観測性を備えてセッションの状態を保ちます。' },
           { at: D1('17:36:00'), en: 'Thank you for listening.', ja: 'ご清聴ありがとうございました。' },
           { at: D1('17:38:00'), en: 'Please enjoy the rest of the day.', ja: '今日の残りもお楽しみください。' },
         ],
@@ -827,6 +828,7 @@ const timelineBackup = {
   ),
   // Unknown to the reader: reference data + fixture images for T-050.
   timelineFixture: {
+    // The synthetic T-054 session catalog spans these three days.
     days: ['2026-12-01', '2026-12-02', '2026-12-03'],
     places: {
       venetian: 'The Venetian',
@@ -873,6 +875,9 @@ const timelineBackup = {
         titleJa: 're:Invent 2026 オープニングキーノート',
         code: 'KEY001',
         typeLabel: 'Keynote',
+        format: 'keynote',
+        formatLabel: '基調講演',
+        topics: ['agent', 'agentcore', 'nova', 'serverless', 'data', 'runtime', 'security'],
         level: 0,
         levelLabel: '',
         trackId: 'track-ai',
@@ -885,11 +890,15 @@ const timelineBackup = {
         status: 'confirmed',
       },
       {
+        // The one already-planned session. T-054 must not score or recommend it.
         id: 'session:serverless',
-        title: 'Serverless Patterns',
-        titleJa: 'サーバーレスパターン',
+        title: 'Serverless event-driven patterns',
+        titleJa: 'サーバーレス イベント駆動パターン',
         code: 'SVS301',
         typeLabel: 'Session',
+        format: 'breakout',
+        formatLabel: 'ブレイクアウト',
+        topics: ['serverless', 'event-driven', 'queues', 'idempotency'],
         level: 300,
         levelLabel: '300',
         trackId: 'track-serverless',
@@ -902,11 +911,56 @@ const timelineBackup = {
         status: 'planned',
       },
       {
+        // Overlaps the planned SVS301: it must stay in the picks with a warning.
+        id: 'session:serverless-observability',
+        title: 'Serverless observability clinic',
+        titleJa: 'サーバーレス可観測性クリニック',
+        code: 'SVS205',
+        typeLabel: 'Session',
+        format: 'chalk-talk',
+        formatLabel: 'チョークトーク',
+        topics: ['serverless', 'observability', 'runtime', 'tracing'],
+        level: 200,
+        levelLabel: '200',
+        trackId: 'track-serverless',
+        trackJa: 'サーバーレス',
+        venueId: 'conference',
+        venue: 'Example Conference Center',
+        room: 'Studio B',
+        start: D1('18:45:00'),
+        end: D1('19:15:00'),
+        status: 'confirmed',
+      },
+      {
+        // Already started relative to the T-054 fixture clock (18:05Z).
+        id: 'session:security-operations',
+        title: 'Security operations foundations',
+        titleJa: 'セキュリティ運用の基礎',
+        code: 'SEC301',
+        typeLabel: 'Session',
+        format: 'session',
+        formatLabel: 'セッション',
+        topics: ['security', 'identity', 'operations'],
+        level: 300,
+        levelLabel: '300',
+        trackId: 'track-security',
+        trackJa: 'セキュリティ',
+        venueId: 'conference',
+        venue: 'Example Conference Center',
+        room: 'Hall C',
+        start: D1('17:30:00'),
+        end: D1('18:15:00'),
+        status: 'confirmed',
+      },
+      {
         id: 'session:agentcore',
-        title: 'AgentCore Deep Dive',
+        title: 'AgentCore deep dive',
         titleJa: 'AgentCore 深掘り',
         code: 'AIM402',
         typeLabel: 'Session',
+        format: 'workshop',
+        formatLabel: 'ワークショップ',
+        topics: ['agent', 'agentcore', 'runtime', 'gateway', 'observability', 'nova'],
         level: 400,
         levelLabel: '400',
         trackId: 'track-ai',
@@ -919,11 +973,35 @@ const timelineBackup = {
         status: 'confirmed',
       },
       {
+        // Same code as session:agentcore: T-054 must dedupe by code.
+        id: 'session:agentcore-repeat',
+        title: 'AgentCore deep dive (repeat)',
+        titleJa: 'AgentCore 深掘り（再放送）',
+        code: 'AIM402',
+        typeLabel: 'Session',
+        format: 'session',
+        formatLabel: 'セッション',
+        topics: ['agent', 'agentcore', 'runtime', 'gateway', 'observability', 'nova'],
+        level: 400,
+        levelLabel: '400',
+        trackId: 'track-ai',
+        trackJa: 'AI',
+        venueId: 'conference',
+        venue: 'Example Conference Center',
+        room: 'Hall D',
+        start: D2('18:30:00'),
+        end: D2('19:30:00'),
+        status: 'confirmed',
+      },
+      {
         id: 'session:evening',
         title: 'Evening social (inferred)',
         titleJa: 'イブニングソーシャル (推定)',
         code: 'SOC100',
         typeLabel: 'Social',
+        format: 'social',
+        formatLabel: 'ソーシャル',
+        topics: ['community', 'networking'],
         level: 0,
         levelLabel: '',
         trackId: 'track-community',
@@ -934,6 +1012,109 @@ const timelineBackup = {
         start: D2('20:00:00'),
         end: D2('20:30:00'),
         status: 'inferred',
+      },
+      {
+        id: 'session:platform-engineering',
+        title: 'Platform engineering with observability',
+        titleJa: '可観測性で進めるプラットフォームエンジニアリング',
+        code: 'DOP201',
+        typeLabel: 'Session',
+        format: 'breakout',
+        formatLabel: 'ブレイクアウト',
+        topics: ['platform', 'observability', 'deploy', 'operations'],
+        level: 200,
+        levelLabel: '200',
+        trackId: 'track-devops',
+        trackJa: 'DevOps',
+        venueId: 'conference',
+        venue: 'Example Conference Center',
+        room: 'Hall A',
+        start: D2('16:00:00'),
+        end: D2('17:00:00'),
+        status: 'confirmed',
+      },
+      {
+        id: 'session:data-lakehouse',
+        title: 'Data lakehouse for analytics',
+        titleJa: '分析のためのデータレイクハウス',
+        code: 'DAT301',
+        typeLabel: 'Session',
+        format: 'workshop',
+        formatLabel: 'ワークショップ',
+        topics: ['data', 'lakehouse', 'analytics', 'deploy'],
+        level: 300,
+        levelLabel: '300',
+        trackId: 'track-data',
+        trackJa: 'データ',
+        venueId: 'conference',
+        venue: 'Example Conference Center',
+        room: 'Lab 1',
+        start: D2('19:00:00'),
+        end: D2('20:00:00'),
+        status: 'confirmed',
+      },
+      {
+        id: 'session:reliable-agents',
+        title: 'Reliable agents with runtime and identity',
+        titleJa: 'ランタイムとアイデンティティで作る信頼できるエージェント',
+        code: 'AIM301',
+        typeLabel: 'Session',
+        format: 'session',
+        formatLabel: 'セッション',
+        topics: ['agent', 'runtime', 'identity', 'security', 'observability'],
+        level: 300,
+        levelLabel: '300',
+        trackId: 'track-ai',
+        trackJa: 'AI',
+        venueId: 'venetian',
+        venue: 'The Venetian',
+        room: 'Room 303',
+        start: D2('21:00:00'),
+        end: D2('22:00:00'),
+        status: 'confirmed',
+      },
+      {
+        id: 'session:serverless-scale',
+        title: 'Serverless at scale',
+        titleJa: '大規模サーバーレス',
+        code: 'SVS401',
+        typeLabel: 'Session',
+        format: 'breakout',
+        formatLabel: 'ブレイクアウト',
+        topics: ['serverless', 'scale', 'event-driven', 'deploy'],
+        level: 400,
+        levelLabel: '400',
+        trackId: 'track-serverless',
+        trackJa: 'サーバーレス',
+        venueId: 'conference',
+        venue: 'Example Conference Center',
+        room: 'Hall E',
+        start: D3('17:00:00'),
+        end: D3('18:00:00'),
+        status: 'confirmed',
+      },
+      {
+        // Resident all-day expo: present in the catalog, never recommended,
+        // and excluded from timeline photo grouping.
+        id: 'session:expo-resident',
+        title: 'Resident expo: builders lounge',
+        titleJa: '常設エキスポ: ビルダーズラウンジ',
+        code: 'EXPO00',
+        typeLabel: 'Expo',
+        format: 'expo',
+        formatLabel: 'エキスポ',
+        resident: true,
+        topics: ['expo', 'community'],
+        level: 0,
+        levelLabel: '',
+        trackId: 'track-expo',
+        trackJa: 'エキスポ',
+        venueId: 'expo',
+        venue: 'Example Expo Hall',
+        room: 'All halls',
+        start: D1('08:00:00'),
+        end: D3('18:00:00'),
+        status: 'confirmed',
       },
     ],
     // Offline map reference data. The SVG map draws this GeoJSON-shaped outline
@@ -1094,3 +1275,141 @@ const memoBackup = {
 };
 
 write('memos.json', memoBackup);
+
+// ---------------------------------------------------------------------------
+// T-055 hands-on fixture: one synthetic lab with three captures. The shots
+// use the old app's `handson` key shape. Image bytes are tiny generated PNG
+// data URLs in the reader-unknown `handsonFixture` block (same pattern as
+// timeline/memos), so the read-only backup reader needs no change. The only
+// credential-shaped value is AWS's documented example access key
+// `AKIAIOSFODNN7EXAMPLE`; the account id is the documentation example
+// `123456789012` and the email uses example.com. No real secret/user data.
+// ---------------------------------------------------------------------------
+const handsonImages = {
+  'shot-001': timelinePng(24, 24, [40, 110, 200]),
+  'shot-002': timelinePng(24, 24, [200, 120, 40]),
+  'shot-003': timelinePng(24, 24, [40, 150, 90]),
+};
+
+const handsonMockAnswer = {
+  kind: 'next',
+  question: 'AWS の画面です。この画面で次にやる操作は? 関係する AWS のサービス名も。',
+  answer:
+    '「バケットを作成」を選び、表示されたエラーコードを確認します。' +
+    'AccessDenied の場合は、IAM ポリシーで s3:CreateBucket / s3:PutObject が許可されているかを確認してください。',
+  sources: [
+    {
+      n: 1,
+      url: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-bucket.html',
+      title: 'Amazon S3 ユーザーガイド: バケットの作成',
+    },
+    {
+      n: 2,
+      url: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot.html',
+      title: 'Amazon S3 ユーザーガイド: トラブルシューティング',
+    },
+    {
+      n: 3,
+      url: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html',
+      title: 'IAM ユーザーガイド: アクセスキー',
+    },
+  ],
+  grounded: true,
+  at: D2('16:21:00'),
+};
+
+const handsonBackup = {
+  schema: 'retranslate-backup',
+  version: 1,
+  createdAt: D2('08:30:00'),
+  main: {
+    reports: [],
+    entries: [],
+    events: [],
+    plans: [],
+    prefs: [],
+    convSessions: [],
+    camShots: [],
+    askThreads: [],
+    recoAi: [],
+  },
+  handson: {
+    version: 1,
+    labs: [
+      {
+        id: 'lab-001',
+        title: 'Amazon S3 ハンズオン（合成）',
+        startedAt: D2('16:00:00'),
+        endedAt: D2('17:00:00'),
+        sessionItemId: 'event-example-handson',
+        note: 'ラボのメモ: バケット作成から権限確認まで。',
+        updatedAt: D2('16:30:00'),
+      },
+    ],
+    shots: [
+      {
+        id: 'shot-001',
+        labId: 'lab-001',
+        at: D2('16:05:00'),
+        ocrText: [
+          'AWS Management Console',
+          'Create bucket',
+          'Bucket name: example-reinvent-next-001',
+          'Access key: AKIAIOSFODNN7EXAMPLE',
+          'Account ID: 123456789012',
+          'Contact: user@example.com',
+          'Region: us-west-2',
+        ].join('\n'),
+        note: '手順 1: バケット名を入力',
+        source: 'pc',
+        stepNo: 1,
+      },
+      {
+        id: 'shot-002',
+        labId: 'lab-001',
+        at: D2('16:12:00'),
+        ocrText: [
+          'An error occurred (AccessDenied) when calling the PutObject operation',
+          'User: arn:aws:iam::123456789012:user/handson-example is not authorized',
+          'Time 12:34:56 / Room 101 / Session AIM402',
+        ].join('\n'),
+        note: '手順 2: オブジェクトをアップロード',
+        source: 'pc',
+        stepNo: 2,
+        navigator: {
+          kind: 'error',
+          question: [
+            'AWS の画面に出たエラーの原因と対処は? 関係する AWS のサービス名も。',
+            '[画面]',
+            'An error occurred (AccessDenied) when calling the PutObject operation',
+            'User: arn:aws:iam::[アカウントID]:user/handson-example is not authorized',
+          ].join('\n'),
+          answer: handsonMockAnswer.answer,
+          sources: handsonMockAnswer.sources,
+          grounded: true,
+          at: D2('16:21:00'),
+        },
+      },
+      {
+        id: 'shot-003',
+        labId: 'lab-001',
+        at: D2('16:20:00'),
+        ocrText: [
+          'Amazon S3 > example-reinvent-next-001',
+          'Permissions',
+          'Block Public Access',
+          'arn:aws:s3:::example-reinvent-next-001',
+        ].join('\n'),
+        note: '手順 3: 公開設定を確認',
+        source: 'pc',
+        stepNo: 3,
+      },
+    ],
+  },
+  handsonFixture: {
+    images: handsonImages,
+    mockAnswer: handsonMockAnswer,
+  },
+};
+
+write('handson.json', handsonBackup);

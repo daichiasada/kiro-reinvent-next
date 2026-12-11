@@ -5,7 +5,7 @@
   "type": "module",
   "description": "re:Invent Companion Next. Shared TypeScript modules and their lightweight checks.",
   "scripts": {
-    "check": "node --test services/shared/model-policy.test.mjs services/shared/backup-reader.test.mjs services/shared/share-reader.test.mjs services/shared/identity.test.mjs services/shared/share-doc.test.mjs services/shared/share-token.test.mjs services/shared/share-service.test.mjs services/shared/timeline-view-model.test.mjs services/shared/captions-view-model.test.mjs services/shared/conversation-view.test.mjs services/shared/location-history.test.mjs services/shared/memo-view.test.mjs services/shared/memo-export.test.mjs services/mcp/mcp.test.mjs services/mcp/mcp-http.test.mjs",
+    "check": "node --test services/shared/model-policy.test.mjs services/shared/backup-reader.test.mjs services/shared/share-reader.test.mjs services/shared/identity.test.mjs services/shared/share-doc.test.mjs services/shared/share-token.test.mjs services/shared/share-service.test.mjs services/shared/timeline-view-model.test.mjs services/shared/captions-view-model.test.mjs services/shared/next-sessions.test.mjs services/shared/conversation-view.test.mjs services/shared/location-history.test.mjs services/shared/memo-view.test.mjs services/shared/memo-export.test.mjs services/shared/handson-navigator.test.mjs services/mcp/mcp.test.mjs services/mcp/mcp-http.test.mjs",
     "fixtures": "node services/shared/fixtures/make-fixtures.mjs && node services/shared/fixtures/share/make-fixtures.mjs",
     "typecheck": "tsc --noEmit"
   },

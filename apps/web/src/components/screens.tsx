@@ -7,6 +7,7 @@ import { Text } from '@astryxdesign/core/Text';
 import { NAV_BY_ID, type NavId, type TimelineTarget } from '../navigation';
 import { CaptionsScreen } from '../captions/CaptionsScreen';
 import { ConversationsScreen } from '../conversations/ConversationsScreen';
+import { HandsOnScreen } from '../handson/HandsOnScreen';
 import { MapScreen } from '../map/MapScreen';
 import { MemosScreen } from '../memos/MemosScreen';
 import { TimelineScreen } from '../timeline/TimelineScreen';
@@ -57,6 +58,7 @@ export function Screen({
     return <CaptionsScreen desktop={desktop} requestedRunId={captionRunId} />;
   }
   if (id === 'conversations') return <ConversationsScreen desktop={desktop} />;
+  if (id === 'hands-on') return <HandsOnScreen desktop={desktop} />;
   if (id === 'map') {
     return <MapScreen desktop={desktop} onOpenTimelinePhoto={onOpenTimelinePhoto} />;
   }

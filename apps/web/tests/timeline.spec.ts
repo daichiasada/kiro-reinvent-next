@@ -79,8 +79,9 @@ for (const vp of VIEWPORTS) {
       );
 
       await page.getByTestId('timeline-day-2026-12-03').click();
-      await expect(page.getByTestId('timeline-empty')).toBeVisible();
-      await expect(page.getByTestId('timeline-row-session:keynote')).toHaveCount(0);
+      await expect(page.getByTestId('timeline-row-session:serverless-scale')).toBeVisible();
+      await expect(page.getByTestId('timeline-empty')).toHaveCount(0);
+      await expect(page.getByTestId('timeline-row-entry:e-memo-keynote')).toHaveCount(0);
 
       await checkLayout(page, `timeline-${vp.name}`, { tabbar: vp.layout === 'phone' });
       await shot(page, `timeline-${vp.name}`);

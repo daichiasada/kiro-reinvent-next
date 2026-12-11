@@ -386,8 +386,93 @@ also referenced in commits.
     `apps/web/README.md` and `qa/reports/T-053-memo-export.md`.
   - Fixture-only: no AWS, AI, auth, upload, IndexedDB, deployment, real
     photo, or real user data. Cost is ¥0. Depends on: T-020, T-021, T-032.
-- [ ] **T-054 Session recommendations from keynote captions.**
-- [ ] **T-055 Hands-on captures and Navigator.**
+- [x] **T-054 Session recommendations from keynote captions.**
+  - Done (T-054): `services/shared/fixtures/timeline.json` now has a
+    synthetic 12-session catalog over 2026-12-01..03: `KEY001` with a
+    real-looking opening-keynote title, distinct topics/tracks/levels/
+    formats/venues/times, an already-started session, the resident all-day
+    `EXPO00` row, a duplicate `AIM402` code, and the already-planned
+    `SVS301`. The day-1 captions run is linked to `session:keynote`; the
+    resident expo is catalog-only and skipped by timeline rows/photo
+    attachment. The third timeline day is session-only (no personal rows).
+  - Rules: `services/shared/next-sessions.ts` is a pure local rule engine.
+    It extracts informative English-only terms (stop-word removal and
+    simple normalization), gates the UI at 3 English lines / 80 chars,
+    scores not-started sessions in the next three days, excludes
+    keynotes/expo/resident/social/planned/skipped rows, dedupes by code,
+    applies a track-diversity bonus, and returns at most six ranked picks.
+    Every pick has a reason and a quote copied from an actual English line
+    (`quoteLineIndex`); candidates without a real line are never returned.
+    Already-planned sessions are returned separately and never scored;
+    candidates overlapping the plan stay with a warning. The result carries
+    the `ルールベース（AI・AWS 不使用）` label and the
+    `英語の字幕だけを端末内で解析します` data notice.
+  - Plan: `NextSessionPlanStore` is in-memory plus injected storage, keyed
+    `reinvent-next:next-session-plan:v1:synthetic-user-001`. It supports
+    add/remove/skip and never mutates the fixture/parsed backup. The
+    browser passes `localStorage`; storage failures stay in memory.
+  - UI: `CaptionsScreen` has `次のセッションを探す`, disabled with an
+    explanation for short runs. Phone opens a tall Astryx `BottomSheet`,
+    desktop an Astryx `Dialog`. It shows the keynote name, local-analysis
+    notice, rule label, up to six picks with time/venue/track/level/format,
+    reason and real quote, `計画に追加` / `追加済み` / `外す`, the
+    already-planned list, and the no-upcoming message. `?now=<epoch|ISO>`
+    sets the fixture clock for tests. No external requests.
+  - Verification: root `npm run check` (143 tests, 8 new next-session
+    tests), `npm run typecheck`, `apps/web npm run build`,
+    `npx astryx doctor --built dist` (15 pass / 0 fail), and the full
+    Playwright suite (158 tests, 14 new at 412x915, 360x780, and
+    1280x800) pass. Coverage includes filtering, quote validity, overlap
+    marking, add/remove/skip persistence and fixture immutability; the
+    button/disabled explanation, picks with reasons/quotes, plan list,
+    already-planned row, no-upcoming message, keyboard, no external
+    requests, no overflow, and 40px targets.
+  - Fixture-only: no Bedrock, AWS, AI, network, real user data, or
+    deployment. Cost is ¥0. Details in `apps/web/README.md` and
+    `qa/reports/T-054-next-sessions.md`.
+  - Depends on: T-020, T-021, T-032, T-051.
+- [x] **T-055 Hands-on captures and Navigator.**
+  - Done (T-055): generated `services/shared/fixtures/handson.json` with one
+    synthetic lab and three captures in the old `handson` key shape (existing
+    read-only reader needs no change). Images are tiny generated PNG data URLs
+    in the reader-unknown `handsonFixture` block; OCR includes the documented
+    example key `AKIAIOSFODNN7EXAMPLE`, account id `123456789012`, and
+    `user@example.com`; one capture has a saved Navigator answer.
+  - Pure logic: `apps/web/src/lib/handson/navigator.ts` ports the old
+    `maskSecrets` rules/counts (long tokens, ARN account ids, emails, access
+    key ids, 40-character secret-like strings, standalone 12-digit account
+    ids), `keyLines`, and `buildQuestion` (fixed Japanese prompt, 380-unit
+    screen part, 500-unit cap, surrogate-safe, mask-before-cut). `AskNavigator`
+    is the boundary: deterministic `MockNavigator` returns the fixture answer
+    with official `docs.aws.amazon.com` sources; `StrandsAgentCoreNavigator`
+    documents the future owner-scoped backend contract and performs no
+    network call. Outgoing questions are masked/capped again and unsafe
+    sources are dropped.
+  - UI: `apps/web/src/handson/` adds the Hands-on screen to the shell. Phone
+    list → detail/back and desktop master/detail show capture thumbnails,
+    editable OCR text and notes. Each capture has `次にやること` /
+    `エラーの原因`, opening an inline panel with masked counts, editable
+    masked text, optional question, `N / 500` counter, exact preview, send,
+    cancel, loading, cited answer with `rel="noopener noreferrer"` official
+    source links and a grounded/warning note. Answers save to the capture's
+    `navigator` field in an in-memory + injected-localStorage store
+    (`reinvent-next:handson:v1:synthetic-user-001`) and survive reload; the
+    note is untouched unless `メモに追加` is tapped. Errors are Japanese and
+    keep all text. A persistent notice says the answer is a local mock.
+  - **Deferred: real AgentCore/Strands deployment, live AWS official-source
+    retrieval, identity-scoped backend data, per-identity caps, and deployed
+    latency/cost verification remain future backend work.** No AWS calls,
+    real AgentCore deployment, real user data, or secrets.
+  - Verification: root `npm run check` (159 tests, 16 new), `npm run
+    typecheck`, `apps/web npm run build`, `npx astryx doctor --built dist`
+    (15 pass / 0 fail), and the full Playwright suite (167 tests, including
+    9 new hands-on tests at 412x915 and 1280x800). Coverage: masking/false
+    positives/500 cap/emoji, safe sources, no-network stub, lab/captures,
+    masked counts, no raw secret in the request, answer/sources, reload
+    persistence, memo append only on tap, cancel/error retention, loading,
+    keyboard, layout/40px targets, and no external requests. Cost is ¥0.
+    Details in `apps/web/README.md` and `qa/reports/T-055-navigator.md`.
+  - Depends on: T-020, T-021, T-032, T-041.
 - [ ] **T-056 Reference mode for colleagues.**
 
 Each task must include phone and PC tests, a data-safety note, and a cost note. Dependencies: the

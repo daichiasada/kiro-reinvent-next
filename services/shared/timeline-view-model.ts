@@ -40,6 +40,13 @@ export interface TimelineSessionInput {
   titleJa?: string;
   code?: string;
   typeLabel?: string;
+  /** Catalog format (keynote/session/breakout/workshop/chalk-talk/expo/social). */
+  format?: string;
+  formatLabel?: string;
+  /** Resident/all-day rows such as an expo are never recommendations. */
+  resident?: boolean;
+  /** Extra topic words used by the deterministic next-session rules. */
+  topics?: string[];
   level?: number;
   levelLabel?: string;
   trackId?: string;
@@ -342,6 +349,9 @@ export function buildTimelineViewModel(
   // drops the old `events` store, so a synthetic supplement supplies them.
   const sessions: TimelineRow[] = [];
   for (const input of supplement.sessions ?? []) {
+    // Resident/all-day rows are catalog metadata for T-054, not a
+    // timeline session row or a photo-attachment target.
+    if (input.resident) continue;
     const override = overrides.get(input.id);
     if (override?.hidden) continue;
     const start = override?.start ?? input.start;

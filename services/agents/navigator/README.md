@@ -246,3 +246,36 @@ verified before launch.
 
 See `docs/adr/0006-agentcore-navigator.md` and
 `qa/reports/T-041-agentcore-spike.md` for the decision record and evidence.
+
+## UI integration point (T-055, local mock only)
+
+The phone/PC hands-on screen lives in `apps/web/src/handson/HandsOnScreen.tsx`
+with pure request logic in `apps/web/src/lib/handson/navigator.ts`. It does
+**not** call this Python prototype, Bedrock, or AgentCore.
+
+The browser boundary is the `AskNavigator` interface in `navigator.ts`:
+
+```ts
+interface AskNavigator {
+  ask(request: { kind: 'next' | 'error'; question: string; captureId?: string },
+      signal?: AbortSignal): Promise<{
+        answer: string;
+        sources: { n: number; url: string; title: string }[];
+        grounded: boolean;
+      }>;
+}
+```
+
+T-055 ships `MockNavigator` (deterministic fixture answer, no network) and
+`StrandsAgentCoreNavigator`, a documented stub that fails before any network
+access. A future backend implementation of `AskNavigator` must call the
+owner-scoped API (never AgentCore directly from the browser) with the already
+masked, 500-character-capped question. That API should then invoke the
+Strands agent in `services/agents/navigator/` on AgentCore Runtime and
+return the same answer/source shape plus `citationStatus`.
+
+The browser renders only `https://docs.aws.amazon.com/...` source links, shows
+a warning when no safe citation exists, and stores the answer in the local
+hands-on fixture store (not in the note unless the user taps `メモに追加`).
+Real retrieval, identity, caps, and deployment remain the T-055 backend work
+listed above.
