@@ -24,5 +24,17 @@ export const appTheme = defineTheme({
     'text-input': {
       base: { minHeight: 'var(--spacing-11)' },
     },
+    selector: {
+      base: { minHeight: 'var(--spacing-11)' },
+    },
+    'checkbox-input': {
+      base: { minHeight: 'var(--spacing-11)' },
+    },
+    switch: {
+      base: { minHeight: 'var(--spacing-11)' },
+    },
+    'text-area': {
+      base: { minHeight: 'var(--spacing-11)' },
+    },
   },
 });

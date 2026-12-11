@@ -140,10 +140,33 @@ also referenced in commits.
     `npm run typecheck` pass. No AWS calls, real user data, deployment,
     live endpoint, or live AI client. Design and not-yet-deployed state in
     `AI_ACCESS.md`, `services/shared/README.md`, and
-    `qa/reports/T-031-markdown.md`. T-032 remains open.
+    `qa/reports/T-031-markdown.md`. T-032 is tracked below.
   - Depends on: T-021.
-- [ ] **T-032 Implement the owner share and token UI.**
+- [x] **T-032 Implement the owner share and token UI.**
   - Preview exact content, category toggles, passcode, expiry, revoke, and copy.
+  - Done (T-032): `services/shared/share-service.ts` defines the `ShareService`
+    boundary and a `LocalShareService` mock with in-memory state mirrored to
+    `localStorage`; `services/shared/share-token.ts` issues `rts_` + 32-byte
+    base64url AI tokens, persists only SHA-256, and enforces expiry/revocation.
+    Preview and publish both call `buildSnapshotDoc` / `renderMarkdown` /
+    `renderLlmsIndex`; owner rows are explicitly projected so hidden,
+    share-hidden, trashed, coordinate, `photoOriginal`, credential, and account
+    id values never reach the preview, DOM, Markdown, or storage. The Timeline
+    `共有リンク` sheet/dialog has category toggles (history/captionText require
+    an explicit confirmation checkbox), passcode strength hint, none/1/7/30
+    day expiry, exact item-level preview with full memo/summary text and photo
+    thumbnails, publish, share states, copy URL/AI Markdown URL, revoke/purge
+    with confirmation, empty states, and per-share AI tokens with a one-time
+    raw reveal, copy, Kiro/Claude `mcpServers` snippet, token list, and revoke.
+    The raw token is never written to `localStorage`. `npm run check` (98
+    tests), `npm run typecheck`, `apps/web npm run build`,
+    `npx astryx doctor --built dist` (15 pass / 0 fail), and Playwright (26
+    tests incl. the new 11-test `share-ui.spec.ts` at 412x915 and 1280x800,
+    plus extra phone/landscape/desktop responsive checks) pass. No AWS calls,
+    real user data, deployment, live share URL, or live AI client. **Backend
+    wiring is deferred**: the UI depends only on `ShareService`, so a future
+    backend implementation can replace the local mock. Details in
+    `apps/web/README.md` and `qa/reports/T-032-share-ui.md`.
   - Depends on: T-030, T-031.
 
 ## Wave 4 — re:Invent 2026 agent architecture

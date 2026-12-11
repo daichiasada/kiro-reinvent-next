@@ -149,3 +149,83 @@ only native media element is the lazy `<img>` inside an Astryx `Button`; Astryx
 `Thumbnail` does not expose `loading="lazy"`. The theme now also gives
 `text-input` a 44px minimum target, matching the existing button/tab/side-nav
 overrides.
+---
+
+## Owner share and AI token UI (T-032)
+
+The Timeline screen has a `共有リンク` action that opens an owner-only share flow. It is a
+**local mock**: no backend, AWS SDK, network request, real share URL, real token, real user
+record, or deployment is involved. All records shown in the flow are synthetic.
+
+### Owner flow
+
+- `src/components/screens.tsx` adds the Timeline action; phone uses a tall `BottomSheet`
+  and desktop uses a `Dialog` (`src/share/ShareOwnerSheet.tsx`). Both are modal, contain
+  focus, and close on Escape. Content is mounted only while open so the one-time raw token
+  does not survive closing.
+- `src/share/ShareOwnerContent.tsx` contains title, description, category toggles,
+  optional passcode (with a length hint), none/1/7/30-day expiry, AI Markdown/llms.txt
+  toggle, preview, publish, the share list, and the AI access section.
+- `src/share/SharePreview.tsx` renders the exact `SnapshotDoc` returned by the service:
+  sessions, full memo text, full summary text/points/notes, photo thumbnails and captions,
+  places, and (only after confirmation) caption full text and conversation history. It is
+  not a count-only summary.
+- `src/share/AiAccessSection.tsx` mints a per-share token with label and expiry, shows the
+  raw `rts_` value once with copy and a Kiro/Claude `mcpServers` config example, lists
+  tokens, and confirms revocation. The example URL uses the reserved `.invalid` domain and
+  is not a real MCP endpoint.
+
+Category defaults are sessions/photos/memos/summaries/places on. `history` and
+`captionText` are off; turning either on reveals an explicit confirmation checkbox, and
+preview/publish opens a confirmation dialog until it is accepted. Revoke, permanent
+purge, purge-expired, and token revoke also use confirmation dialogs. Empty states cover
+no shares and no tokens.
+
+### Service boundary and privacy
+
+`services/shared/share-service.ts` is the stable `ShareService` interface. The UI depends
+on that interface only; `LocalShareService` is the local implementation, with in-memory
+state mirrored to `localStorage` key `reinvent-next.share.v1`. A future backend
+implementation can replace the binding in `src/share/share-service.ts` without changing
+the UI.
+
+Preview and publish both call the same `buildProjection()` helper, which projects owner
+rows explicitly and then calls `buildSnapshotDoc`, `renderMarkdown`, and
+`renderLlmsIndex`. The projection:
+
+- drops hidden, share-hidden, and trashed rows before category filtering;
+- copies only known safe fields, never a source spread;
+- excludes `photoOriginal`, blob refs, coordinates/`takenPos`, credentials, and account
+  ids (the shared sanitiser redacts common credential/account-id patterns too);
+- keeps photo thumbnails as validated JPEG/PNG/WebP data URLs for the preview only;
+- stores only a PBKDF2-SHA-256 passcode hash when a passcode is set.
+
+`services/shared/share-token.ts` creates `rts_` + 32 random bytes (unpadded base64url,
+43 characters). Only `SHA-256(token)` (lowercase hex) is persisted. `mintAiToken` returns
+the raw value once; `listTokens` never does. Expiry and revocation fail closed, and
+revoking a share blocks its tokens.
+
+### Verification
+
+```bash
+# from repo root
+npm run check        # 98 node tests, including share-token and share-service
+npm run typecheck
+
+# from apps/web
+npm run build
+npx astryx doctor --built dist
+npx playwright test   # 26 tests, including tests/share-ui.spec.ts
+```
+
+`tests/share-ui.spec.ts` covers 412x915 and 1280x800 (plus 360x780, 915x412, 740x360,
+and 1920x1080): Timeline entry, defaults, explicit history confirmation, full-text
+preview and loaded thumbnails, private-marker absence, publish URL/Markdown URL, revoke
+state, one-time token and clipboard copy, raw token absent from `localStorage`, token
+revocation, empty states, keyboard/Escape, no horizontal overflow, and no sub-40px
+target. The test asserts that browser requests stay same-origin and uses synthetic
+records only.
+
+**Backend wiring is deferred.** There is no deployed share route, token verification
+endpoint, rate limit, audit log, real AI client, or production data source. The local
+URLs and config snippets are deliberately non-functional examples.

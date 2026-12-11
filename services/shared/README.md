@@ -501,3 +501,47 @@ photo/coordinate/credential exclusion, runtime-generated account-id
 redaction, title/id/URL validation, the 64 KiB truncation note, llms.txt
 shape, day filtering, and v1/v2/empty fixture conversion through
 `parseShareEnvelope` / `parseShareSnapshot` (T-021).
+---
+
+## Owner share service and share AI tokens (T-032)
+
+`share-service.ts` defines the `ShareService` boundary used by the owner UI and the
+`LocalShareService` mock. `share-token.ts` defines the share-link AI token primitive.
+Both are local-only; they do not call AWS or the network.
+
+- `LocalShareService` keeps in-memory state mirrored to `localStorage`
+  (`reinvent-next.share.v1`), seeds only synthetic owner records, and exposes
+  `preview`, `publish`, `listShares`, `getShare`, `revoke`, `purge`,
+  `purgeExpired`, `mintAiToken`, `listTokens`, `revokeToken`, and
+  `verifyAiToken`.
+- `SharePublishOptions` has `title`, `description`, `categories`,
+  `passcode`, `expiresAt`, and `markdown`. `aiMarkdown` is accepted as a
+  compatibility alias. Passing `markdown: false` (or the alias) omits
+  Markdown/llms URLs and content.
+- Preview and publish both use `buildSnapshotDoc`, `renderMarkdown`, and
+  `renderLlmsIndex` through one projection helper. Owner rows are explicitly
+  projected; hidden/share-hidden/trash rows, `photoOriginal`, blobs,
+  coordinates, credentials, and account ids are excluded by construction.
+- Optional passcodes are stored only as PBKDF2-SHA-256 (120,000 iterations,
+  random salt). `hashSharePasscode` / `verifySharePasscode` are exported.
+- `generateShareToken()` returns `rts_` + 32 random bytes as unpadded
+  base64url (43 chars). `hashShareToken()` returns SHA-256 lowercase hex.
+  Only the hash is persisted; `mintAiToken` returns the raw value once.
+  `shareTokenState` fails closed on expiry/revocation.
+- Share states are `active`, `expired`, `purge-pending` (7-day grace), and
+  `revoked`. Revoking a share makes its tokens `blocked`; purging removes
+  the share and its token hashes.
+
+Tests:
+
+```bash
+node --test services/shared/share-token.test.mjs services/shared/share-service.test.mjs
+npm run check
+```
+
+The suites cover token shape/hashing/expiry/revocation, category defaults and
+filtering, explicit history/captionText confirmation, preview/publish builder
+parity, private-field and credential exclusion, passcode hashing, mint/revoke,
+raw-token absence from persisted state, purge/grace behaviour, and reload
+persistence. The URL host is the reserved `.invalid` domain; no backend,
+public share route, or live AI client exists yet.

@@ -53,7 +53,7 @@ export async function checkLayout(page: Page, label: string, opts: { tabbar?: bo
         const own = el.getBoundingClientRect();
         if (own.width === 0 && own.height === 0) return { el, w: 0, h: 0 };
         if (el.getAttribute('role') === 'switch') {
-          const f = (el.closest('.switch-row') ?? el).getBoundingClientRect();
+          const f = (el.closest('.switch-row') ?? el.closest('.astryx-switch-field') ?? el).getBoundingClientRect();
           return { el, w: f.width, h: f.height };
         }
         if (textLike(el) && el.parentElement) {
