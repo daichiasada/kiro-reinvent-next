@@ -6,8 +6,10 @@ import { Section } from '@astryxdesign/core/Section';
 import { VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
 import { useState } from 'react';
-import { NAV_BY_ID, type NavId } from '../navigation';
+import { NAV_BY_ID, type NavId, type TimelineTarget } from '../navigation';
 import { CaptionsScreen } from '../captions/CaptionsScreen';
+import { ConversationsScreen } from '../conversations/ConversationsScreen';
+import { MapScreen } from '../map/MapScreen';
 import { TimelineScreen } from '../timeline/TimelineScreen';
 
 const MEMO_ITEMS = [
@@ -97,19 +99,33 @@ export function Screen({
   id,
   desktop,
   captionRunId,
+  timelineTarget,
   onOpenCaptionRun,
+  onOpenTimelinePhoto,
 }: {
   id: NavId;
   desktop: boolean;
   captionRunId?: string;
+  timelineTarget?: TimelineTarget;
   onOpenCaptionRun: (id: string) => void;
+  onOpenTimelinePhoto: (dayKey: string, rowId: string) => void;
 }) {
   if (id === 'timeline') {
-    return <TimelineScreen desktop={desktop} onOpenCaptionRun={onOpenCaptionRun} />;
+    return (
+      <TimelineScreen
+        desktop={desktop}
+        requestedTarget={timelineTarget}
+        onOpenCaptionRun={onOpenCaptionRun}
+      />
+    );
   }
   if (id === 'memos') return <MemosScreen desktop={desktop} />;
   if (id === 'captions') {
     return <CaptionsScreen desktop={desktop} requestedRunId={captionRunId} />;
+  }
+  if (id === 'conversations') return <ConversationsScreen desktop={desktop} />;
+  if (id === 'map') {
+    return <MapScreen desktop={desktop} onOpenTimelinePhoto={onOpenTimelinePhoto} />;
   }
   return <SimpleScreen id={id} />;
 }

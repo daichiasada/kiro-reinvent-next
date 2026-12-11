@@ -316,7 +316,11 @@
           "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-hidden-photo/photo",
           "type": "image/jpeg"
         },
-        "caption": "HIDDEN_TIMELINE_MARKER"
+        "caption": "HIDDEN_TIMELINE_MARKER",
+        "takenPos": {
+          "lat": 36.1215,
+          "lng": -115.1697
+        }
       },
       {
         "id": "e-memo-day2",
@@ -356,10 +360,1620 @@
           "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-day2-single/photo",
           "type": "image/jpeg"
         },
-        "caption": "会場の外"
+        "caption": "会場の外",
+        "takenPos": {
+          "lat": 36.14,
+          "lng": -115.17
+        }
+      },
+      {
+        "id": "e-photo-takenpos",
+        "reportId": "r-timeline",
+        "at": 1796223600000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-takenpos/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "EXIF 位置の写真",
+        "takenPos": {
+          "lat": 36.1305,
+          "lng": -115.1605
+        }
+      },
+      {
+        "id": "e-photo-nofix",
+        "reportId": "r-timeline",
+        "at": 1796223900000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-nofix/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "NO_FIX_PHOTO_MARKER"
       }
     ],
-    "convSessions": [],
+    "convSessions": [
+      {
+        "id": "conv-ai-runtime",
+        "startedAt": 1796249400000,
+        "endedAt": 1796249880000,
+        "title": "AgentCore Runtime と Gateway の質問",
+        "titleSource": "ai",
+        "langs": [
+          "en",
+          "ja"
+        ],
+        "items": [
+          {
+            "at": 1796249410000,
+            "lang": "en",
+            "original": "How does the runtime keep session state?",
+            "translated": "ランタイムはどのようにセッション状態を保持しますか？"
+          },
+          {
+            "at": 1796249465000,
+            "lang": "ja",
+            "original": "セッションごとに状態を分けています。",
+            "translated": "State is kept separately for each session."
+          },
+          {
+            "at": 1796249530000,
+            "lang": "en",
+            "original": "Can the gateway share tools between agents?",
+            "translated": "ゲートウェイはエージェント間でツールを共有できますか？"
+          },
+          {
+            "at": 1796249600000,
+            "lang": "ja",
+            "original": "共有する場合もアクセス権限は分けたままです。",
+            "translated": "Sharing still keeps access permissions separated."
+          }
+        ]
+      },
+      {
+        "id": "conv-user-serverless",
+        "startedAt": 1796157120000,
+        "endedAt": 1796157660000,
+        "title": "展示ブースで話したサーバーレスのこと",
+        "titleSource": "user",
+        "langs": [
+          "ja",
+          "en"
+        ],
+        "items": [
+          {
+            "at": 1796157132000,
+            "lang": "ja",
+            "original": "イベント駆動の構成を相談しました。",
+            "translated": "We discussed an event-driven architecture."
+          },
+          {
+            "at": 1796157210000,
+            "lang": "en",
+            "original": "Queues absorb the traffic spikes.",
+            "translated": "キューがトラフィックの急増を吸収します。"
+          },
+          {
+            "at": 1796157295000,
+            "lang": "ja",
+            "original": "再試行と冪等性も確認できました。",
+            "translated": "We also confirmed retries and idempotency."
+          }
+        ]
+      },
+      {
+        "id": "conv-long-untitled",
+        "startedAt": 1796252520000,
+        "endedAt": 1796254500000,
+        "langs": [
+          "en",
+          "ja"
+        ],
+        "items": [
+          {
+            "at": 1796252520000,
+            "lang": "en",
+            "original": "Long conversation turn 1.",
+            "translated": "長い会話の発話 1。"
+          },
+          {
+            "at": 1796252527000,
+            "lang": "ja",
+            "original": "長い会話の発話 2。",
+            "translated": "Long conversation turn 2."
+          },
+          {
+            "at": 1796252534000,
+            "lang": "en",
+            "original": "Long conversation turn 3.",
+            "translated": "長い会話の発話 3。"
+          },
+          {
+            "at": 1796252541000,
+            "lang": "ja",
+            "original": "長い会話の発話 4。",
+            "translated": "Long conversation turn 4."
+          },
+          {
+            "at": 1796252548000,
+            "lang": "en",
+            "original": "Long conversation turn 5.",
+            "translated": "長い会話の発話 5。"
+          },
+          {
+            "at": 1796252555000,
+            "lang": "ja",
+            "original": "長い会話の発話 6。",
+            "translated": "Long conversation turn 6."
+          },
+          {
+            "at": 1796252562000,
+            "lang": "en",
+            "original": "Long conversation turn 7.",
+            "translated": "長い会話の発話 7。"
+          },
+          {
+            "at": 1796252569000,
+            "lang": "ja",
+            "original": "長い会話の発話 8。",
+            "translated": "Long conversation turn 8."
+          },
+          {
+            "at": 1796252576000,
+            "lang": "en",
+            "original": "Long conversation turn 9.",
+            "translated": "長い会話の発話 9。"
+          },
+          {
+            "at": 1796252583000,
+            "lang": "ja",
+            "original": "長い会話の発話 10。",
+            "translated": "Long conversation turn 10."
+          },
+          {
+            "at": 1796252590000,
+            "lang": "en",
+            "original": "Long conversation turn 11.",
+            "translated": "長い会話の発話 11。"
+          },
+          {
+            "at": 1796252597000,
+            "lang": "ja",
+            "original": "長い会話の発話 12。",
+            "translated": "Long conversation turn 12."
+          },
+          {
+            "at": 1796252604000,
+            "lang": "en",
+            "original": "Long conversation turn 13.",
+            "translated": "長い会話の発話 13。"
+          },
+          {
+            "at": 1796252611000,
+            "lang": "ja",
+            "original": "長い会話の発話 14。",
+            "translated": "Long conversation turn 14."
+          },
+          {
+            "at": 1796252618000,
+            "lang": "en",
+            "original": "Long conversation turn 15.",
+            "translated": "長い会話の発話 15。"
+          },
+          {
+            "at": 1796252625000,
+            "lang": "ja",
+            "original": "長い会話の発話 16。",
+            "translated": "Long conversation turn 16."
+          },
+          {
+            "at": 1796252632000,
+            "lang": "en",
+            "original": "Long conversation turn 17.",
+            "translated": "長い会話の発話 17。"
+          },
+          {
+            "at": 1796252639000,
+            "lang": "ja",
+            "original": "長い会話の発話 18。",
+            "translated": "Long conversation turn 18."
+          },
+          {
+            "at": 1796252646000,
+            "lang": "en",
+            "original": "Long conversation turn 19.",
+            "translated": "長い会話の発話 19。"
+          },
+          {
+            "at": 1796252653000,
+            "lang": "ja",
+            "original": "長い会話の発話 20。",
+            "translated": "Long conversation turn 20."
+          },
+          {
+            "at": 1796252660000,
+            "lang": "en",
+            "original": "Long conversation turn 21.",
+            "translated": "長い会話の発話 21。"
+          },
+          {
+            "at": 1796252667000,
+            "lang": "ja",
+            "original": "長い会話の発話 22。",
+            "translated": "Long conversation turn 22."
+          },
+          {
+            "at": 1796252674000,
+            "lang": "en",
+            "original": "Long conversation turn 23.",
+            "translated": "長い会話の発話 23。"
+          },
+          {
+            "at": 1796252681000,
+            "lang": "ja",
+            "original": "長い会話の発話 24。",
+            "translated": "Long conversation turn 24."
+          },
+          {
+            "at": 1796252688000,
+            "lang": "en",
+            "original": "Long conversation turn 25.",
+            "translated": "長い会話の発話 25。"
+          },
+          {
+            "at": 1796252695000,
+            "lang": "ja",
+            "original": "長い会話の発話 26。",
+            "translated": "Long conversation turn 26."
+          },
+          {
+            "at": 1796252702000,
+            "lang": "en",
+            "original": "Long conversation turn 27.",
+            "translated": "長い会話の発話 27。"
+          },
+          {
+            "at": 1796252709000,
+            "lang": "ja",
+            "original": "長い会話の発話 28。",
+            "translated": "Long conversation turn 28."
+          },
+          {
+            "at": 1796252716000,
+            "lang": "en",
+            "original": "Long conversation turn 29.",
+            "translated": "長い会話の発話 29。"
+          },
+          {
+            "at": 1796252723000,
+            "lang": "ja",
+            "original": "長い会話の発話 30。",
+            "translated": "Long conversation turn 30."
+          },
+          {
+            "at": 1796252730000,
+            "lang": "en",
+            "original": "Long conversation turn 31.",
+            "translated": "長い会話の発話 31。"
+          },
+          {
+            "at": 1796252737000,
+            "lang": "ja",
+            "original": "長い会話の発話 32。",
+            "translated": "Long conversation turn 32."
+          },
+          {
+            "at": 1796252744000,
+            "lang": "en",
+            "original": "Long conversation turn 33.",
+            "translated": "長い会話の発話 33。"
+          },
+          {
+            "at": 1796252751000,
+            "lang": "ja",
+            "original": "長い会話の発話 34。",
+            "translated": "Long conversation turn 34."
+          },
+          {
+            "at": 1796252758000,
+            "lang": "en",
+            "original": "Long conversation turn 35.",
+            "translated": "長い会話の発話 35。"
+          },
+          {
+            "at": 1796252765000,
+            "lang": "ja",
+            "original": "長い会話の発話 36。",
+            "translated": "Long conversation turn 36."
+          },
+          {
+            "at": 1796252772000,
+            "lang": "en",
+            "original": "Long conversation turn 37.",
+            "translated": "長い会話の発話 37。"
+          },
+          {
+            "at": 1796252779000,
+            "lang": "ja",
+            "original": "長い会話の発話 38。",
+            "translated": "Long conversation turn 38."
+          },
+          {
+            "at": 1796252786000,
+            "lang": "en",
+            "original": "Long conversation turn 39.",
+            "translated": "長い会話の発話 39。"
+          },
+          {
+            "at": 1796252793000,
+            "lang": "ja",
+            "original": "長い会話の発話 40。",
+            "translated": "Long conversation turn 40."
+          },
+          {
+            "at": 1796252800000,
+            "lang": "en",
+            "original": "Long conversation turn 41.",
+            "translated": "長い会話の発話 41。"
+          },
+          {
+            "at": 1796252807000,
+            "lang": "ja",
+            "original": "長い会話の発話 42。",
+            "translated": "Long conversation turn 42."
+          },
+          {
+            "at": 1796252814000,
+            "lang": "en",
+            "original": "Long conversation turn 43.",
+            "translated": "長い会話の発話 43。"
+          },
+          {
+            "at": 1796252821000,
+            "lang": "ja",
+            "original": "長い会話の発話 44。",
+            "translated": "Long conversation turn 44."
+          },
+          {
+            "at": 1796252828000,
+            "lang": "en",
+            "original": "Long conversation turn 45.",
+            "translated": "長い会話の発話 45。"
+          },
+          {
+            "at": 1796252835000,
+            "lang": "ja",
+            "original": "長い会話の発話 46。",
+            "translated": "Long conversation turn 46."
+          },
+          {
+            "at": 1796252842000,
+            "lang": "en",
+            "original": "Long conversation turn 47.",
+            "translated": "長い会話の発話 47。"
+          },
+          {
+            "at": 1796252849000,
+            "lang": "ja",
+            "original": "長い会話の発話 48。",
+            "translated": "Long conversation turn 48."
+          },
+          {
+            "at": 1796252856000,
+            "lang": "en",
+            "original": "Long conversation turn 49.",
+            "translated": "長い会話の発話 49。"
+          },
+          {
+            "at": 1796252863000,
+            "lang": "ja",
+            "original": "長い会話の発話 50。",
+            "translated": "Long conversation turn 50."
+          },
+          {
+            "at": 1796252870000,
+            "lang": "en",
+            "original": "Long conversation turn 51.",
+            "translated": "長い会話の発話 51。"
+          },
+          {
+            "at": 1796252877000,
+            "lang": "ja",
+            "original": "長い会話の発話 52。",
+            "translated": "Long conversation turn 52."
+          },
+          {
+            "at": 1796252884000,
+            "lang": "en",
+            "original": "Long conversation turn 53.",
+            "translated": "長い会話の発話 53。"
+          },
+          {
+            "at": 1796252891000,
+            "lang": "ja",
+            "original": "長い会話の発話 54。",
+            "translated": "Long conversation turn 54."
+          },
+          {
+            "at": 1796252898000,
+            "lang": "en",
+            "original": "Long conversation turn 55.",
+            "translated": "長い会話の発話 55。"
+          },
+          {
+            "at": 1796252905000,
+            "lang": "ja",
+            "original": "長い会話の発話 56。",
+            "translated": "Long conversation turn 56."
+          },
+          {
+            "at": 1796252912000,
+            "lang": "en",
+            "original": "Long conversation turn 57.",
+            "translated": "長い会話の発話 57。"
+          },
+          {
+            "at": 1796252919000,
+            "lang": "ja",
+            "original": "長い会話の発話 58。",
+            "translated": "Long conversation turn 58."
+          },
+          {
+            "at": 1796252926000,
+            "lang": "en",
+            "original": "Long conversation turn 59.",
+            "translated": "長い会話の発話 59。"
+          },
+          {
+            "at": 1796252933000,
+            "lang": "ja",
+            "original": "長い会話の発話 60。",
+            "translated": "Long conversation turn 60."
+          },
+          {
+            "at": 1796252940000,
+            "lang": "en",
+            "original": "Long conversation turn 61.",
+            "translated": "長い会話の発話 61。"
+          },
+          {
+            "at": 1796252947000,
+            "lang": "ja",
+            "original": "長い会話の発話 62。",
+            "translated": "Long conversation turn 62."
+          },
+          {
+            "at": 1796252954000,
+            "lang": "en",
+            "original": "Long conversation turn 63.",
+            "translated": "長い会話の発話 63。"
+          },
+          {
+            "at": 1796252961000,
+            "lang": "ja",
+            "original": "長い会話の発話 64。",
+            "translated": "Long conversation turn 64."
+          },
+          {
+            "at": 1796252968000,
+            "lang": "en",
+            "original": "Long conversation turn 65.",
+            "translated": "長い会話の発話 65。"
+          },
+          {
+            "at": 1796252975000,
+            "lang": "ja",
+            "original": "長い会話の発話 66。",
+            "translated": "Long conversation turn 66."
+          },
+          {
+            "at": 1796252982000,
+            "lang": "en",
+            "original": "Long conversation turn 67.",
+            "translated": "長い会話の発話 67。"
+          },
+          {
+            "at": 1796252989000,
+            "lang": "ja",
+            "original": "長い会話の発話 68。",
+            "translated": "Long conversation turn 68."
+          },
+          {
+            "at": 1796252996000,
+            "lang": "en",
+            "original": "Long conversation turn 69.",
+            "translated": "長い会話の発話 69。"
+          },
+          {
+            "at": 1796253003000,
+            "lang": "ja",
+            "original": "長い会話の発話 70。",
+            "translated": "Long conversation turn 70."
+          },
+          {
+            "at": 1796253010000,
+            "lang": "en",
+            "original": "Long conversation turn 71.",
+            "translated": "長い会話の発話 71。"
+          },
+          {
+            "at": 1796253017000,
+            "lang": "ja",
+            "original": "長い会話の発話 72。",
+            "translated": "Long conversation turn 72."
+          },
+          {
+            "at": 1796253024000,
+            "lang": "en",
+            "original": "Long conversation turn 73.",
+            "translated": "長い会話の発話 73。"
+          },
+          {
+            "at": 1796253031000,
+            "lang": "ja",
+            "original": "長い会話の発話 74。",
+            "translated": "Long conversation turn 74."
+          },
+          {
+            "at": 1796253038000,
+            "lang": "en",
+            "original": "Long conversation turn 75.",
+            "translated": "長い会話の発話 75。"
+          },
+          {
+            "at": 1796253045000,
+            "lang": "ja",
+            "original": "長い会話の発話 76。",
+            "translated": "Long conversation turn 76."
+          },
+          {
+            "at": 1796253052000,
+            "lang": "en",
+            "original": "Long conversation turn 77.",
+            "translated": "長い会話の発話 77。"
+          },
+          {
+            "at": 1796253059000,
+            "lang": "ja",
+            "original": "長い会話の発話 78。",
+            "translated": "Long conversation turn 78."
+          },
+          {
+            "at": 1796253066000,
+            "lang": "en",
+            "original": "Long conversation turn 79.",
+            "translated": "長い会話の発話 79。"
+          },
+          {
+            "at": 1796253073000,
+            "lang": "ja",
+            "original": "長い会話の発話 80。",
+            "translated": "Long conversation turn 80."
+          },
+          {
+            "at": 1796253080000,
+            "lang": "en",
+            "original": "Long conversation turn 81.",
+            "translated": "長い会話の発話 81。"
+          },
+          {
+            "at": 1796253087000,
+            "lang": "ja",
+            "original": "長い会話の発話 82。",
+            "translated": "Long conversation turn 82."
+          },
+          {
+            "at": 1796253094000,
+            "lang": "en",
+            "original": "Long conversation turn 83.",
+            "translated": "長い会話の発話 83。"
+          },
+          {
+            "at": 1796253101000,
+            "lang": "ja",
+            "original": "長い会話の発話 84。",
+            "translated": "Long conversation turn 84."
+          },
+          {
+            "at": 1796253108000,
+            "lang": "en",
+            "original": "Long conversation turn 85.",
+            "translated": "長い会話の発話 85。"
+          },
+          {
+            "at": 1796253115000,
+            "lang": "ja",
+            "original": "長い会話の発話 86。",
+            "translated": "Long conversation turn 86."
+          },
+          {
+            "at": 1796253122000,
+            "lang": "en",
+            "original": "Long conversation turn 87.",
+            "translated": "長い会話の発話 87。"
+          },
+          {
+            "at": 1796253129000,
+            "lang": "ja",
+            "original": "長い会話の発話 88。",
+            "translated": "Long conversation turn 88."
+          },
+          {
+            "at": 1796253136000,
+            "lang": "en",
+            "original": "Long conversation turn 89.",
+            "translated": "長い会話の発話 89。"
+          },
+          {
+            "at": 1796253143000,
+            "lang": "ja",
+            "original": "長い会話の発話 90。",
+            "translated": "Long conversation turn 90."
+          },
+          {
+            "at": 1796253150000,
+            "lang": "en",
+            "original": "Long conversation turn 91.",
+            "translated": "長い会話の発話 91。"
+          },
+          {
+            "at": 1796253157000,
+            "lang": "ja",
+            "original": "長い会話の発話 92。",
+            "translated": "Long conversation turn 92."
+          },
+          {
+            "at": 1796253164000,
+            "lang": "en",
+            "original": "Long conversation turn 93.",
+            "translated": "長い会話の発話 93。"
+          },
+          {
+            "at": 1796253171000,
+            "lang": "ja",
+            "original": "長い会話の発話 94。",
+            "translated": "Long conversation turn 94."
+          },
+          {
+            "at": 1796253178000,
+            "lang": "en",
+            "original": "Long conversation turn 95.",
+            "translated": "長い会話の発話 95。"
+          },
+          {
+            "at": 1796253185000,
+            "lang": "ja",
+            "original": "長い会話の発話 96。",
+            "translated": "Long conversation turn 96."
+          },
+          {
+            "at": 1796253192000,
+            "lang": "en",
+            "original": "Long conversation turn 97.",
+            "translated": "長い会話の発話 97。"
+          },
+          {
+            "at": 1796253199000,
+            "lang": "ja",
+            "original": "長い会話の発話 98。",
+            "translated": "Long conversation turn 98."
+          },
+          {
+            "at": 1796253206000,
+            "lang": "en",
+            "original": "Long conversation turn 99.",
+            "translated": "長い会話の発話 99。"
+          },
+          {
+            "at": 1796253213000,
+            "lang": "ja",
+            "original": "長い会話の発話 100。",
+            "translated": "Long conversation turn 100."
+          },
+          {
+            "at": 1796253220000,
+            "lang": "en",
+            "original": "Long conversation turn 101.",
+            "translated": "長い会話の発話 101。"
+          },
+          {
+            "at": 1796253227000,
+            "lang": "ja",
+            "original": "長い会話の発話 102。",
+            "translated": "Long conversation turn 102."
+          },
+          {
+            "at": 1796253234000,
+            "lang": "en",
+            "original": "Long conversation turn 103.",
+            "translated": "長い会話の発話 103。"
+          },
+          {
+            "at": 1796253241000,
+            "lang": "ja",
+            "original": "長い会話の発話 104。",
+            "translated": "Long conversation turn 104."
+          },
+          {
+            "at": 1796253248000,
+            "lang": "en",
+            "original": "Long conversation turn 105.",
+            "translated": "長い会話の発話 105。"
+          },
+          {
+            "at": 1796253255000,
+            "lang": "ja",
+            "original": "長い会話の発話 106。",
+            "translated": "Long conversation turn 106."
+          },
+          {
+            "at": 1796253262000,
+            "lang": "en",
+            "original": "Long conversation turn 107.",
+            "translated": "長い会話の発話 107。"
+          },
+          {
+            "at": 1796253269000,
+            "lang": "ja",
+            "original": "長い会話の発話 108。",
+            "translated": "Long conversation turn 108."
+          },
+          {
+            "at": 1796253276000,
+            "lang": "en",
+            "original": "Long conversation turn 109.",
+            "translated": "長い会話の発話 109。"
+          },
+          {
+            "at": 1796253283000,
+            "lang": "ja",
+            "original": "長い会話の発話 110。",
+            "translated": "Long conversation turn 110."
+          },
+          {
+            "at": 1796253290000,
+            "lang": "en",
+            "original": "Long conversation turn 111.",
+            "translated": "長い会話の発話 111。"
+          },
+          {
+            "at": 1796253297000,
+            "lang": "ja",
+            "original": "長い会話の発話 112。",
+            "translated": "Long conversation turn 112."
+          },
+          {
+            "at": 1796253304000,
+            "lang": "en",
+            "original": "Long conversation turn 113.",
+            "translated": "長い会話の発話 113。"
+          },
+          {
+            "at": 1796253311000,
+            "lang": "ja",
+            "original": "長い会話の発話 114。",
+            "translated": "Long conversation turn 114."
+          },
+          {
+            "at": 1796253318000,
+            "lang": "en",
+            "original": "Long conversation turn 115.",
+            "translated": "長い会話の発話 115。"
+          },
+          {
+            "at": 1796253325000,
+            "lang": "ja",
+            "original": "長い会話の発話 116。",
+            "translated": "Long conversation turn 116."
+          },
+          {
+            "at": 1796253332000,
+            "lang": "en",
+            "original": "Long conversation turn 117.",
+            "translated": "長い会話の発話 117。"
+          },
+          {
+            "at": 1796253339000,
+            "lang": "ja",
+            "original": "長い会話の発話 118。",
+            "translated": "Long conversation turn 118."
+          },
+          {
+            "at": 1796253346000,
+            "lang": "en",
+            "original": "Long conversation turn 119.",
+            "translated": "長い会話の発話 119。"
+          },
+          {
+            "at": 1796253353000,
+            "lang": "ja",
+            "original": "長い会話の発話 120。",
+            "translated": "Long conversation turn 120."
+          },
+          {
+            "at": 1796253360000,
+            "lang": "en",
+            "original": "Long conversation turn 121.",
+            "translated": "長い会話の発話 121。"
+          },
+          {
+            "at": 1796253367000,
+            "lang": "ja",
+            "original": "長い会話の発話 122。",
+            "translated": "Long conversation turn 122."
+          },
+          {
+            "at": 1796253374000,
+            "lang": "en",
+            "original": "Long conversation turn 123.",
+            "translated": "長い会話の発話 123。"
+          },
+          {
+            "at": 1796253381000,
+            "lang": "ja",
+            "original": "長い会話の発話 124。",
+            "translated": "Long conversation turn 124."
+          },
+          {
+            "at": 1796253388000,
+            "lang": "en",
+            "original": "Long conversation turn 125.",
+            "translated": "長い会話の発話 125。"
+          },
+          {
+            "at": 1796253395000,
+            "lang": "ja",
+            "original": "長い会話の発話 126。",
+            "translated": "Long conversation turn 126."
+          },
+          {
+            "at": 1796253402000,
+            "lang": "en",
+            "original": "Long conversation turn 127.",
+            "translated": "長い会話の発話 127。"
+          },
+          {
+            "at": 1796253409000,
+            "lang": "ja",
+            "original": "長い会話の発話 128。",
+            "translated": "Long conversation turn 128."
+          },
+          {
+            "at": 1796253416000,
+            "lang": "en",
+            "original": "Long conversation turn 129.",
+            "translated": "長い会話の発話 129。"
+          },
+          {
+            "at": 1796253423000,
+            "lang": "ja",
+            "original": "長い会話の発話 130。",
+            "translated": "Long conversation turn 130."
+          },
+          {
+            "at": 1796253430000,
+            "lang": "en",
+            "original": "Long conversation turn 131.",
+            "translated": "長い会話の発話 131。"
+          },
+          {
+            "at": 1796253437000,
+            "lang": "ja",
+            "original": "長い会話の発話 132。",
+            "translated": "Long conversation turn 132."
+          },
+          {
+            "at": 1796253444000,
+            "lang": "en",
+            "original": "Long conversation turn 133.",
+            "translated": "長い会話の発話 133。"
+          },
+          {
+            "at": 1796253451000,
+            "lang": "ja",
+            "original": "長い会話の発話 134。",
+            "translated": "Long conversation turn 134."
+          },
+          {
+            "at": 1796253458000,
+            "lang": "en",
+            "original": "Long conversation turn 135.",
+            "translated": "長い会話の発話 135。"
+          },
+          {
+            "at": 1796253465000,
+            "lang": "ja",
+            "original": "長い会話の発話 136。",
+            "translated": "Long conversation turn 136."
+          },
+          {
+            "at": 1796253472000,
+            "lang": "en",
+            "original": "Long conversation turn 137.",
+            "translated": "長い会話の発話 137。"
+          },
+          {
+            "at": 1796253479000,
+            "lang": "ja",
+            "original": "長い会話の発話 138。",
+            "translated": "Long conversation turn 138."
+          },
+          {
+            "at": 1796253486000,
+            "lang": "en",
+            "original": "Long conversation turn 139.",
+            "translated": "長い会話の発話 139。"
+          },
+          {
+            "at": 1796253493000,
+            "lang": "ja",
+            "original": "長い会話の発話 140。",
+            "translated": "Long conversation turn 140."
+          },
+          {
+            "at": 1796253500000,
+            "lang": "en",
+            "original": "Long conversation turn 141.",
+            "translated": "長い会話の発話 141。"
+          },
+          {
+            "at": 1796253507000,
+            "lang": "ja",
+            "original": "長い会話の発話 142。",
+            "translated": "Long conversation turn 142."
+          },
+          {
+            "at": 1796253514000,
+            "lang": "en",
+            "original": "Long conversation turn 143.",
+            "translated": "長い会話の発話 143。"
+          },
+          {
+            "at": 1796253521000,
+            "lang": "ja",
+            "original": "長い会話の発話 144。",
+            "translated": "Long conversation turn 144."
+          },
+          {
+            "at": 1796253528000,
+            "lang": "en",
+            "original": "Long conversation turn 145.",
+            "translated": "長い会話の発話 145。"
+          },
+          {
+            "at": 1796253535000,
+            "lang": "ja",
+            "original": "長い会話の発話 146。",
+            "translated": "Long conversation turn 146."
+          },
+          {
+            "at": 1796253542000,
+            "lang": "en",
+            "original": "Long conversation turn 147.",
+            "translated": "長い会話の発話 147。"
+          },
+          {
+            "at": 1796253549000,
+            "lang": "ja",
+            "original": "長い会話の発話 148。",
+            "translated": "Long conversation turn 148."
+          },
+          {
+            "at": 1796253556000,
+            "lang": "en",
+            "original": "Long conversation turn 149.",
+            "translated": "長い会話の発話 149。"
+          },
+          {
+            "at": 1796253563000,
+            "lang": "ja",
+            "original": "長い会話の発話 150。",
+            "translated": "Long conversation turn 150."
+          },
+          {
+            "at": 1796253570000,
+            "lang": "en",
+            "original": "Long conversation turn 151.",
+            "translated": "長い会話の発話 151。"
+          },
+          {
+            "at": 1796253577000,
+            "lang": "ja",
+            "original": "長い会話の発話 152。",
+            "translated": "Long conversation turn 152."
+          },
+          {
+            "at": 1796253584000,
+            "lang": "en",
+            "original": "Long conversation turn 153.",
+            "translated": "長い会話の発話 153。"
+          },
+          {
+            "at": 1796253591000,
+            "lang": "ja",
+            "original": "長い会話の発話 154。",
+            "translated": "Long conversation turn 154."
+          },
+          {
+            "at": 1796253598000,
+            "lang": "en",
+            "original": "Long conversation turn 155.",
+            "translated": "長い会話の発話 155。"
+          },
+          {
+            "at": 1796253605000,
+            "lang": "ja",
+            "original": "長い会話の発話 156。",
+            "translated": "Long conversation turn 156."
+          },
+          {
+            "at": 1796253612000,
+            "lang": "en",
+            "original": "Long conversation turn 157.",
+            "translated": "長い会話の発話 157。"
+          },
+          {
+            "at": 1796253619000,
+            "lang": "ja",
+            "original": "長い会話の発話 158。",
+            "translated": "Long conversation turn 158."
+          },
+          {
+            "at": 1796253626000,
+            "lang": "en",
+            "original": "Long conversation turn 159.",
+            "translated": "長い会話の発話 159。"
+          },
+          {
+            "at": 1796253633000,
+            "lang": "ja",
+            "original": "長い会話の発話 160。",
+            "translated": "Long conversation turn 160."
+          },
+          {
+            "at": 1796253640000,
+            "lang": "en",
+            "original": "Long conversation turn 161.",
+            "translated": "長い会話の発話 161。"
+          },
+          {
+            "at": 1796253647000,
+            "lang": "ja",
+            "original": "長い会話の発話 162。",
+            "translated": "Long conversation turn 162."
+          },
+          {
+            "at": 1796253654000,
+            "lang": "en",
+            "original": "Long conversation turn 163.",
+            "translated": "長い会話の発話 163。"
+          },
+          {
+            "at": 1796253661000,
+            "lang": "ja",
+            "original": "長い会話の発話 164。",
+            "translated": "Long conversation turn 164."
+          },
+          {
+            "at": 1796253668000,
+            "lang": "en",
+            "original": "Long conversation turn 165.",
+            "translated": "長い会話の発話 165。"
+          },
+          {
+            "at": 1796253675000,
+            "lang": "ja",
+            "original": "長い会話の発話 166。",
+            "translated": "Long conversation turn 166."
+          },
+          {
+            "at": 1796253682000,
+            "lang": "en",
+            "original": "Long conversation turn 167.",
+            "translated": "長い会話の発話 167。"
+          },
+          {
+            "at": 1796253689000,
+            "lang": "ja",
+            "original": "長い会話の発話 168。",
+            "translated": "Long conversation turn 168."
+          },
+          {
+            "at": 1796253696000,
+            "lang": "en",
+            "original": "Long conversation turn 169.",
+            "translated": "長い会話の発話 169。"
+          },
+          {
+            "at": 1796253703000,
+            "lang": "ja",
+            "original": "長い会話の発話 170。",
+            "translated": "Long conversation turn 170."
+          },
+          {
+            "at": 1796253710000,
+            "lang": "en",
+            "original": "Long conversation turn 171.",
+            "translated": "長い会話の発話 171。"
+          },
+          {
+            "at": 1796253717000,
+            "lang": "ja",
+            "original": "長い会話の発話 172。",
+            "translated": "Long conversation turn 172."
+          },
+          {
+            "at": 1796253724000,
+            "lang": "en",
+            "original": "Long conversation turn 173.",
+            "translated": "長い会話の発話 173。"
+          },
+          {
+            "at": 1796253731000,
+            "lang": "ja",
+            "original": "長い会話の発話 174。",
+            "translated": "Long conversation turn 174."
+          },
+          {
+            "at": 1796253738000,
+            "lang": "en",
+            "original": "Long conversation turn 175.",
+            "translated": "長い会話の発話 175。"
+          },
+          {
+            "at": 1796253745000,
+            "lang": "ja",
+            "original": "長い会話の発話 176。",
+            "translated": "Long conversation turn 176."
+          },
+          {
+            "at": 1796253752000,
+            "lang": "en",
+            "original": "Long conversation turn 177.",
+            "translated": "長い会話の発話 177。"
+          },
+          {
+            "at": 1796253759000,
+            "lang": "ja",
+            "original": "長い会話の発話 178。",
+            "translated": "Long conversation turn 178."
+          },
+          {
+            "at": 1796253766000,
+            "lang": "en",
+            "original": "Long conversation turn 179.",
+            "translated": "長い会話の発話 179。"
+          },
+          {
+            "at": 1796253773000,
+            "lang": "ja",
+            "original": "長い会話の発話 180。",
+            "translated": "Long conversation turn 180."
+          },
+          {
+            "at": 1796253780000,
+            "lang": "en",
+            "original": "Long conversation turn 181.",
+            "translated": "長い会話の発話 181。"
+          },
+          {
+            "at": 1796253787000,
+            "lang": "ja",
+            "original": "長い会話の発話 182。",
+            "translated": "Long conversation turn 182."
+          },
+          {
+            "at": 1796253794000,
+            "lang": "en",
+            "original": "Long conversation turn 183.",
+            "translated": "長い会話の発話 183。"
+          },
+          {
+            "at": 1796253801000,
+            "lang": "ja",
+            "original": "長い会話の発話 184。",
+            "translated": "Long conversation turn 184."
+          },
+          {
+            "at": 1796253808000,
+            "lang": "en",
+            "original": "Long conversation turn 185.",
+            "translated": "長い会話の発話 185。"
+          },
+          {
+            "at": 1796253815000,
+            "lang": "ja",
+            "original": "長い会話の発話 186。",
+            "translated": "Long conversation turn 186."
+          },
+          {
+            "at": 1796253822000,
+            "lang": "en",
+            "original": "Long conversation turn 187.",
+            "translated": "長い会話の発話 187。"
+          },
+          {
+            "at": 1796253829000,
+            "lang": "ja",
+            "original": "長い会話の発話 188。",
+            "translated": "Long conversation turn 188."
+          },
+          {
+            "at": 1796253836000,
+            "lang": "en",
+            "original": "Long conversation turn 189.",
+            "translated": "長い会話の発話 189。"
+          },
+          {
+            "at": 1796253843000,
+            "lang": "ja",
+            "original": "長い会話の発話 190。",
+            "translated": "Long conversation turn 190."
+          },
+          {
+            "at": 1796253850000,
+            "lang": "en",
+            "original": "Long conversation turn 191.",
+            "translated": "長い会話の発話 191。"
+          },
+          {
+            "at": 1796253857000,
+            "lang": "ja",
+            "original": "長い会話の発話 192。",
+            "translated": "Long conversation turn 192."
+          },
+          {
+            "at": 1796253864000,
+            "lang": "en",
+            "original": "Long conversation turn 193.",
+            "translated": "長い会話の発話 193。"
+          },
+          {
+            "at": 1796253871000,
+            "lang": "ja",
+            "original": "長い会話の発話 194。",
+            "translated": "Long conversation turn 194."
+          },
+          {
+            "at": 1796253878000,
+            "lang": "en",
+            "original": "Long conversation turn 195.",
+            "translated": "長い会話の発話 195。"
+          },
+          {
+            "at": 1796253885000,
+            "lang": "ja",
+            "original": "長い会話の発話 196。",
+            "translated": "Long conversation turn 196."
+          },
+          {
+            "at": 1796253892000,
+            "lang": "en",
+            "original": "Long conversation turn 197.",
+            "translated": "長い会話の発話 197。"
+          },
+          {
+            "at": 1796253899000,
+            "lang": "ja",
+            "original": "長い会話の発話 198。",
+            "translated": "Long conversation turn 198."
+          },
+          {
+            "at": 1796253906000,
+            "lang": "en",
+            "original": "Long conversation turn 199.",
+            "translated": "長い会話の発話 199。"
+          },
+          {
+            "at": 1796253913000,
+            "lang": "ja",
+            "original": "長い会話の発話 200。",
+            "translated": "Long conversation turn 200."
+          },
+          {
+            "at": 1796253920000,
+            "lang": "en",
+            "original": "Long conversation turn 201.",
+            "translated": "長い会話の発話 201。"
+          },
+          {
+            "at": 1796253927000,
+            "lang": "ja",
+            "original": "長い会話の発話 202。",
+            "translated": "Long conversation turn 202."
+          },
+          {
+            "at": 1796253934000,
+            "lang": "en",
+            "original": "Long conversation turn 203.",
+            "translated": "長い会話の発話 203。"
+          },
+          {
+            "at": 1796253941000,
+            "lang": "ja",
+            "original": "長い会話の発話 204。",
+            "translated": "Long conversation turn 204."
+          },
+          {
+            "at": 1796253948000,
+            "lang": "en",
+            "original": "Long conversation turn 205.",
+            "translated": "長い会話の発話 205。"
+          },
+          {
+            "at": 1796253955000,
+            "lang": "ja",
+            "original": "長い会話の発話 206。",
+            "translated": "Long conversation turn 206."
+          },
+          {
+            "at": 1796253962000,
+            "lang": "en",
+            "original": "Long conversation turn 207.",
+            "translated": "長い会話の発話 207。"
+          },
+          {
+            "at": 1796253969000,
+            "lang": "ja",
+            "original": "長い会話の発話 208。",
+            "translated": "Long conversation turn 208."
+          },
+          {
+            "at": 1796253976000,
+            "lang": "en",
+            "original": "Long conversation turn 209.",
+            "translated": "長い会話の発話 209。"
+          },
+          {
+            "at": 1796253983000,
+            "lang": "ja",
+            "original": "長い会話の発話 210。",
+            "translated": "Long conversation turn 210."
+          },
+          {
+            "at": 1796253990000,
+            "lang": "en",
+            "original": "Long conversation turn 211.",
+            "translated": "長い会話の発話 211。"
+          },
+          {
+            "at": 1796253997000,
+            "lang": "ja",
+            "original": "長い会話の発話 212。",
+            "translated": "Long conversation turn 212."
+          },
+          {
+            "at": 1796254004000,
+            "lang": "en",
+            "original": "Long conversation turn 213.",
+            "translated": "長い会話の発話 213。"
+          },
+          {
+            "at": 1796254011000,
+            "lang": "ja",
+            "original": "長い会話の発話 214。",
+            "translated": "Long conversation turn 214."
+          },
+          {
+            "at": 1796254018000,
+            "lang": "en",
+            "original": "Long conversation turn 215.",
+            "translated": "長い会話の発話 215。"
+          },
+          {
+            "at": 1796254025000,
+            "lang": "ja",
+            "original": "長い会話の発話 216。",
+            "translated": "Long conversation turn 216."
+          },
+          {
+            "at": 1796254032000,
+            "lang": "en",
+            "original": "Long conversation turn 217.",
+            "translated": "長い会話の発話 217。"
+          },
+          {
+            "at": 1796254039000,
+            "lang": "ja",
+            "original": "長い会話の発話 218。",
+            "translated": "Long conversation turn 218."
+          },
+          {
+            "at": 1796254046000,
+            "lang": "en",
+            "original": "Long conversation turn 219.",
+            "translated": "長い会話の発話 219。"
+          },
+          {
+            "at": 1796254053000,
+            "lang": "ja",
+            "original": "長い会話の発話 220。",
+            "translated": "Long conversation turn 220."
+          },
+          {
+            "at": 1796254060000,
+            "lang": "en",
+            "original": "Long conversation turn 221.",
+            "translated": "長い会話の発話 221。"
+          },
+          {
+            "at": 1796254067000,
+            "lang": "ja",
+            "original": "長い会話の発話 222。",
+            "translated": "Long conversation turn 222."
+          },
+          {
+            "at": 1796254074000,
+            "lang": "en",
+            "original": "Long conversation turn 223.",
+            "translated": "長い会話の発話 223。"
+          },
+          {
+            "at": 1796254081000,
+            "lang": "ja",
+            "original": "長い会話の発話 224。",
+            "translated": "Long conversation turn 224."
+          },
+          {
+            "at": 1796254088000,
+            "lang": "en",
+            "original": "Long conversation turn 225.",
+            "translated": "長い会話の発話 225。"
+          },
+          {
+            "at": 1796254095000,
+            "lang": "ja",
+            "original": "長い会話の発話 226。",
+            "translated": "Long conversation turn 226."
+          },
+          {
+            "at": 1796254102000,
+            "lang": "en",
+            "original": "Long conversation turn 227.",
+            "translated": "長い会話の発話 227。"
+          },
+          {
+            "at": 1796254109000,
+            "lang": "ja",
+            "original": "長い会話の発話 228。",
+            "translated": "Long conversation turn 228."
+          },
+          {
+            "at": 1796254116000,
+            "lang": "en",
+            "original": "Long conversation turn 229.",
+            "translated": "長い会話の発話 229。"
+          },
+          {
+            "at": 1796254123000,
+            "lang": "ja",
+            "original": "長い会話の発話 230。",
+            "translated": "Long conversation turn 230."
+          },
+          {
+            "at": 1796254130000,
+            "lang": "en",
+            "original": "Long conversation turn 231.",
+            "translated": "長い会話の発話 231。"
+          },
+          {
+            "at": 1796254137000,
+            "lang": "ja",
+            "original": "長い会話の発話 232。",
+            "translated": "Long conversation turn 232."
+          },
+          {
+            "at": 1796254144000,
+            "lang": "en",
+            "original": "Long conversation turn 233.",
+            "translated": "長い会話の発話 233。"
+          },
+          {
+            "at": 1796254151000,
+            "lang": "ja",
+            "original": "長い会話の発話 234。",
+            "translated": "Long conversation turn 234."
+          },
+          {
+            "at": 1796254158000,
+            "lang": "en",
+            "original": "Long conversation turn 235.",
+            "translated": "長い会話の発話 235。"
+          },
+          {
+            "at": 1796254165000,
+            "lang": "ja",
+            "original": "長い会話の発話 236。",
+            "translated": "Long conversation turn 236."
+          },
+          {
+            "at": 1796254172000,
+            "lang": "en",
+            "original": "Long conversation turn 237.",
+            "translated": "長い会話の発話 237。"
+          },
+          {
+            "at": 1796254179000,
+            "lang": "ja",
+            "original": "長い会話の発話 238。",
+            "translated": "Long conversation turn 238."
+          },
+          {
+            "at": 1796254186000,
+            "lang": "en",
+            "original": "Long conversation turn 239.",
+            "translated": "長い会話の発話 239。"
+          },
+          {
+            "at": 1796254193000,
+            "lang": "ja",
+            "original": "長い会話の発話 240。",
+            "translated": "Long conversation turn 240."
+          },
+          {
+            "at": 1796254200000,
+            "lang": "en",
+            "original": "Long conversation turn 241.",
+            "translated": "長い会話の発話 241。"
+          },
+          {
+            "at": 1796254207000,
+            "lang": "ja",
+            "original": "長い会話の発話 242。",
+            "translated": "Long conversation turn 242."
+          },
+          {
+            "at": 1796254214000,
+            "lang": "en",
+            "original": "Long conversation turn 243.",
+            "translated": "長い会話の発話 243。"
+          },
+          {
+            "at": 1796254221000,
+            "lang": "ja",
+            "original": "長い会話の発話 244。",
+            "translated": "Long conversation turn 244."
+          },
+          {
+            "at": 1796254228000,
+            "lang": "en",
+            "original": "Long conversation turn 245.",
+            "translated": "長い会話の発話 245。"
+          },
+          {
+            "at": 1796254235000,
+            "lang": "ja",
+            "original": "長い会話の発話 246。",
+            "translated": "Long conversation turn 246."
+          },
+          {
+            "at": 1796254242000,
+            "lang": "en",
+            "original": "Long conversation turn 247.",
+            "translated": "長い会話の発話 247。"
+          },
+          {
+            "at": 1796254249000,
+            "lang": "ja",
+            "original": "長い会話の発話 248。",
+            "translated": "Long conversation turn 248."
+          },
+          {
+            "at": 1796254256000,
+            "lang": "en",
+            "original": "Long conversation turn 249.",
+            "translated": "長い会話の発話 249。"
+          },
+          {
+            "at": 1796254263000,
+            "lang": "en",
+            "original": "This is the final saved turn.",
+            "translated": "これが最後の保存された発話です。"
+          }
+        ]
+      }
+    ],
     "camShots": [],
     "trash": [
       {
@@ -381,15 +1995,81 @@
   "timeline": {
     "fixes": [
       {
+        "ts": 1796144700000,
+        "lat": 36.1215,
+        "lng": -115.1697,
+        "placeId": "venetian"
+      },
+      {
+        "ts": 1796145300000,
+        "lat": 36.1215,
+        "lng": -115.1697,
+        "placeId": "venetian"
+      },
+      {
+        "ts": 1796145900000,
+        "lat": 36.1215,
+        "lng": -115.1697,
+        "placeId": "venetian"
+      },
+      {
+        "ts": 1796153700000,
+        "lat": 36.13,
+        "lng": -115.16,
+        "placeId": "expo"
+      },
+      {
+        "ts": 1796154600000,
+        "lat": 36.13,
+        "lng": -115.16,
+        "placeId": "expo"
+      },
+      {
+        "ts": 1796155500000,
+        "lat": 36.115,
+        "lng": -115.175,
+        "placeId": "hotel"
+      },
+      {
+        "ts": 1796157000000,
+        "lat": 36.115,
+        "lng": -115.175,
+        "placeId": "hotel"
+      },
+      {
+        "ts": 1796158200000,
+        "lat": 36.115,
+        "lng": -115.175,
+        "placeId": "hotel"
+      },
+      {
+        "ts": 1796160600000,
+        "lat": 36.1215,
+        "lng": -115.1697,
+        "placeId": "venetian"
+      },
+      {
+        "ts": 1796161800000,
+        "lat": 36.1215,
+        "lng": -115.1697,
+        "placeId": "venetian"
+      },
+      {
+        "ts": 1796231400000,
+        "lat": 36.1215,
+        "lng": -115.1697,
+        "placeId": "venetian"
+      },
+      {
         "ts": 1796236800000,
-        "lat": 36.12,
-        "lng": -115.17,
+        "lat": 36.1215,
+        "lng": -115.1697,
         "placeId": "venetian"
       },
       {
         "ts": 1796237100000,
-        "lat": 36.12,
-        "lng": -115.17,
+        "lat": 36.1215,
+        "lng": -115.1697,
         "placeId": "venetian"
       },
       {
@@ -403,6 +2083,30 @@
         "lat": 36.13,
         "lng": -115.16,
         "placeId": "expo"
+      },
+      {
+        "ts": 1795190400000,
+        "lat": 36.115,
+        "lng": -115.175,
+        "placeId": "hotel"
+      },
+      {
+        "ts": 1795191600000,
+        "lat": 36.115,
+        "lng": -115.175,
+        "placeId": "hotel"
+      },
+      {
+        "ts": 1795193100000,
+        "lat": 36.1215,
+        "lng": -115.1697,
+        "placeId": "venetian"
+      },
+      {
+        "ts": 1795194000000,
+        "lat": 36.1215,
+        "lng": -115.1697,
+        "placeId": "venetian"
       }
     ],
     "overrides": [
@@ -673,7 +2377,9 @@
     "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-day2-2/photo": 1234,
     "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-day2-single/photo": 1234,
     "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-hidden-photo/photo": 1234,
-    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-trash-photo/photo": 1234
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-trash-photo/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-takenpos/photo": 1234,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-photo-nofix/photo": 1234
   },
   "timelineFixture": {
     "days": [
@@ -686,6 +2392,36 @@
       "expo": "Example Expo Hall",
       "hotel": "Example Hotel"
     },
+    "visits": [
+      {
+        "id": "visit:stay-venetian",
+        "kind": "stay",
+        "start": 1796236800000,
+        "end": 1796237100000,
+        "placeId": "venetian",
+        "placeName": "The Venetian",
+        "status": "confirmed"
+      },
+      {
+        "id": "visit:move-expo",
+        "kind": "move",
+        "start": 1796237100000,
+        "end": 1796240400000,
+        "placeId": "expo",
+        "placeName": "Example Expo Hall",
+        "fromPlaceName": "The Venetian",
+        "status": "confirmed"
+      },
+      {
+        "id": "visit:stay-expo",
+        "kind": "stay",
+        "start": 1796240400000,
+        "end": 1796241000000,
+        "placeId": "expo",
+        "placeName": "Example Expo Hall",
+        "status": "confirmed"
+      }
+    ],
     "sessions": [
       {
         "id": "session:keynote",
@@ -756,6 +2492,88 @@
         "status": "inferred"
       }
     ],
+    "map": {
+      "bounds": {
+        "west": -115.19,
+        "south": 36.105,
+        "east": -115.145,
+        "north": 36.145
+      },
+      "gridStep": 0.005,
+      "geojson": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "id": "synthetic-venetian",
+              "name": "Synthetic Venetian outline"
+            },
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    -115.172,
+                    36.119
+                  ],
+                  [
+                    -115.167,
+                    36.119
+                  ],
+                  [
+                    -115.167,
+                    36.124
+                  ],
+                  [
+                    -115.172,
+                    36.124
+                  ],
+                  [
+                    -115.172,
+                    36.119
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "id": "synthetic-expo",
+              "name": "Synthetic Expo outline"
+            },
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    -115.162,
+                    36.128
+                  ],
+                  [
+                    -115.158,
+                    36.128
+                  ],
+                  [
+                    -115.158,
+                    36.132
+                  ],
+                  [
+                    -115.162,
+                    36.132
+                  ],
+                  [
+                    -115.162,
+                    36.128
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    },
     "photoImages": {
       "e-photo-k1": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQyDtBFcQwatCoQaMGjRo0atCoQQNvEAD2oxOut9i18wAAAABJRU5ErkJggg==",
       "e-photo-k2": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQmBZFFcQwatCoQaMGjRo0atCoQQNvEADcnXYf4lHJNAAAAABJRU5ErkJggg==",
@@ -787,7 +2605,9 @@
       "e-photo-day2-2": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPoCdhCFcQwatCoQaMGjRo0atCoQQNvEAARUIQuNGygnwAAAABJRU5ErkJggg==",
       "e-photo-day2-single": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGM44RZFFcQwatCoQaMGjRo0atCoQQNvEABY0you3R9DWQAAAABJRU5ErkJggg==",
       "e-hidden-photo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGOQm7aKKohh1KBRg0YNGjVo1KBRgwbeIAAjshOuvRH93wAAAABJRU5ErkJggg==",
-      "e-trash-photo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQyDtBFcQwatCoQaMGjRo0atCoQQNvEAD2oxOut9i18wAAAABJRU5ErkJggg=="
+      "e-trash-photo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQyDtBFcQwatCoQaMGjRo0atCoQQNvEAD2oxOut9i18wAAAABJRU5ErkJggg==",
+      "e-photo-takenpos": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGPQmBZFFcQwatCoQaMGjRo0atCoQQNvEADcnXYf4lHJNAAAAABJRU5ErkJggg==",
+      "e-photo-nofix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAH0lEQVR4nGM4UaFBFcQwatCoQaMGjRo0atCoQQNvEADJUyouEUFhnwAAAABJRU5ErkJggg=="
     }
   }
 }

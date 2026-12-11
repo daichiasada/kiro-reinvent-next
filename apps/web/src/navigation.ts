@@ -33,6 +33,14 @@ export interface NavItem {
   description: string;
 }
 
+/** Deep link from the photo map to a specific timeline row (T-052). */
+export interface TimelineTarget {
+  dayKey: string;
+  rowId: string;
+  /** Changes on every request so repeated navigation re-applies. */
+  nonce: number;
+}
+
 /**
  * Every destination in the shell. The first four are the desktop "メイン"
  * section; the rest are tools. The phone bottom bar uses PHONE_PRIMARY_IDS so

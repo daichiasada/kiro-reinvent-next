@@ -7,7 +7,8 @@ photo/transcript detail, using the same synthetic backup fixture as the
 Timeline. This exercises the read path the later owner-data loader will use
 without introducing a microphone, live Transcribe, AI summary generation,
 AWS, backend, storage, deployment, or real user data. The conversation half
-of T-051 is intentionally not implemented and T-051 remains unchecked.
+is completed in `T-051-conversations.md`; the two reports together cover
+T-051.
 
 ### Data and view-model
 
@@ -107,7 +108,8 @@ no time-based or AI inference is performed.
   library was tested; only workspace Chromium and synthetic data.
 - Object-URL and scroll behaviour is verified in Chromium; browser-specific
   memory/scroll behaviour is unverified.
-- Conversation views (the other half of T-051) are not implemented.
+- Conversation views are verified separately in `T-051-conversations.md`;
+  the T-051 checkbox covers both halves.
 
 ## Data safety / cost / remaining risks
 
@@ -122,7 +124,5 @@ no time-based or AI inference is performed.
 
 ## Remaining work
 
-- T-051 conversation half: saved conversation list/detail from
-  `convSessions`, language/transcript rendering, and any approved summary
-  integration. Keep T-051 unchecked until that half is done.
+- T-051 conversation half: complete; see `T-051-conversations.md`.
 - T-052: photo map and location history.
