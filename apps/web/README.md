@@ -76,11 +76,11 @@ the neutral theme CSS/fonts. Run `npx astryx doctor --built dist` after UI chang
 ## What is still placeholder
 
 Timeline (T-050), saved captions and saved conversations (both halves of
-T-051), the photo map (T-052), the old share viewer (T-021), and the owner
-share/AI-token UI (T-032) are implemented locally. Memos, events, hands-on,
-data, settings, real recording, backup, auth, sharing backend, and AWS
-integration remain placeholders or separate tasks. No backend, deployment,
-or real user data is used.
+T-051), the photo map (T-052), memo reports and exports (T-053), the old
+share viewer (T-021), and the owner share/AI-token UI (T-032) are implemented
+locally. Events, hands-on, data, settings, real recording, backup, auth,
+sharing backend, and AWS integration remain placeholders or separate tasks.
+No backend, deployment, or real user data is used.
 ---
 
 ## Read-only old share viewer (T-021)
@@ -504,3 +504,79 @@ note, cluster zoom, 12-at-a-time paging, lightbox open/close, timeline
 selection, hidden/no-fix absence, day/all-day filtering, no external
 requests, no horizontal overflow, and 40px targets. Screenshots are
 gitignored under `tests/artifacts/`.
+
+## Memo reports and exports (T-053)
+
+The Memos destination is now a read-only memo report list/detail backed by
+the synthetic backup fixture. It has no add/edit/delete, AI call, AWS,
+network, storage, real photo, or real user data.
+
+### Data path
+
+- `services/shared/fixtures/make-fixtures.mjs` writes a **separate**
+  `services/shared/fixtures/memos.json`. Keeping it separate from
+  `timeline.json` means memo entries cannot change the T-050/T-051/T-052
+  timeline, caption, or map results. It contains two reports: `r-memo-day1`
+  (two text entries and two photo entries, plus hidden/trash rows that must
+  stay out of the UI) and `r-memo-empty` (no entries). Photo bytes are
+  generated 64x64 PNGs in the unknown `memoFixture` block. The source photo
+  row also carries `photoOriginal`, EXIF `takenPos`, and a hash so the
+  privacy exclusions are exercised.
+- `services/shared/memo-view.ts` reads only `BackupReadResult` from
+  `parseBackup`. It excludes trashed and owner-hidden entries, sorts entries
+  oldest-first with an id tie-break, counts entries/photos, and projects
+  only public fields. `photoOriginal`, coordinates, hashes, and unknown
+  fields are not in the projection.
+- `src/memos/memo-fixture.ts` binds the fixture and registers its synthetic
+  photo images with the same object-URL resolver used by the timeline. The
+  report list and detail therefore use the T-050 `PhotoGrid` and Astryx
+  Lightbox rather than a second photo implementation.
+
+### UI and read-only boundary
+
+- Phone: report list → detail with a `メモ一覧` back button. Desktop:
+  two-pane `Layout` in the existing shell. Reports show title, created and
+  updated time, entry count, and photo count. Entries are chronological
+  with text, photo thumbnails, captions, and timestamps. The lightbox
+  gallery contains the report's visible photos in entry order.
+- The detail says `読み取り専用です。メモの追加・編集・削除は今後のタスクで実装します。`
+  and has a disabled `AIレポート` button with the exact message
+  `AIレポートはまだ使えません`.
+- `src/memos/memo-download.ts` uses Blob/object URLs and a temporary anchor
+  for local downloads, revoking each URL after 1 second. The filenames are
+  `memo-r-memo-day1.md`, `.json`, and `.html`.
+
+### Export formats
+
+- **Markdown** (`text/markdown;charset=utf-8`): YAML front matter
+  (`reportId`, title, created/updated, `entryCount`, `photoCount`), escaped
+  text and photo captions, and no image bytes, coordinates, hidden flags,
+  or `photoOriginal`.
+- **JSON** (`application/json;charset=utf-8`): a small
+  `retranslate-backup` document with `main.reports` and `main.entries`, so
+  `parseBackup` can read it again. Rows keep the backup shape and photo
+  blob references; `photoOriginal`, coordinates, hash, and other internal
+  fields are omitted. Photo bytes are not embedded.
+- **HTML** (`text/html;charset=utf-8`): self-contained with inline CSS,
+  escaped user text, no scripts or external URLs, data-URL images, and
+  print CSS. The UI downscales photos to a 48px longest edge and embeds
+  JPEG data URLs; already-small images are kept, and a canvas failure falls
+  back to the original data URL (still self-contained, without a size
+  guarantee). Only the report is present in the document, so print media
+  shows only the report.
+
+### Tests
+
+`services/shared/memo-view.test.mjs` covers report counts, chronological
+entry order, hidden/trash/private-field exclusion, empty reports, and input
+immutability. `services/shared/memo-export.test.mjs` covers Markdown front
+matter/counts and escaping, JSON backup re-import and field exclusion,
+HTML escaping/self-containment/print CSS, rejection of non-raster data
+URLs, filenames, and MIME types.
+
+`tests/memos.spec.ts` runs at 412x915, 360x780, 915x412, 740x360,
+1280x800, and 1920x1080. It checks list/detail/back, the empty report,
+entry order, lightbox navigation, each download's filename/MIME/content,
+object-URL revocation, print media showing only the report, no external
+requests, no horizontal overflow, and no under-40px targets. Screenshots
+are gitignored under `tests/artifacts/`.

@@ -146,13 +146,29 @@ function LazyPhoto({
   );
 }
 
-export function PhotoGrid({ photos, testId = 'timeline-photo-grid' }: { photos: TimelinePhoto[]; testId?: string }) {
+export function PhotoGrid({
+  photos,
+  testId = 'timeline-photo-grid',
+  galleryPhotos,
+  galleryIndex,
+}: {
+  photos: TimelinePhoto[];
+  testId?: string;
+  /** Optional larger gallery opened by a single thumbnail (T-053 memo). */
+  galleryPhotos?: TimelinePhoto[];
+  galleryIndex?: number;
+}) {
   const columns = useWideGrid() ? 8 : 5;
+  const lightboxPhotos = galleryPhotos ?? photos;
   return (
     <Grid columns={columns} gap={1} data-testid={testId} data-columns={columns}>
       {photos.map((photo, index) => (
         <VStack key={photo.id} style={{ position: 'relative', minWidth: 0 }}>
-          <LazyPhoto photo={photo} photos={photos} index={index} />
+          <LazyPhoto
+            photo={photo}
+            photos={lightboxPhotos}
+            index={galleryPhotos ? (galleryIndex ?? index) : index}
+          />
           {index === 0 && photos.length > 1 && (
             <HStack
               style={{

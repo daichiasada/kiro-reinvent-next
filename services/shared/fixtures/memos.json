@@ -1,0 +1,122 @@
+{
+  "schema": "retranslate-backup",
+  "version": 1,
+  "createdAt": 1796202000000,
+  "main": {
+    "reports": [
+      {
+        "id": "r-memo-day1",
+        "title": "re:Invent 2026 1日目メモ",
+        "createdAt": 1796142600000,
+        "updatedAt": 1796200200000
+      },
+      {
+        "id": "r-memo-empty",
+        "title": "空のレポート",
+        "createdAt": 1796198400000,
+        "updatedAt": 1796198400000
+      }
+    ],
+    "entries": [
+      {
+        "id": "e-memo-photo-2",
+        "reportId": "r-memo-day1",
+        "at": 1796145600000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-memo-photo-2/photo",
+          "type": "image/jpeg"
+        },
+        "photoOriginal": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-memo-photo-2/photoOriginal",
+          "type": "image/jpeg"
+        },
+        "caption": "会場のスクリーン <&> <b>memo</b>",
+        "rev": 1,
+        "rotation": 90,
+        "takenAt": 1796145570000,
+        "takenPos": {
+          "lat": 36.1215,
+          "lng": -115.1697
+        },
+        "hash": {
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "dhash": "0123456789abcdef",
+          "v": 1
+        }
+      },
+      {
+        "id": "e-memo-text-1",
+        "reportId": "r-memo-day1",
+        "at": 1796144700000,
+        "kind": "text",
+        "text": "キーノートの要点は <script>alert('memo')</script> と AgentCore。\n共有用に整理する。& 完了"
+      },
+      {
+        "id": "e-memo-photo-1",
+        "reportId": "r-memo-day1",
+        "at": 1796145000000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-memo-photo-1/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "キーノートのステージ"
+      },
+      {
+        "id": "e-memo-text-2",
+        "reportId": "r-memo-day1",
+        "at": 1796146200000,
+        "kind": "text",
+        "text": "次のセッションはサーバーレス。"
+      },
+      {
+        "id": "e-memo-hidden",
+        "reportId": "r-memo-day1",
+        "at": 1796145300000,
+        "kind": "text",
+        "text": "MEMO_HIDDEN_MARKER は表示・エクスポートしません。"
+      }
+    ],
+    "convSessions": [],
+    "camShots": [],
+    "trash": [
+      {
+        "id": "e-memo-trash",
+        "reportId": "r-memo-day1",
+        "at": 1796145900000,
+        "kind": "photo",
+        "photo": {
+          "$blob": "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/trash/e-memo-trash/photo",
+          "type": "image/jpeg"
+        },
+        "caption": "MEMO_TRASH_MARKER は表示・エクスポートしません。",
+        "deletedAt": 1796200200000,
+        "purgeAt": 1796805000000,
+        "deletedV": 1
+      }
+    ]
+  },
+  "timeline": {
+    "fixes": [],
+    "overrides": [
+      {
+        "id": "entry:e-memo-hidden",
+        "hidden": true,
+        "shareHidden": true
+      }
+    ]
+  },
+  "blobs": {
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-memo-photo-1/photo": 4096,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-memo-photo-2/photo": 4096,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/entries/e-memo-photo-2/photoOriginal": 8192,
+    "backup/us-west-2:00000000-0000-0000-0000-00000000000a/blobs/trash/e-memo-trash/photo": 2048
+  },
+  "memoFixture": {
+    "photoImages": {
+      "e-memo-photo-1": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAeklEQVR4nO3PUQkAIBTAwBfHdOY0liH8OITBAtxm7fN1wwUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjSgBQ1oQQNa0IAWPHYBHX/hPM6UBqEAAAAASUVORK5CYII=",
+      "e-memo-photo-2": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAeklEQVR4nO3PUQkAIBTAwBfHiEY0liH8OITBAtzm7PV1wwUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjSgBQ1oQQNa0IAWPHYBAOaBS/AeSBkAAAAASUVORK5CYII="
+    }
+  }
+}

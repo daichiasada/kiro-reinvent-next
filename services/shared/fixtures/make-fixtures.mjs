@@ -980,3 +980,117 @@ const timelineBackup = {
 };
 
 write('timeline.json', timelineBackup);
+
+// ---------------------------------------------------------------------------
+// T-053 memo fixture: a separate synthetic backup so the memo reports do not
+// add rows to the T-050 timeline's entry set. Two reports: one with text and
+// photo entries (including hidden/trash/photoOriginal rows that must not be
+// shown or exported), and one empty. Photo bytes are generated PNGs; the
+// `memoFixture` block is intentionally unknown to the backup reader.
+// ---------------------------------------------------------------------------
+const memoPhotoImages = {
+  'e-memo-photo-1': timelinePng(64, 64, [40, 110, 200]),
+  'e-memo-photo-2': timelinePng(64, 64, [200, 120, 40]),
+};
+
+const memoBackup = {
+  schema: 'retranslate-backup',
+  version: 1,
+  createdAt: D2('09:00:00'),
+  main: {
+    reports: [
+      {
+        id: 'r-memo-day1',
+        title: 're:Invent 2026 1日目メモ',
+        createdAt: D1('16:30:00'),
+        updatedAt: D2('08:30:00'),
+      },
+      {
+        id: 'r-memo-empty',
+        title: '空のレポート',
+        createdAt: D2('08:00:00'),
+        updatedAt: D2('08:00:00'),
+      },
+    ],
+    // Deliberately out of chronological order: the memo view must sort by
+    // `at` (with a stable id tie-break), not by the backup array order.
+    entries: [
+      {
+        id: 'e-memo-photo-2',
+        reportId: 'r-memo-day1',
+        at: D1('17:20:00'),
+        kind: 'photo',
+        photo: blob('entries', 'e-memo-photo-2', 'photo'),
+        photoOriginal: blob('entries', 'e-memo-photo-2', 'photoOriginal'),
+        caption: '会場のスクリーン <&> <b>memo</b>',
+        rev: 1,
+        rotation: 90,
+        takenAt: D1('17:19:30'),
+        takenPos: { lat: 36.1215, lng: -115.1697 },
+        hash: { sha256: 'b'.repeat(64), dhash: '0123456789abcdef', v: 1 },
+      },
+      {
+        id: 'e-memo-text-1',
+        reportId: 'r-memo-day1',
+        at: D1('17:05:00'),
+        kind: 'text',
+        text: "キーノートの要点は <script>alert('memo')</script> と AgentCore。\n共有用に整理する。& 完了",
+      },
+      {
+        id: 'e-memo-photo-1',
+        reportId: 'r-memo-day1',
+        at: D1('17:10:00'),
+        kind: 'photo',
+        photo: blob('entries', 'e-memo-photo-1', 'photo'),
+        caption: 'キーノートのステージ',
+      },
+      {
+        id: 'e-memo-text-2',
+        reportId: 'r-memo-day1',
+        at: D1('17:30:00'),
+        kind: 'text',
+        text: '次のセッションはサーバーレス。',
+      },
+      {
+        id: 'e-memo-hidden',
+        reportId: 'r-memo-day1',
+        at: D1('17:15:00'),
+        kind: 'text',
+        text: 'MEMO_HIDDEN_MARKER は表示・エクスポートしません。',
+      },
+    ],
+    convSessions: [],
+    camShots: [],
+    trash: [
+      {
+        id: 'e-memo-trash',
+        reportId: 'r-memo-day1',
+        at: D1('17:25:00'),
+        kind: 'photo',
+        photo: blob('trash', 'e-memo-trash', 'photo'),
+        caption: 'MEMO_TRASH_MARKER は表示・エクスポートしません。',
+        deletedAt: D2('08:30:00'),
+        purgeAt: D2('08:30:00') + 7 * 24 * 60 * 60_000,
+        deletedV: 1,
+      },
+    ],
+  },
+  timeline: {
+    fixes: [],
+    overrides: [
+      // Owner-hidden entry: excluded from the memo list/detail and exports.
+      { id: 'entry:e-memo-hidden', hidden: true, shareHidden: true },
+    ],
+  },
+  blobs: {
+    [`${PREFIX}blobs/entries/e-memo-photo-1/photo`]: 4096,
+    [`${PREFIX}blobs/entries/e-memo-photo-2/photo`]: 4096,
+    [`${PREFIX}blobs/entries/e-memo-photo-2/photoOriginal`]: 8192,
+    [`${PREFIX}blobs/trash/e-memo-trash/photo`]: 2048,
+  },
+  memoFixture: {
+    photoImages: memoPhotoImages,
+  },
+};
+
+write('memos.json', memoBackup);

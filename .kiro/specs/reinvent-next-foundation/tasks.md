@@ -339,7 +339,53 @@ also referenced in commits.
     upload, geolocation, storage, or deployment. Cost is ¥0. Details in
     `apps/web/README.md` and `qa/reports/T-052-photo-map.md`.
   - Depends on: T-020, T-021, T-032.
-- [ ] **T-053 Memo reports and exports.**
+- [x] **T-053 Memo reports and exports.**
+  - Fixture: `make-fixtures.mjs` now writes a separate synthetic
+    `services/shared/fixtures/memos.json` so the memo reports do not change
+    the T-050 timeline entry set. It has two reports: `r-memo-day1` (four
+    visible entries: two text, two photo, plus hidden/trash rows that must
+    stay out of the UI and exports) and `r-memo-empty` (no entries). Photo
+    bytes are generated 64x64 PNGs under the unknown `memoFixture` block;
+    `photoOriginal`, EXIF coordinates, and hash metadata are present in the
+    source so the privacy exclusions are exercised. All personal rows go
+    through `parseBackup` in `services/shared/backup-reader.ts`.
+  - Data path: `services/shared/memo-view.ts` builds report summaries/detail
+    from `BackupReadResult`, excluding trashed entries and owner-hidden
+    `timeline.overrides`, sorting entries oldest-first with a stable id
+    tie-break, and counting entries/photos. `photoOriginal`, coordinates,
+    hashes, and unknown fields are not part of the projection. The builders
+    are immutable and unit-tested with deep-frozen reader output.
+  - UI: `MemosScreen` replaces the placeholder with a phone list → detail /
+    back flow and a desktop two-pane `Layout` using the existing shell.
+    Reports show title, created/updated time, entry count, and photo count;
+    entries show text, timestamps, photo captions, and thumbnails through
+    the T-050 `PhotoGrid` plus Astryx Lightbox (the whole report is the
+    gallery). A read-only note says add/edit/delete are future tasks, and
+    the disabled AI button says `AIレポートはまだ使えません`. There is no AI
+    call, storage write, AWS, network, or real user data.
+  - Export: `services/shared/memo-export.ts` builds local Markdown (YAML
+    front matter with entry/photo counts, escaped text and captions, no
+    image bytes, coordinates, hidden flags, or `photoOriginal`), a
+    `retranslate-backup`-compatible JSON document with `main.reports` and
+    `main.entries` rows (re-import tested through `parseBackup`; no
+    `photoOriginal`/internal fields), and self-contained HTML with inline
+    CSS, escaped user text, data-URL thumbnails, and print CSS. The UI uses
+    Blob/object-URL downloads with `memo-<report-id>.md/.json/.html` names
+    and `text/markdown`, `application/json`, `text/html` MIME types, and
+    revokes each URL after the download starts. HTML thumbnails are
+    downscaled to 48px JPEG in a canvas (fixture 64px PNGs are the source),
+    with a documented original-data-URL fallback. No external requests.
+  - Verification: root `npm run check` (135 tests, 9 new memo tests),
+    `npm run typecheck`, `apps/web npm run build`, `npx astryx doctor
+    --built dist` (15 pass / 0 fail), and the full Playwright suite (144
+    tests, including 24 memo tests) pass. Memo tests run at 412x915,
+    360x780, 915x412, 740x360, 1280x800, and 1920x1080 and cover
+    list/detail/back, entry order, empty report, lightbox, each download's
+    name/MIME/content, URL revocation, print-media isolation, no external
+    requests, no overflow, and no under-40px targets. Details in
+    `apps/web/README.md` and `qa/reports/T-053-memo-export.md`.
+  - Fixture-only: no AWS, AI, auth, upload, IndexedDB, deployment, real
+    photo, or real user data. Cost is ¥0. Depends on: T-020, T-021, T-032.
 - [ ] **T-054 Session recommendations from keynote captions.**
 - [ ] **T-055 Hands-on captures and Navigator.**
 - [ ] **T-056 Reference mode for colleagues.**
