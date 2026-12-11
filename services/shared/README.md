@@ -63,13 +63,130 @@ caps, per-call output-token caps, and timeouts in the registry.
 ### Tests
 
 ```bash
-npm run check        # node --test services/shared/model-policy.test.mjs services/shared/backup-reader.test.mjs
+npm run check        # node --test services/shared/model-policy.test.mjs services/shared/backup-reader.test.mjs services/shared/share-reader.test.mjs services/shared/identity.test.mjs
 npm run typecheck    # tsc --noEmit
 npm run fixtures     # regenerate the synthetic backup fixtures
 ```
 
 The tests use only `node:test` and `node:assert`; no test framework is installed.
 ---
+
+## Identity mapping (`identity.ts`)
+
+> **Status (T-022): offline module only.** It has no AWS SDK, makes no live
+> AWS call, reads no real user token, and has not been deployed. The unit
+> tests inject a mocked `fetch`; a test also replaces `globalThis.fetch` with
+> a network-disabled stub to prove the suite does not use the network.
+
+The old data plane is scoped by the **existing Cognito identity ID**
+(`backup/<identityId>/...`), not by the user-pool `sub`. T-022 therefore maps
+the signed-in user's user-pool ID token to the identity ID that Cognito
+already assigned to that user. There is no new user table and no stored
+`sub -> identity` mapping: Cognito's `GetId` operation is the mapping.
+
+### Why the ID token
+
+Earlier verification against the old app (recorded in the old app's
+`MCP_DESIGN.md`, which is not part of this repository) established that:
+
+- `GetId` accepts the user's **ID token** and returns the identity ID;
+- an **access token** was rejected because it has no `aud` claim.
+
+`AuthTokens` therefore contains only `idToken`, and
+`identityIdFromIdToken` rejects a token with no `aud`. Do not send an access
+token, a user-pool `sub`, or a caller-provided owner to this module.
+
+### Flow
+
+1. The signed-in browser gets an ID token from the existing user pool.
+2. A trusted server calls `provider.getIdentityId({ idToken })`.
+3. `CognitoGetIdProvider` performs a local JWT *shape* check, then calls the
+   Cognito Identity JSON API:
+
+   ```text
+   POST https://cognito-identity.<region>.amazonaws.com/
+   X-Amz-Target: AWSCognitoIdentityService.GetId
+   Content-Type: application/x-amz-json-1.1
+
+   {
+     "IdentityPoolId": "<identityPoolId>",
+     "Logins": {
+       "cognito-idp.<region>.amazonaws.com/<userPoolId>": "<idToken>"
+     }
+   }
+   ```
+
+4. Cognito validates the token server-side (signature, expiry, issuer,
+   audience, and token use) and returns `IdentityId`.
+5. The provider validates the returned `region:uuid` shape and returns only
+   that identity ID string. `ownPrefix(identityId, 'backup')` then produces
+   `backup/<identityId>/`.
+
+The provider never accepts an identity ID from a request body or a
+caller-provided owner. A token bag containing `identityId`, `owner`, `sub`,
+or their common aliases is rejected before any request is made.
+
+### API
+
+- `AuthTokens` — `{ idToken }`. The only credential accepted by the provider.
+- `IdentityProvider` — `getIdentityId(tokens): Promise<string>`; the provider
+  must derive the owner from the credential, not from the caller.
+- `identityIdFromIdToken(idToken)` — returns `{ sub, aud, iss }` after
+  checking the three-segment JWT shape and those claims. **Extraction only.**
+  The name is historical: it does not return a Cognito identity ID, and it
+  does not verify the signature, `exp`/`nbf`, issuer, audience, or
+  `token_use`. Never use these claims as proof of identity.
+- `isValidIdentityId(id)` — canonical `region:uuid` shape check. Shape only;
+  it does not prove ownership.
+- `CognitoGetIdProvider` — configured with `identityPoolId`, `userPoolId`,
+  `region`, optional injected `fetch`, and a timeout (5 s default, 30 s
+  maximum). It uses `AbortController`, sends no cookies, and returns clear
+  `IdentityError` codes: `invalid-config`, `invalid-token`,
+  `invalid-identity`, `invalid-prefix`, `timeout`, `network`, `http`, and
+  `invalid-response`. HTTP errors include the status and the AWS error
+  message; tokens are never included in errors.
+- `ownPrefix(identityId, prefix)` — builds `backup/<identityId>/` from a
+  relative namespace. It rejects an invalid identity ID, empty prefixes,
+  `..`, absolute/URL-like paths, unsafe segments, and a prefix that names a
+  **different** valid identity ID (for example
+  `backup/us-west-2:<another-uuid>/`). A prefix that already contains the
+  caller's own identity is returned without appending it again.
+
+`ownPrefix` must be called with the identity ID returned by
+`CognitoGetIdProvider` for the current request. It must never be called with
+an ID read from a URL, body, query string, or client storage.
+
+### Server-side verification
+
+`identityIdFromIdToken` is not a JWT authorizer. The production path must
+validate the token on the server. `GetId` does this for the Logins flow.
+A server may additionally verify the JWT locally (for example with
+`aws-jwt-verify` or API Gateway/Lambda authorizer) and require the expected
+issuer, `aud`/`client_id`, and `token_use=id` before calling the provider.
+The local parser exists only to reject malformed tokens early and to make
+the ID-token/access-token distinction explicit.
+
+### New stack configuration (open decision)
+
+The owner has not yet chosen the AWS account or region, so T-022 has no
+live configuration and creates no Cognito resources. When that decision is
+made, the new stack must:
+
+- reuse the **same existing user pool and identity pool** (import their IDs;
+  never create a second login for the same person);
+- configure `AWS_REGION`, `USER_POOL_ID`, and `IDENTITY_POOL_ID` from the
+  old app's configuration;
+- construct `new CognitoGetIdProvider({ identityPoolId, userPoolId, region })`
+  in the trusted server, deriving the Logins key and endpoint from those
+  values;
+- keep S3 prefixes and IAM policies on the same identity ID
+  (`.../<identityId>/...` or `cognito-identity.amazonaws.com:sub`), so the
+  new app and old app agree on ownership.
+
+`GetId` is a public Cognito Identity API; calling it does not require a new
+IAM permission for the caller. T-022 created no AWS resource and made no
+paid call, so its observed cost is ¥0. Cognito pricing and the final
+per-day request cap must be verified (未確認) before any deployment.
 
 ## Backup reader (`backup-reader.ts`, `types.ts`)
 
@@ -160,7 +277,8 @@ resolves a validated ref. There is no S3 implementation in this task.
 - No restore semantics: the old app only **adds missing rows** on restore,
   and this module does not attempt to reproduce that write path.
 - No share-link parsing in this module. Old share-link compatibility is
-  T-021 (`share-reader.ts`, below); identity mapping (T-022) remains open.
+  T-021 (`share-reader.ts`, below); identity mapping is T-022
+  (`identity.ts`, above).
 - No real-backup validation yet. The exact identity ID is caller-provided;
   the old code's `backup/<identityId>/` prefix is known, but a real backup
   has not been inspected in this task.

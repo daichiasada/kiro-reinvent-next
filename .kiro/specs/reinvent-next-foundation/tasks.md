@@ -76,9 +76,24 @@ also referenced in commits.
     deployment. Details in `qa/reports/T-021-share-compat.md`. T-022 remains
     open.
   - Depends on: T-011.
-- [ ] **T-022 Implement identity mapping.**
+- [x] **T-022 Implement identity mapping.**
   - Map the signed-in user-pool `sub` to the existing Cognito identity ID.
   - No one-click access to another user's prefix.
+  - Done (T-022): `services/shared/identity.ts` adds `AuthTokens`,
+    `IdentityProvider`, `identityIdFromIdToken` (JWT shape extraction only;
+    Cognito/the server must verify the signature and claims), `isValidIdentityId`,
+    `CognitoGetIdProvider` (Cognito Identity `GetId` with the configured
+    identity pool and the user-pool Logins key, injected `fetch`, 5 s timeout,
+    clear `IdentityError` codes, no caller-supplied identity/owner), and
+    `ownPrefix` (builds `.../<identityId>/` and rejects empty/`..`/cross-user
+    prefixes). The old app's verified fact is preserved: `GetId` accepts the
+    user's ID token and rejected an access token for missing `aud`. Unit tests
+    use only mocked `fetch` and prove no network access. `npm run check`
+    (47 tests) and `npm run typecheck` pass. No AWS calls, real tokens/users,
+    new Cognito resources, or deployment. Account/region and the new stack's
+    imported user-pool/identity-pool configuration remain open owner decisions.
+    Details in `services/shared/README.md` and
+    `qa/reports/T-022-identity-mapping.md`.
   - Depends on: T-010.
 
 ## Wave 3 — Read-only AI access
